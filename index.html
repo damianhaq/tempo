@@ -643,7 +643,7 @@
       .current-lap-bar-wrap {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 6px;
         padding-top: 8px;
         border-top: 1px solid var(--border);
       }
@@ -652,12 +652,43 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 8px;
         font-size: 0.78rem;
         color: var(--text-muted);
       }
 
+      .current-lap-left {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .current-lap-trend-tag {
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--text-dim);
+        opacity: 0.82;
+      }
+
+      .current-lap-trend-tag[hidden] {
+        display: none;
+      }
+
+      .current-lap-trend-tag.trend-faster {
+        color: rgba(52, 211, 153, 0.8);
+      }
+
+      .current-lap-trend-tag.trend-slower,
+      .current-lap-trend-tag.trend-over {
+        color: rgba(245, 158, 11, 0.78);
+      }
+
       .current-lap-delta {
         font-weight: 700;
+        margin-left: auto;
       }
 
       .current-lap-delta.ok {
@@ -668,25 +699,129 @@
         color: var(--red);
       }
 
+      /* Jeden wspólny pasek postępu z wtopionym trendem 5 ostatnich cykli */
       .progress-track {
+        position: relative;
         width: 100%;
-        height: 6px;
+        height: 10px;
         background: var(--bg);
         border-radius: 999px;
-        overflow: hidden;
         border: 1px solid var(--border);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+      }
+
+      .progress-trend-ghost {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 0%;
+        z-index: 1;
+        background: linear-gradient(
+          90deg,
+          rgba(148, 163, 184, 0.05) 0%,
+          rgba(148, 163, 184, 0.18) 100%
+        );
+        pointer-events: none;
+        transition:
+          width 0.35s ease,
+          background 0.25s;
+      }
+
+      .progress-trend-ghost.trend-faster {
+        background: linear-gradient(
+          90deg,
+          rgba(52, 211, 153, 0.04) 0%,
+          rgba(52, 211, 153, 0.16) 100%
+        );
+      }
+
+      .progress-trend-ghost.trend-slower,
+      .progress-trend-ghost.trend-over {
+        background: linear-gradient(
+          90deg,
+          rgba(245, 158, 11, 0.04) 0%,
+          rgba(245, 158, 11, 0.16) 100%
+        );
+      }
+
+      .progress-trend-ghost[hidden],
+      .progress-trend-marker[hidden] {
+        display: none;
+      }
+
+      .progress-stage-segments {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .progress-stage-segments[hidden] {
+        display: none;
+      }
+
+      .progress-stage-seg {
+        height: 100%;
+        flex-shrink: 0;
+        opacity: 0.92;
+        box-shadow: inset -1px 0 0 rgba(14, 16, 20, 0.75);
       }
 
       .progress-fill {
+        position: relative;
+        z-index: 2;
         height: 100%;
         width: 0%;
-        background: var(--green);
+        background: linear-gradient(90deg, #15803d 0%, #22c55e 75%, #4ade80 100%);
         border-radius: 999px;
-        transition: background 0.2s;
+        transition:
+          width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .progress-fill.running {
+        box-shadow: 0 0 8px rgba(74, 222, 128, 0.32);
       }
 
       .progress-fill.over {
-        background: var(--red);
+        background: linear-gradient(90deg, #b91c1c 0%, #ef4444 75%, #f87171 100%);
+      }
+
+      .progress-fill.running.over {
+        box-shadow: 0 0 8px rgba(248, 113, 113, 0.35);
+      }
+
+      .progress-trend-marker {
+        position: absolute;
+        top: 1px;
+        bottom: 1px;
+        left: 0%;
+        width: 2px;
+        transform: translateX(-50%);
+        border-radius: 1px;
+        background: rgba(226, 232, 240, 0.42);
+        z-index: 4;
+        pointer-events: none;
+        transition:
+          left 0.35s ease,
+          background 0.25s;
+      }
+
+      .progress-trend-marker.trend-faster {
+        background: rgba(52, 211, 153, 0.58);
+      }
+
+      .progress-trend-marker.trend-slower,
+      .progress-trend-marker.trend-over {
+        background: rgba(245, 158, 11, 0.56);
       }
 
       /* Ogromny przycisk główny (mobile-first pod kciuk) */
@@ -2374,13 +2509,41 @@
 
         <div class="current-lap-bar-wrap">
           <div class="current-lap-meta">
-            <span id="currentLapLabel">Bieżąca pozycja</span>
+            <div class="current-lap-left">
+              <span id="currentLapLabel">Bieżąca pozycja</span>
+              <span
+                id="currentLapTrendTag"
+                class="current-lap-trend-tag tabular"
+                title="Trend ostatnich 5 cykli względem progu"
+                hidden
+              >
+                <span id="currentLapTrendVal">· trend --:--</span>
+              </span>
+            </div>
             <span id="currentLapDelta" class="current-lap-delta tabular"
               >Próg: 06:00</span
             >
           </div>
           <div class="progress-track">
+            <div
+              id="currentLapTrendGhost"
+              class="progress-trend-ghost"
+              aria-hidden="true"
+              hidden
+            ></div>
+            <div
+              id="progressStageSegments"
+              class="progress-stage-segments"
+              aria-hidden="true"
+              hidden
+            ></div>
             <div id="currentLapProgress" class="progress-fill"></div>
+            <div
+              id="currentLapTrendMarker"
+              class="progress-trend-marker"
+              aria-hidden="true"
+              hidden
+            ></div>
           </div>
         </div>
       </section>
@@ -2754,8 +2917,17 @@
           stageBannerTrail: document.getElementById("stageBannerTrail"),
           stageSplitFixBtn: document.getElementById("stageSplitFixBtn"),
           currentLapLabel: document.getElementById("currentLapLabel"),
+          currentLapTrendTag: document.getElementById("currentLapTrendTag"),
+          currentLapTrendVal: document.getElementById("currentLapTrendVal"),
           currentLapDelta: document.getElementById("currentLapDelta"),
+          currentLapTrendGhost: document.getElementById("currentLapTrendGhost"),
+          progressStageSegments: document.getElementById(
+            "progressStageSegments",
+          ),
           currentLapProgress: document.getElementById("currentLapProgress"),
+          currentLapTrendMarker: document.getElementById(
+            "currentLapTrendMarker",
+          ),
 
           mainBtn: document.getElementById("mainBtn"),
           mainBtnStageBar: document.getElementById("mainBtnStageBar"),
@@ -3876,10 +4048,11 @@
               liveUiCache.progressW = "0%";
               els.currentLapProgress.style.width = "0%";
             }
-            if (liveUiCache.progressOver !== false) {
-              liveUiCache.progressOver = false;
-              els.currentLapProgress.classList.remove("over");
-            }
+            setLiveClass(
+              "progressClass",
+              els.currentLapProgress,
+              "progress-fill",
+            );
           } else {
             setLiveText(
               "currentLapLabel",
@@ -3895,6 +4068,18 @@
               liveUiCache.progressW = pctStr;
               els.currentLapProgress.style.width = pctStr;
             }
+            const progressClasses = ["progress-fill"];
+            if (state.status === "running" && pct > 0) {
+              progressClasses.push("running");
+            }
+            if (diffToTargetMs < 0) {
+              progressClasses.push("over");
+            }
+            setLiveClass(
+              "progressClass",
+              els.currentLapProgress,
+              progressClasses.join(" "),
+            );
 
             if (diffToTargetMs >= 0) {
               setLiveText(
@@ -3907,10 +4092,6 @@
                 els.currentLapDelta,
                 "current-lap-delta tabular ok",
               );
-              if (liveUiCache.progressOver !== false) {
-                liveUiCache.progressOver = false;
-                els.currentLapProgress.classList.remove("over");
-              }
             } else {
               setLiveText(
                 "currentLapDelta",
@@ -3922,10 +4103,6 @@
                 els.currentLapDelta,
                 "current-lap-delta tabular over",
               );
-              if (liveUiCache.progressOver !== true) {
-                liveUiCache.progressOver = true;
-                els.currentLapProgress.classList.add("over");
-              }
             }
           }
         }
@@ -4088,7 +4265,70 @@
             els.statWorst.textContent = "--:--";
           }
 
-          renderInsights(stats, stageStats);
+          // Jednolity pasek postępu z wtopionym trendem z ostatnich 5 cykli
+          const ins = !isFlow && stats.count >= 2 ? computeInsights(stats) : null;
+          if (ins && targetMs > 0) {
+            const trendPct = Math.max(
+              0,
+              Math.min(100, (ins.recentAvgMs / targetMs) * 100),
+            );
+            let trendState = "";
+            let trendArrow = "";
+            if (ins.recentAvgMs > targetMs) {
+              trendState = "trend-over";
+              trendArrow = " ↑";
+            } else if (ins.deltaRatio <= -0.03) {
+              trendState = "trend-faster";
+              trendArrow = " ↓";
+            } else if (ins.deltaRatio >= 0.03) {
+              trendState = "trend-slower";
+              trendArrow = " ↑";
+            }
+
+            els.currentLapTrendTag.hidden = false;
+            els.currentLapTrendTag.className = `current-lap-trend-tag tabular${trendState ? ` ${trendState}` : ""}`;
+            els.currentLapTrendTag.title = `Trend (ost. ${ins.recentCount} cykle): ${formatLapMs(ins.recentAvgMs)}`;
+            els.currentLapTrendVal.textContent = `· ost. ${ins.recentCount}: ${formatLapMs(ins.recentAvgMs)}${trendArrow}`;
+
+            els.currentLapTrendGhost.hidden = false;
+            els.currentLapTrendGhost.style.width = `${trendPct.toFixed(1)}%`;
+            els.currentLapTrendGhost.className = `progress-trend-ghost${trendState ? ` ${trendState}` : ""}`;
+
+            els.currentLapTrendMarker.hidden = false;
+            els.currentLapTrendMarker.style.left = `clamp(2px, ${trendPct.toFixed(1)}%, calc(100% - 2px))`;
+            els.currentLapTrendMarker.className = `progress-trend-marker${trendState ? ` ${trendState}` : ""}`;
+          } else {
+            els.currentLapTrendTag.hidden = true;
+            els.currentLapTrendGhost.hidden = true;
+            els.currentLapTrendMarker.hidden = true;
+          }
+
+          if (
+            isStages &&
+            !isFlow &&
+            state.status !== "idle" &&
+            state.currentCycleStages.length > 0 &&
+            targetMs > 0
+          ) {
+            const completedStagesMs = getActiveCycleFinishedStagesMs();
+            const scaleBaseMs = Math.max(targetMs, completedStagesMs);
+            els.progressStageSegments.innerHTML = state.currentCycleStages
+              .map((st, idx) => {
+                const wPct = Math.max(
+                  0,
+                  Math.min(100, (st.durationMs / scaleBaseMs) * 100),
+                );
+                const color = STAGE_COLORS[idx % STAGE_COLORS.length];
+                return `<span class="progress-stage-seg" style="width:${wPct.toFixed(2)}%;background:${color}"></span>`;
+              })
+              .join("");
+            els.progressStageSegments.hidden = false;
+          } else {
+            els.progressStageSegments.innerHTML = "";
+            els.progressStageSegments.hidden = true;
+          }
+
+          renderInsights(stats, stageStats, ins);
           renderSvgChart(stageStats);
           renderStageStats(stageStats);
           renderCycleTags();
@@ -4096,12 +4336,12 @@
           renderLapList();
         }
 
-        function renderInsights(stats, stageStats) {
+        function renderInsights(stats, stageStats, precomputedIns) {
           if (state.mode === "slowflow" || stats.count < 2) {
             els.insightsStrip.hidden = true;
             return;
           }
-          const ins = computeInsights(stats);
+          const ins = precomputedIns || computeInsights(stats);
           if (!ins) {
             els.insightsStrip.hidden = true;
             return;
