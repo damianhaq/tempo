@@ -838,9 +838,13 @@
         position: absolute;
         left: 0;
         bottom: 0;
+        width: 100%;
         height: 4px;
-        width: 0%;
         background: rgba(255, 255, 255, 0.85);
+        transform-origin: left center;
+        transform: scaleX(0);
+        opacity: 0;
+        pointer-events: none;
       }
 
       /* Rząd przycisków sterujących pod głównym przyciskiem */
@@ -2387,9 +2391,9 @@
         <span id="mainBtnTop" class="main-btn-top tabular"
           >Gotowy do startu</span
         >
-        <span id="mainBtnTimer" class="main-btn-timer tabular">00:00.00</span>
+        <span id="mainBtnTimer" class="main-btn-timer tabular">00:00</span>
         <span id="mainBtnSub" class="main-btn-sub tabular" hidden
-          >Cykl: 00:00.00</span
+          >Cykl: 00:00</span
         >
         <span id="mainBtnAction" class="main-btn-action">START</span>
         <span id="cooldownBar" class="cooldown-bar"></span>
@@ -2489,7 +2493,7 @@
         </div>
         <div class="stat-card stat-card-speed">
           <span class="stat-label">Średnia</span>
-          <span id="statAvg" class="stat-value tabular">--:--.--</span>
+          <span id="statAvg" class="stat-value tabular">--:--</span>
         </div>
         <div class="stat-card stat-card-speed">
           <span class="stat-label">Tempo</span>
@@ -2510,17 +2514,17 @@
           </div>
           <div class="stats-mini-item stat-secondary-speed">
             <span class="stats-mini-label">Najlepszy czas</span>
-            <span id="statBest" class="stats-mini-val tabular">--:--.--</span>
+            <span id="statBest" class="stats-mini-val tabular">--:--</span>
           </div>
           <div class="stats-mini-item stat-secondary-speed">
             <span class="stats-mini-label">Najgorszy czas</span>
-            <span id="statWorst" class="stats-mini-val tabular">--:--.--</span>
+            <span id="statWorst" class="stats-mini-val tabular">--:--</span>
           </div>
         </div>
         <div id="insightsStrip" class="insights-grid" hidden>
           <div class="insight-card">
             <span id="insight1Label" class="stats-mini-label">Ost. 5 cykli</span>
-            <span id="insight1Val" class="insight-val tabular">--:--.--</span>
+            <span id="insight1Val" class="insight-val tabular">--:--</span>
             <span id="insight1Sub" class="insight-sub tabular"></span>
           </div>
           <div class="insight-card">
@@ -2530,7 +2534,7 @@
           </div>
           <div class="insight-card">
             <span id="insight3Label" class="stats-mini-label">Bez najgorszego</span>
-            <span id="insight3Val" class="insight-val tabular">--:--.--</span>
+            <span id="insight3Val" class="insight-val tabular">--:--</span>
             <span id="insight3Sub" class="insight-sub tabular"></span>
           </div>
         </div>
@@ -2703,8 +2707,10 @@
         }
 
         let state = loadState();
-        let rafId = null;
+        let liveTimerId = null;
+        let lockoutTimerId = null;
         let lockoutUntil = 0;
+        const liveUiCache = Object.create(null);
         let toastTimer = null;
         let storageWarningShown = false;
         let chartResizeTimer = null;
@@ -3163,21 +3169,6 @@
           return String(Math.floor(Math.abs(n))).padStart(2, "0");
         }
 
-        function formatLapMs(ms) {
-          const safe = Math.max(0, ms);
-          const totalCs = Math.floor(safe / 10);
-          const cs = totalCs % 100;
-          const totalSec = Math.floor(totalCs / 100);
-          const sec = totalSec % 60;
-          const totalMin = Math.floor(totalSec / 60);
-          if (totalMin >= 60) {
-            const hrs = Math.floor(totalMin / 60);
-            const min = totalMin % 60;
-            return `${pad2(hrs)}:${pad2(min)}:${pad2(sec)}.${pad2(cs)}`;
-          }
-          return `${pad2(totalMin)}:${pad2(sec)}.${pad2(cs)}`;
-        }
-
         function formatLapWholeSec(ms) {
           const safe = Math.max(0, ms);
           const totalSec = Math.floor(safe / 1000);
@@ -3190,15 +3181,8 @@
           return `${pad2(min)}:${pad2(sec)}`;
         }
 
-        function formatHMSCs(ms) {
-          const safe = Math.max(0, ms);
-          const totalCs = Math.floor(safe / 10);
-          const cs = totalCs % 100;
-          const totalSec = Math.floor(totalCs / 100);
-          const sec = totalSec % 60;
-          const min = Math.floor(totalSec / 60) % 60;
-          const hrs = Math.floor(totalSec / 3600);
-          return `${pad2(hrs)}:${pad2(min)}:${pad2(sec)}.${pad2(cs)}`;
+        function formatLapMs(ms) {
+          return formatLapWholeSec(ms);
         }
 
         function formatHMS(ms) {
@@ -3692,6 +3676,60 @@
         }
 
         /* Aktualizacja płynnych liczników (wywoływana w pętli rAF) */
+        function clearLockout() {
+          if (lockoutTimerId !== null) {
+            clearTimeout(lockoutTimerId);
+            lockoutTimerId = null;
+          }
+          lockoutUntil = 0;
+          els.mainBtn.classList.remove("locked");
+          els.cooldownBar.style.transition = "none";
+          els.cooldownBar.style.transform = "scaleX(0)";
+          els.cooldownBar.style.opacity = "0";
+        }
+
+        function startLockout(nowTs) {
+          if (lockoutTimerId !== null) {
+            clearTimeout(lockoutTimerId);
+            lockoutTimerId = null;
+          }
+          lockoutUntil = nowTs + LOCKOUT_MS;
+          els.mainBtn.classList.add("locked");
+          els.cooldownBar.style.transition = "none";
+          els.cooldownBar.style.transform = "scaleX(1)";
+          els.cooldownBar.style.opacity = "1";
+          void els.cooldownBar.offsetWidth;
+          els.cooldownBar.style.transition = `transform ${LOCKOUT_MS}ms linear`;
+          els.cooldownBar.style.transform = "scaleX(0)";
+          lockoutTimerId = window.setTimeout(() => {
+            lockoutTimerId = null;
+            if (Date.now() >= lockoutUntil) {
+              clearLockout();
+            }
+          }, LOCKOUT_MS + 15);
+        }
+
+        function setLiveText(key, el, text) {
+          if (liveUiCache[key] !== text) {
+            liveUiCache[key] = text;
+            el.textContent = text;
+          }
+        }
+
+        function setLiveClass(key, el, className) {
+          if (liveUiCache[key] !== className) {
+            liveUiCache[key] = className;
+            el.className = className;
+          }
+        }
+
+        function setLiveHidden(key, el, hidden) {
+          if (liveUiCache[key] !== hidden) {
+            liveUiCache[key] = hidden;
+            el.hidden = hidden;
+          }
+        }
+
         function updateLiveDisplay(nowTs) {
           const currentStageMs = getCurrentLapMs(nowTs);
           const isStages = state.mode === "stages";
@@ -3702,34 +3740,26 @@
           const targetMs = state.targetSeconds * 1000;
           const completedTotalMs = getCompletedTotalMs();
 
-          // Główny przycisk i jego stan
-          const isLocked = nowTs < lockoutUntil;
-          els.mainBtn.classList.toggle("locked", isLocked);
-
-          if (isLocked) {
-            const remainingRatio = Math.max(
-              0,
-              (lockoutUntil - nowTs) / LOCKOUT_MS,
-            );
-            els.cooldownBar.style.width = `${remainingRatio * 100}%`;
-          } else {
-            els.cooldownBar.style.width = "0%";
+          // Blokada podwójnego kliknięcia — wygaszenie po czasie bez pętli rAF
+          const isLocked = lockoutUntil > 0 && nowTs < lockoutUntil;
+          if (!isLocked && lockoutUntil > 0) {
+            clearLockout();
           }
 
-          els.mainBtn.classList.remove(
-            "running",
-            "paused",
-            "over-target",
-            "slow-flow-active",
-            "stages-active",
-          );
-          els.mainBtn.classList.toggle("slow-flow-active", isFlow);
-          els.mainBtn.classList.toggle("stages-active", isStages);
-          els.mainBtnStageBar.style.background = "transparent";
-          els.mainBtnSub.hidden = !isStages || state.status === "idle";
-          els.mainBtnAction.hidden = isStages && state.status === "running";
+          const isOverTarget =
+            state.status === "running" && !isFlow && activeCycleMs > targetMs;
+          const mainBtnClasses = ["main-btn"];
+          if (isFlow) mainBtnClasses.push("slow-flow-active");
+          if (isStages) mainBtnClasses.push("stages-active");
+          if (state.status === "running") {
+            mainBtnClasses.push("running");
+            if (isOverTarget) mainBtnClasses.push("over-target");
+          } else if (state.status === "paused") {
+            mainBtnClasses.push("paused");
+          }
+          if (isLocked) mainBtnClasses.push("locked");
+          setLiveClass("mainBtnClass", els.mainBtn, mainBtnClasses.join(" "));
 
-          const formatMainTimer = isFlow ? formatLapWholeSec : formatLapMs;
           const stageCount = state.stageNames.length;
           const safeStageIdx = Math.max(
             0,
@@ -3737,105 +3767,208 @@
           );
           const currentStageColor =
             STAGE_COLORS[safeStageIdx % STAGE_COLORS.length];
+          const stageBarBg =
+            isStages && state.status !== "idle"
+              ? currentStageColor
+              : "transparent";
+          if (liveUiCache.stageBarBg !== stageBarBg) {
+            liveUiCache.stageBarBg = stageBarBg;
+            els.mainBtnStageBar.style.background = stageBarBg;
+          }
+
+          setLiveHidden(
+            "mainBtnSubHidden",
+            els.mainBtnSub,
+            !isStages || state.status === "idle",
+          );
+          setLiveHidden(
+            "mainBtnActionHidden",
+            els.mainBtnAction,
+            isStages && state.status === "running",
+          );
 
           if (state.status === "idle") {
-            if (isFlow) {
-              els.mainBtnTop.textContent = "Tryb Slow Flow — gotowy";
-            } else if (isStages) {
-              els.mainBtnTop.textContent = "Tryb etapowy — gotowy";
-            } else {
-              els.mainBtnTop.textContent = "Gotowy do startu";
-            }
-            els.mainBtnTimer.textContent = isFlow ? "00:00" : "00:00.00";
-            els.mainBtnAction.textContent = "START";
+            const idleTop = isFlow
+              ? "Tryb Slow Flow — gotowy"
+              : isStages
+                ? "Tryb etapowy — gotowy"
+                : "Gotowy do startu";
+            setLiveText("mainBtnTop", els.mainBtnTop, idleTop);
+            setLiveText("mainBtnTimer", els.mainBtnTimer, "00:00");
+            setLiveText("mainBtnAction", els.mainBtnAction, "START");
           } else if (state.status === "running") {
-            els.mainBtn.classList.add("running");
-            const isOverTarget = !isFlow && activeCycleMs > targetMs;
-            if (isOverTarget) {
-              els.mainBtn.classList.add("over-target");
-            }
+            setLiveText(
+              "mainBtnTop",
+              els.mainBtnTop,
+              `Pozycja #${state.laps.length + 1}`,
+            );
+            setLiveText(
+              "mainBtnTimer",
+              els.mainBtnTimer,
+              formatLapWholeSec(currentStageMs),
+            );
             if (isStages) {
-              els.mainBtnStageBar.style.background = currentStageColor;
-              els.mainBtnTop.textContent = `Pozycja #${state.laps.length + 1}`;
-              els.mainBtnTimer.textContent = formatLapMs(currentStageMs);
-              els.mainBtnSub.textContent = `Cykl: ${formatLapMs(activeCycleMs)}`;
+              setLiveText(
+                "mainBtnSub",
+                els.mainBtnSub,
+                `Cykl: ${formatLapWholeSec(activeCycleMs)}`,
+              );
             } else {
-              els.mainBtnTop.textContent = `Pozycja #${state.laps.length + 1}`;
-              els.mainBtnTimer.textContent = formatMainTimer(currentStageMs);
-              els.mainBtnAction.textContent = "ZALICZ POZYCJĘ";
+              setLiveText(
+                "mainBtnAction",
+                els.mainBtnAction,
+                "ZALICZ POZYCJĘ",
+              );
             }
           } else if (state.status === "paused") {
-            els.mainBtn.classList.add("paused");
+            setLiveText(
+              "mainBtnTop",
+              els.mainBtnTop,
+              `Wstrzymano — Pozycja #${state.laps.length + 1}`,
+            );
+            setLiveText(
+              "mainBtnTimer",
+              els.mainBtnTimer,
+              formatLapWholeSec(currentStageMs),
+            );
             if (isStages) {
-              els.mainBtnStageBar.style.background = currentStageColor;
-              els.mainBtnTop.textContent = `Wstrzymano — Pozycja #${state.laps.length + 1}`;
-              els.mainBtnTimer.textContent = formatLapMs(currentStageMs);
-              els.mainBtnSub.textContent = `Cykl: ${formatLapMs(activeCycleMs)}`;
-              els.mainBtnAction.textContent = "WZNÓW POMIAR";
-            } else {
-              els.mainBtnTop.textContent = `Wstrzymano — Pozycja #${state.laps.length + 1}`;
-              els.mainBtnTimer.textContent = formatMainTimer(currentStageMs);
-              els.mainBtnAction.textContent = "WZNÓW POMIAR";
+              setLiveText(
+                "mainBtnSub",
+                els.mainBtnSub,
+                `Cykl: ${formatLapWholeSec(activeCycleMs)}`,
+              );
             }
+            setLiveText("mainBtnAction", els.mainBtnAction, "WZNÓW POMIAR");
           }
 
           // Czas łączny sesji (ukończone + aktywny cykl)
           const liveSessionTotalMs =
-            completedTotalMs +
-            (state.status === "idle" ? 0 : activeCycleMs);
-          els.statTotal.textContent = formatHMS(liveSessionTotalMs);
+            completedTotalMs + (state.status === "idle" ? 0 : activeCycleMs);
+          setLiveText("statTotal", els.statTotal, formatHMS(liveSessionTotalMs));
 
           if (isFlow) {
-            els.balanceValue.textContent = formatHMS(liveSessionTotalMs);
+            setLiveText(
+              "balanceValue",
+              els.balanceValue,
+              formatHMS(liveSessionTotalMs),
+            );
             return;
           }
 
           // Wskaźnik bieżącego cyklu względem progu
           if (state.status === "idle") {
-            els.currentLapLabel.textContent = isStages
-              ? "Bieżący cykl"
-              : "Bieżąca pozycja";
-            els.currentLapDelta.textContent = `Próg: ${formatShortMS(state.targetSeconds)}`;
-            els.currentLapDelta.className = "current-lap-delta tabular";
-            els.currentLapProgress.style.width = "0%";
-            els.currentLapProgress.classList.remove("over");
+            setLiveText(
+              "currentLapLabel",
+              els.currentLapLabel,
+              isStages ? "Bieżący cykl" : "Bieżąca pozycja",
+            );
+            setLiveText(
+              "currentLapDelta",
+              els.currentLapDelta,
+              `Próg: ${formatShortMS(state.targetSeconds)}`,
+            );
+            setLiveClass(
+              "currentLapDeltaClass",
+              els.currentLapDelta,
+              "current-lap-delta tabular",
+            );
+            if (liveUiCache.progressW !== "0%") {
+              liveUiCache.progressW = "0%";
+              els.currentLapProgress.style.width = "0%";
+            }
+            if (liveUiCache.progressOver !== false) {
+              liveUiCache.progressOver = false;
+              els.currentLapProgress.classList.remove("over");
+            }
           } else {
-            els.currentLapLabel.textContent = isStages
-              ? `Bieżący cykl #${state.laps.length + 1}`
-              : `Bieżąca pozycja #${state.laps.length + 1}`;
+            setLiveText(
+              "currentLapLabel",
+              els.currentLapLabel,
+              isStages
+                ? `Bieżący cykl #${state.laps.length + 1}`
+                : `Bieżąca pozycja #${state.laps.length + 1}`,
+            );
             const diffToTargetMs = targetMs - activeCycleMs;
             const pct = Math.min(100, (activeCycleMs / targetMs) * 100);
-            els.currentLapProgress.style.width = `${pct}%`;
+            const pctStr = `${pct.toFixed(1)}%`;
+            if (liveUiCache.progressW !== pctStr) {
+              liveUiCache.progressW = pctStr;
+              els.currentLapProgress.style.width = pctStr;
+            }
 
             if (diffToTargetMs >= 0) {
-              els.currentLapDelta.textContent = `Zostało ${formatShortMS(Math.ceil(diffToTargetMs / 1000))}`;
-              els.currentLapDelta.className = "current-lap-delta tabular ok";
-              els.currentLapProgress.classList.remove("over");
+              setLiveText(
+                "currentLapDelta",
+                els.currentLapDelta,
+                `Zostało ${formatShortMS(Math.ceil(diffToTargetMs / 1000))}`,
+              );
+              setLiveClass(
+                "currentLapDeltaClass",
+                els.currentLapDelta,
+                "current-lap-delta tabular ok",
+              );
+              if (liveUiCache.progressOver !== false) {
+                liveUiCache.progressOver = false;
+                els.currentLapProgress.classList.remove("over");
+              }
             } else {
-              els.currentLapDelta.textContent = `Przekroczono o ${formatShortMS(Math.floor(Math.abs(diffToTargetMs) / 1000))}`;
-              els.currentLapDelta.className = "current-lap-delta tabular over";
-              els.currentLapProgress.classList.add("over");
+              setLiveText(
+                "currentLapDelta",
+                els.currentLapDelta,
+                `Przekroczono o ${formatShortMS(Math.floor(Math.abs(diffToTargetMs) / 1000))}`,
+              );
+              setLiveClass(
+                "currentLapDeltaClass",
+                els.currentLapDelta,
+                "current-lap-delta tabular over",
+              );
+              if (liveUiCache.progressOver !== true) {
+                liveUiCache.progressOver = true;
+                els.currentLapProgress.classList.add("over");
+              }
             }
           }
         }
 
-        /* Pętla odświeżania */
-        function tick() {
-          const nowTs = Date.now();
-          updateLiveDisplay(nowTs);
-          if (state.status === "running" || nowTs < lockoutUntil) {
-            rafId = window.requestAnimationFrame(tick);
-          } else {
-            rafId = null;
+        /* Pętla odświeżania zsynchronizowana z pełnymi sekundami (1 Hz, 0 Hz w tle i na pauzie) */
+        function stopLiveLoop() {
+          if (liveTimerId !== null) {
+            clearTimeout(liveTimerId);
+            liveTimerId = null;
           }
         }
 
-        function ensureLoop() {
+        function getMsUntilNextSecondFlip(nowTs) {
+          const currentStageMs = getCurrentLapMs(nowTs);
+          const isStages = state.mode === "stages";
+          const activeCycleMs = isStages
+            ? getActiveCycleFinishedStagesMs() + currentStageMs
+            : currentStageMs;
+          const liveSessionTotalMs = getCompletedTotalMs() + activeCycleMs;
+          const remStage = 1000 - (currentStageMs % 1000);
+          const remCycle = isStages ? 1000 - (activeCycleMs % 1000) : remStage;
+          const remTotal = 1000 - (liveSessionTotalMs % 1000);
+          return Math.max(25, Math.min(remStage, remCycle, remTotal) + 8);
+        }
+
+        function tick() {
+          liveTimerId = null;
+          if (document.hidden || state.status !== "running") return;
+          const nowTs = Date.now();
+          updateLiveDisplay(nowTs);
+          ensureLoop(nowTs);
+        }
+
+        function ensureLoop(nowTs = Date.now()) {
           if (
-            rafId === null &&
-            (state.status === "running" || Date.now() < lockoutUntil)
+            liveTimerId === null &&
+            state.status === "running" &&
+            !document.hidden
           ) {
-            rafId = window.requestAnimationFrame(tick);
+            liveTimerId = window.setTimeout(
+              tick,
+              getMsUntilNextSecondFlip(nowTs),
+            );
           }
         }
 
@@ -3949,10 +4082,10 @@
             els.statBest.textContent = formatLapMs(stats.bestMs);
             els.statWorst.textContent = formatLapMs(stats.worstMs);
           } else {
-            els.statAvg.textContent = "--:--.--";
+            els.statAvg.textContent = "--:--";
             els.statRate.textContent = "0,00 / h";
-            els.statBest.textContent = "--:--.--";
-            els.statWorst.textContent = "--:--.--";
+            els.statBest.textContent = "--:--";
+            els.statWorst.textContent = "--:--";
           }
 
           renderInsights(stats, stageStats);
@@ -4002,7 +4135,7 @@
           // 3. Bez najgorszego (średnia po odcięciu najdłuższego cyklu)
           els.insight3Label.textContent = "Bez najgorszego";
           els.insight3Val.textContent =
-            stats.count >= 3 ? formatLapMs(ins.trimmedAvgMs) : "--:--.--";
+            stats.count >= 3 ? formatLapMs(ins.trimmedAvgMs) : "--:--";
           els.insight3Sub.className = "insight-sub tabular";
           els.insight3Sub.textContent =
             stats.count >= 3 ? "bez 1 najdłuższego" : "od 3. pozycji";
@@ -4587,7 +4720,7 @@
             row.innerHTML = `
             <span class="lap-num">#${i + 1}${splitFlag}${expandHint}</span>
             <span class="lap-time">${formatLapMs(lap.durationMs)}</span>
-            <span class="lap-cum">${formatHMSCs(cumulative[i])}</span>
+            <span class="lap-cum">${formatHMS(cumulative[i])}</span>
             ${diffHtml}
             <button class="row-del-btn" type="button" data-del-id="${escapeHtml(lap.id)}" aria-label="Usuń pomiar numer ${i + 1}" title="Usuń ten pomiar">x</button>
           `;
@@ -5177,11 +5310,12 @@
             state.currentStageIndex = 0;
             state.currentCycleStages = [];
             state.currentCycleBrokenSplits = [];
+            stopLiveLoop();
             triggerVibration(30);
             saveState();
             renderAllStatic();
             updateLiveDisplay(nowTs);
-            ensureLoop();
+            ensureLoop(nowTs);
             return;
           }
 
@@ -5232,13 +5366,14 @@
             }
 
             if (state.doubleTapGuard) {
-              lockoutUntil = nowTs + LOCKOUT_MS;
+              startLockout(nowTs);
             }
+            stopLiveLoop();
             triggerVibration(30);
             saveState();
             renderAllStatic();
             updateLiveDisplay(nowTs);
-            ensureLoop();
+            ensureLoop(nowTs);
             return;
           }
 
@@ -5255,19 +5390,21 @@
           state.currentLapStartTs = nowTs;
 
           if (state.doubleTapGuard) {
-            lockoutUntil = nowTs + LOCKOUT_MS;
+            startLockout(nowTs);
           }
 
+          stopLiveLoop();
           triggerVibration(30);
           saveState();
           renderAllStatic();
           updateLiveDisplay(nowTs);
-          ensureLoop();
+          ensureLoop(nowTs);
         }
 
         function pauseTimer() {
           if (state.status !== "running") return;
           const nowTs = Date.now();
+          stopLiveLoop();
           state.currentLapAccumulatedMs = getCurrentLapMs(nowTs);
           state.currentLapStartTs = null;
           state.status = "paused";
@@ -5279,13 +5416,14 @@
         function resumeTimer() {
           if (state.status !== "paused") return;
           const nowTs = Date.now();
+          stopLiveLoop();
           state.currentLapStartTs = nowTs;
           state.status = "running";
           triggerVibration(20);
           saveState();
           renderAllStatic();
           updateLiveDisplay(nowTs);
-          ensureLoop();
+          ensureLoop(nowTs);
         }
 
         function handleUndoLast() {
@@ -5306,10 +5444,12 @@
             state.currentLapAccumulatedMs += removed.durationMs;
           }
 
-          lockoutUntil = 0;
+          clearLockout();
+          stopLiveLoop();
           saveState();
           renderAllStatic();
           updateLiveDisplay(nowTs);
+          ensureLoop(nowTs);
           showToast(
             `Cofnięto pozycję #${state.laps.length + 1} (${formatLapMs(removed.durationMs)})`,
           );
@@ -5432,7 +5572,8 @@
           state.currentCycleTags = [];
           expandedLapIds.clear();
           selectedStageFilter = null;
-          lockoutUntil = 0;
+          clearLockout();
+          stopLiveLoop();
           saveState();
           renderAllStatic();
           updateLiveDisplay(Date.now());
@@ -5445,8 +5586,8 @@
           for (let i = 0; i < laps.length; i++) {
             sum += laps[i].durationMs;
             const nr = String(i + 1).padStart(3, " ");
-            const lapStr = formatHMSCs(laps[i].durationMs);
-            const cumStr = formatHMSCs(sum);
+            const lapStr = formatHMS(laps[i].durationMs);
+            const cumStr = formatHMS(sum);
             let extra = "";
             if (Array.isArray(laps[i].stages) && laps[i].stages.length > 0) {
               const segments = getMergedStageSegments(
@@ -5573,23 +5714,21 @@
             const lap = laps[i];
             const d = lap.durationMs;
             sum += d;
-            const centiSec = (Math.floor(d / 10) / 100)
-              .toFixed(2)
-              .replace(".", ",");
+            const wholeSec = String(Math.round(d / 1000));
             const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
             const stageCols = [];
             for (let s = 0; s < maxStages; s++) {
               const st = lap.stages && lap.stages[s];
               stageCols.push(
-                st && !brokenSet.has(s) ? formatHMSCs(st.durationMs) : "",
+                st && !brokenSet.has(s) ? formatHMS(st.durationMs) : "",
               );
             }
             const cols = [
               i + 1,
               ...stageCols,
-              formatHMSCs(d),
-              formatHMSCs(sum),
-              centiSec,
+              formatHMS(d),
+              formatHMS(sum),
+              wholeSec,
             ];
             if (!isFlow) {
               const diff = targetMs - d;
@@ -5600,7 +5739,7 @@
                 ? getMergedStageSegments(lap.stages, lap.brokenSplits)
                     .filter((seg) => seg.isMerged)
                     .map(
-                      (seg) => `${seg.name}: ${formatHMSCs(seg.durationMs)}`,
+                      (seg) => `${seg.name}: ${formatHMS(seg.durationMs)}`,
                     )
                     .join(", ")
                 : "";
@@ -5836,9 +5975,12 @@
 
           state.mode = nextMode;
           selectedStageFilter = null;
+          stopLiveLoop();
           saveState();
           renderAllStatic();
-          updateLiveDisplay(Date.now());
+          const nowTs = Date.now();
+          updateLiveDisplay(nowTs);
+          ensureLoop(nowTs);
 
           const msg =
             nextMode === "slowflow"
@@ -6299,11 +6441,14 @@
           }, 120);
         });
 
-        // Natychmiastowa synchronizacja czasu po powrocie z uśpienia telefonu / innej karty
+        // Natychmiastowa synchronizacja czasu po powrocie z uśpienia telefonu / w pełni ciche zatrzymanie pętli w tle
         document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) {
-            updateLiveDisplay(Date.now());
-            ensureLoop();
+          if (document.hidden) {
+            stopLiveLoop();
+          } else {
+            const nowTs = Date.now();
+            updateLiveDisplay(nowTs);
+            ensureLoop(nowTs);
           }
         });
 
@@ -6311,8 +6456,9 @@
         syncGoalInputs("all");
         renderAllStatic();
         renderHistory();
-        updateLiveDisplay(Date.now());
-        ensureLoop();
+        const initTs = Date.now();
+        updateLiveDisplay(initTs);
+        ensureLoop(initTs);
       })();
     </script>
   </body>
