@@ -457,7 +457,8 @@
       .balance-card {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 8px;
+        padding: 11px 12px;
         transition:
           border-color 0.2s,
           background 0.2s;
@@ -538,7 +539,7 @@
       }
 
       .balance-value {
-        font-size: 2.35rem;
+        font-size: 2rem;
         font-weight: 800;
         letter-spacing: -0.02em;
         line-height: 1;
@@ -557,40 +558,60 @@
       .stage-banner {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 5px;
         background: var(--bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--teal);
         border-radius: var(--radius-sm);
-        padding: 10px 12px;
+        padding: 7px 10px;
       }
 
       .stage-banner[hidden] {
         display: none;
       }
 
+      .stage-banner-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
       .stage-banner-kicker {
         font-size: 0.7rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         color: var(--text-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .stage-banner-name {
-        font-size: clamp(1.2rem, 4.8vw, 1.42rem);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: clamp(1.06rem, 4.4vw, 1.24rem);
         font-weight: 800;
         line-height: 1.15;
         color: var(--text);
         overflow-wrap: anywhere;
+        min-width: 0;
+      }
+
+      .stage-banner-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
       }
 
       .stage-trail {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 4px 6px;
-        font-size: 0.75rem;
+        gap: 3px 5px;
+        font-size: 0.72rem;
         color: var(--text-dim);
       }
 
@@ -613,11 +634,17 @@
         font-weight: 700;
       }
 
+      .stage-trail-sep.broken {
+        color: #fbbf24;
+        opacity: 1;
+        font-weight: 800;
+      }
+
       .current-lap-bar-wrap {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        padding-top: 10px;
+        gap: 5px;
+        padding-top: 8px;
         border-top: 1px solid var(--border);
       }
 
@@ -625,7 +652,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--text-muted);
       }
 
@@ -643,7 +670,7 @@
 
       .progress-track {
         width: 100%;
-        height: 8px;
+        height: 6px;
         background: var(--bg);
         border-radius: 999px;
         overflow: hidden;
@@ -769,32 +796,6 @@
         background: transparent;
       }
 
-      .main-btn-stage {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        font-size: clamp(1.22rem, 5vw, 1.48rem);
-        font-weight: 800;
-        letter-spacing: 0.01em;
-        line-height: 1.15;
-        color: #ffffff;
-        max-width: 100%;
-        text-align: center;
-        overflow-wrap: anywhere;
-      }
-
-      .main-btn-stage[hidden] {
-        display: none;
-      }
-
-      .main-btn-stage-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-
       .main-btn-timer {
         font-size: clamp(1.85rem, 8.5vw, 2.55rem);
         font-weight: 800;
@@ -845,7 +846,7 @@
       /* Rząd przycisków sterujących pod głównym przyciskiem */
       .controls-row {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
       }
 
@@ -860,10 +861,25 @@
         cursor: pointer;
         touch-action: manipulation;
         text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1.2;
         transition:
           background 0.15s,
           border-color 0.15s,
+          color 0.15s,
           opacity 0.15s;
+      }
+
+      .ctrl-btn[hidden] {
+        display: none;
+      }
+
+      .ctrl-btn.split-active:not(:disabled) {
+        background: rgba(245, 158, 11, 0.16);
+        border-color: rgba(245, 158, 11, 0.58);
+        color: #fde68a;
       }
 
       .ctrl-btn:hover:not(:disabled) {
@@ -885,21 +901,190 @@
         color: #fca5a5;
       }
 
-      /* Siatka statystyk na żywo */
+      /* Szybkie tagi bieżącego cyklu — kompaktowy pasek pod sterowaniem */
+      .cycle-tags-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 7px 10px;
+      }
+
+      .cycle-tags-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .cycle-tags-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .cycle-tags-card .tag-pills-wrap {
+        flex: 1;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding: 1px 0;
+      }
+
+      .cycle-tags-card .tag-pills-wrap::-webkit-scrollbar {
+        display: none;
+      }
+
+      .cycle-tags-card .tag-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 4px 9px;
+        font-size: 0.74rem;
+      }
+
+      .cycle-tags-empty {
+        font-size: 0.74rem;
+        color: var(--text-dim);
+        white-space: nowrap;
+      }
+
+      .tag-active-badge {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #fde68a;
+        background: rgba(245, 158, 11, 0.16);
+        border: 1px solid rgba(245, 158, 11, 0.42);
+        border-radius: 999px;
+        padding: 2px 7px;
+        line-height: 1.2;
+      }
+
+      .tag-active-badge[hidden] {
+        display: none;
+      }
+
+      .tag-pills-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        color: var(--text-muted);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 0.77rem;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+
+      .tag-pill:hover {
+        border-color: var(--text-dim);
+        color: var(--text);
+      }
+
+      .tag-pill.active {
+        background: rgba(245, 158, 11, 0.16);
+        border-color: rgba(245, 158, 11, 0.58);
+        color: #fde68a;
+      }
+
+      .custom-tag-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .custom-tag-row[hidden] {
+        display: none;
+      }
+
+      .custom-tag-input {
+        text-align: left;
+        font-size: 0.86rem;
+        padding: 7px 10px;
+      }
+
+      .tag-config-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .preset-tag-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        color: var(--text-muted);
+        border-radius: 999px;
+        padding: 3px 6px 3px 9px;
+        font-size: 0.74rem;
+        font-weight: 600;
+      }
+
+      .preset-tag-del {
+        background: transparent;
+        border: none;
+        color: var(--text-dim);
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 1px 4px;
+        line-height: 1;
+        border-radius: 999px;
+      }
+
+      .preset-tag-del:hover {
+        color: var(--red);
+      }
+
+      .lap-tags-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 0 4px 8px 42px;
+      }
+
+      .lap-tag-chip {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        color: #fde68a;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      /* Siatka najważniejszych statystyk na żywo (Pozycje, Średnia, Tempo) */
       .stats-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
       }
 
-      @media (min-width: 480px) {
-        .stats-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
-
-        .stats-grid.slow-flow {
-          grid-template-columns: repeat(2, 1fr);
-        }
+      .stats-grid.slow-flow {
+        grid-template-columns: 1fr;
       }
 
       .stats-grid.slow-flow .stat-card-speed {
@@ -910,24 +1095,31 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
-        padding: 11px 12px;
+        padding: 10px 10px;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 3px;
+        min-width: 0;
       }
 
       .stat-label {
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .stat-value {
-        font-size: 1.18rem;
+        font-size: clamp(0.98rem, 3.8vw, 1.18rem);
         font-weight: 700;
         color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .stat-value.good {
@@ -938,11 +1130,64 @@
         color: var(--red);
       }
 
-      /* Pasek dodatkowych wniosków (bez przeładowania siatki) */
+      /* Zbiorcza, kompaktowa kafelka na pozostałe statystyki sesji */
+      .stats-summary-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 9px 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .stats-summary-top {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px 10px;
+      }
+
+      .stats-summary-card.slow-flow .stats-summary-top {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-summary-card.slow-flow .stat-secondary-speed {
+        display: none;
+      }
+
+      .stats-mini-item {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        min-width: 0;
+      }
+
+      .stats-mini-label {
+        font-size: 0.64rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stats-mini-val {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
       .insights-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        gap: 6px 10px;
+        padding-top: 7px;
+        border-top: 1px solid var(--border);
       }
 
       .insights-grid[hidden] {
@@ -950,27 +1195,23 @@
       }
 
       .insight-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        padding: 9px 10px;
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: 1px;
         min-width: 0;
       }
 
       .insight-val {
-        font-size: 0.96rem;
+        font-size: 0.86rem;
         font-weight: 700;
-        color: var(--text);
+        color: var(--text-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       .insight-sub {
-        font-size: 0.7rem;
+        font-size: 0.66rem;
         color: var(--text-dim);
         white-space: nowrap;
         overflow: hidden;
@@ -985,12 +1226,6 @@
         color: var(--red);
       }
 
-      @media (max-width: 380px) {
-        .insights-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
       /* Karta wykresu SVG */
       .chart-card {
         display: flex;
@@ -1002,7 +1237,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 4px 8px;
         min-height: 20px;
       }
 
@@ -1010,6 +1246,11 @@
         font-size: 0.78rem;
         color: var(--text-muted);
         font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .chart-hover-info[hidden] {
+        display: none;
       }
 
       .chart-legend {
@@ -1080,22 +1321,55 @@
       }
 
       .stage-highlights {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 6px 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stage-highlights:empty {
+        display: none;
       }
 
       .stage-highlight-chip {
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 5px 9px;
-        font-size: 0.75rem;
-        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
       }
 
-      .stage-highlight-chip strong {
+      .stage-highlight-k {
+        font-size: 0.62rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stage-highlight-v {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stage-highlight-v strong {
         color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stage-highlight-v .stage-highlight-warn {
+        color: #fbbf24;
       }
 
       .stage-table-wrap {
@@ -1293,6 +1567,7 @@
       .lap-stages-detail {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 6px;
         padding: 0 4px 10px 42px;
       }
@@ -1309,8 +1584,61 @@
         color: var(--text-muted);
       }
 
+      .lap-stage-chip.broken {
+        border-color: rgba(245, 158, 11, 0.5);
+        background: rgba(245, 158, 11, 0.1);
+        color: #fde68a;
+      }
+
       .lap-stage-chip strong {
         color: var(--text);
+      }
+
+      .lap-split-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--card-elevated);
+        color: var(--text-dim);
+        font-size: 0.72rem;
+        font-weight: 800;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+
+      .lap-split-btn:hover {
+        border-color: var(--text-dim);
+        color: var(--text);
+      }
+
+      .lap-split-btn.broken {
+        background: rgba(245, 158, 11, 0.2);
+        border-color: rgba(245, 158, 11, 0.65);
+        color: #fbbf24;
+      }
+
+      .lap-split-note {
+        width: 100%;
+        font-size: 0.71rem;
+        color: #fbbf24;
+        line-height: 1.35;
+      }
+
+      .lap-split-flag {
+        display: inline-block;
+        margin-left: 4px;
+        font-size: 0.68rem;
+        color: #fbbf24;
+        font-weight: 700;
       }
 
       .lap-num {
@@ -1419,7 +1747,7 @@
       .history-body {
         display: none;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
         margin-top: 12px;
         padding-top: 12px;
         border-top: 1px solid var(--border);
@@ -1431,12 +1759,17 @@
 
       .history-item {
         background: var(--bg);
-        border: 1px solid var(--border);
+        border: 1px solid var(--border-strong);
         border-radius: var(--radius-sm);
-        padding: 11px 12px;
+        padding: 12px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 9px;
+        transition: border-color 0.15s;
+      }
+
+      .history-item.expanded {
+        border-color: var(--blue-border);
       }
 
       .history-item-top {
@@ -1483,6 +1816,10 @@
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 6px;
+      }
+
+      .history-item-stats.three-cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .h-stat {
@@ -1535,7 +1872,7 @@
 
       .history-actions {
         display: flex;
-        gap: 6px;
+        gap: 10px;
         align-items: center;
         flex-shrink: 0;
       }
@@ -1546,10 +1883,11 @@
         justify-content: space-between;
         gap: 8px;
         flex-wrap: wrap;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        padding: 8px 10px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        padding: 0 2px 10px;
       }
 
       .history-toolbar-hint {
@@ -1569,19 +1907,18 @@
       .history-content {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 18px;
       }
 
       .history-period-group {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
       }
 
       .history-period-header,
       .history-day-header {
         width: 100%;
-        border-radius: var(--radius-sm);
         color: var(--text);
         display: flex;
         align-items: center;
@@ -1593,13 +1930,15 @@
       }
 
       .history-period-header {
-        background: var(--card-elevated);
-        border: 1px solid var(--border);
-        padding: 8px 11px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        padding: 2px 2px 8px;
       }
 
-      .history-period-header:hover {
-        border-color: var(--border-strong);
+      .history-period-header:hover .history-period-title {
+        color: #bfdbfe;
       }
 
       .history-group-left {
@@ -1611,84 +1950,92 @@
       }
 
       .history-period-title {
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--text);
+        font-size: 0.76rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #93c5fd;
+        transition: color 0.15s;
       }
 
       .history-group-meta {
         font-size: 0.73rem;
         font-weight: 600;
-        color: var(--text-muted);
+        color: var(--text-dim);
       }
 
       .history-period-list {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
       }
 
       .history-day-group {
-        background: rgba(14, 16, 20, 0.55);
-        border: 1px solid var(--border-strong);
-        border-left: 3px solid var(--blue);
-        border-radius: var(--radius-sm);
-        overflow: hidden;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
 
       .history-day-header {
         background: transparent;
         border: none;
         border-radius: 0;
-        padding: 9px 11px;
+        padding: 2px 2px 4px;
       }
 
-      .history-day-header:hover {
-        background: rgba(255, 255, 255, 0.02);
+      .history-day-header:hover .history-day-title {
+        color: #bfdbfe;
       }
 
       .history-day-title {
         font-size: 0.82rem;
         font-weight: 700;
         color: var(--text);
+        transition: color 0.15s;
       }
 
       .history-day-list {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding: 9px;
-        border-top: 1px solid var(--border);
+        gap: 10px;
+        padding: 2px 0 2px 10px;
+        margin-left: 3px;
+        border-left: 2px solid var(--blue);
       }
 
-      .history-expand-btn {
-        width: 28px;
-        height: 28px;
-        border-radius: 7px;
+      .history-expand-bar {
+        width: 100%;
         border: 1px solid var(--border-strong);
+        border-radius: 8px;
         background: var(--card-elevated);
-        color: var(--text-muted);
+        color: var(--text);
+        padding: 8px 11px;
         font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
+        gap: 8px;
         touch-action: manipulation;
         transition:
-          transform 0.2s,
           border-color 0.15s,
+          background 0.15s,
           color 0.15s;
       }
 
-      .history-expand-btn:hover {
+      .history-expand-bar:hover {
         border-color: var(--blue);
-        color: var(--text);
+        background: #222734;
       }
 
-      .history-expand-btn.open {
-        transform: rotate(180deg);
-        color: var(--text);
+      .history-expand-bar[aria-expanded="true"] {
+        border-color: var(--blue-border);
+        background: rgba(59, 130, 246, 0.1);
+        color: #bfdbfe;
       }
 
       .history-item-stats.clickable {
@@ -1700,7 +2047,7 @@
         flex-direction: column;
         gap: 10px;
         padding-top: 10px;
-        border-top: 1px solid var(--border);
+        border-top: 1px solid rgba(38, 43, 54, 0.7);
       }
 
       .history-detail-bar {
@@ -1726,38 +2073,18 @@
         padding-top: 2px;
       }
 
-      .history-laps-list {
-        max-height: 210px;
-        overflow-y: auto;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        background: var(--card);
-        padding: 2px 8px;
+      .history-chart-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 2px 0 0;
       }
 
-      .history-lap-item {
-        border-bottom: 1px solid rgba(38, 43, 54, 0.55);
-      }
-
-      .history-lap-item:last-child {
-        border-bottom: none;
-      }
-
-      .history-lap-row {
-        display: grid;
-        grid-template-columns: minmax(28px, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(56px, auto);
-        gap: 6px;
-        align-items: center;
-        padding: 7px 2px;
-        font-size: 0.81rem;
-      }
-
-      .history-lap-row.slow-flow {
-        grid-template-columns: minmax(28px, auto) minmax(0, 1fr) minmax(0, 1fr);
-      }
-
-      .history-laps-list .lap-stages-detail {
-        padding: 0 2px 7px 36px;
+      .history-chart-box {
+        height: 145px;
       }
 
       /* Okno dialogowe (zamiast confirm/alert) */
@@ -2003,6 +2330,10 @@
             Kolejność i usuwanie etapów są zablokowane w trakcie aktywnego cyklu.
           </p>
         </div>
+        <div class="tag-config-wrap">
+          <span class="field-label">Zapisane szybkie tagi</span>
+          <div id="presetTagEditorList" class="tag-pills-wrap"></div>
+        </div>
         <div class="setting-row">
           <span class="setting-desc"
             >Blokada podwójnego kliknięcia (1,5 s po zaliczeniu)</span
@@ -2027,10 +2358,13 @@
         </div>
 
         <div id="stageBanner" class="stage-banner tabular" hidden>
-          <span id="stageBannerKicker" class="stage-banner-kicker"
-            >Aktualny etap · 1 z 3</span
-          >
-          <div id="stageBannerName" class="stage-banner-name">Etap 1</div>
+          <div class="stage-banner-head">
+            <div id="stageBannerName" class="stage-banner-name">
+              <span id="stageBannerDot" class="stage-banner-dot"></span>
+              <span id="stageBannerTitle">Etap 1</span>
+            </div>
+            <span id="stageBannerKicker" class="stage-banner-kicker">1 / 3</span>
+          </div>
           <div id="stageBannerTrail" class="stage-trail"></div>
         </div>
 
@@ -2053,10 +2387,6 @@
         <span id="mainBtnTop" class="main-btn-top tabular"
           >Gotowy do startu</span
         >
-        <span id="mainBtnStage" class="main-btn-stage" hidden>
-          <span id="mainBtnStageDot" class="main-btn-stage-dot"></span>
-          <span id="mainBtnStageName">Etap 1</span>
-        </span>
         <span id="mainBtnTimer" class="main-btn-timer tabular">00:00.00</span>
         <span id="mainBtnSub" class="main-btn-sub tabular" hidden
           >Cykl: 00:00.00</span
@@ -2065,12 +2395,22 @@
         <span id="cooldownBar" class="cooldown-bar"></span>
       </button>
 
-      <div class="controls-row">
+      <div id="controlsRow" class="controls-row">
         <button id="pauseBtn" class="ctrl-btn" type="button" disabled>
           Pauza
         </button>
         <button id="undoBtn" class="ctrl-btn" type="button" disabled>
           Cofnij ostatnią
+        </button>
+        <button
+          id="stageSplitFixBtn"
+          class="ctrl-btn"
+          type="button"
+          aria-pressed="false"
+          disabled
+          hidden
+        >
+          Błędna granica
         </button>
         <button
           id="finishBtn"
@@ -2082,72 +2422,116 @@
         </button>
       </div>
 
-      <!-- 4. Siatka statystyk na żywo -->
+      <!-- Szybkie tagi powodów dla bieżącego cyklu -->
+      <section
+        id="cycleTagsSection"
+        class="card cycle-tags-card"
+        aria-label="Tagi bieżącego cyklu"
+      >
+        <div class="cycle-tags-bar">
+          <div id="cycleTagPills" class="tag-pills-wrap"></div>
+          <div class="cycle-tags-actions">
+            <span
+              id="cycleTagActiveBadge"
+              class="tag-active-badge tabular"
+              title="Aktywne tagi w bieżącym cyklu"
+              hidden
+              >0</span
+            >
+            <button
+              id="toggleCustomTagBtn"
+              class="mini-btn"
+              type="button"
+              title="Dodaj własny tag"
+            >
+              + Tag
+            </button>
+          </div>
+        </div>
+        <div id="customTagRow" class="custom-tag-row" hidden>
+          <input
+            id="customTagInput"
+            class="input-box custom-tag-input"
+            type="text"
+            maxlength="36"
+            placeholder="np. #pomyliłem lokalizację"
+            aria-label="Nowy tag dla bieżącego cyklu"
+          />
+          <button id="addCustomTagBtn" class="mini-btn" type="button">
+            Dodaj
+          </button>
+        </div>
+      </section>
+
+      <!-- Minimalistyczny wykres w czystym SVG -->
+      <section class="card chart-card" aria-label="Wykres czasów pozycji">
+        <div class="chart-meta">
+          <span id="chartTitle" class="panel-title">Czasy pozycji względem progu</span>
+        </div>
+        <div id="chartHoverInfo" class="chart-hover-info tabular" hidden></div>
+        <div id="chartLegend" class="chart-legend" hidden></div>
+        <div id="chartBox" class="chart-box">
+          <div class="chart-empty">
+            Zalicz pierwszą pozycję, aby zobaczyć wykres
+          </div>
+        </div>
+      </section>
+
+      <!-- Najważniejsze kafelki statystyk sesji (Pozycje, Średnia, Tempo) -->
       <section
         id="statsGrid"
         class="stats-grid"
-        aria-label="Statystyki bieżącej sesji"
+        aria-label="Główne statystyki bieżącej sesji"
       >
         <div class="stat-card">
           <span class="stat-label">Pozycje</span>
           <span id="statCount" class="stat-value tabular">0</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Czas łączny</span>
-          <span id="statTotal" class="stat-value tabular">00:00:00</span>
         </div>
         <div class="stat-card stat-card-speed">
           <span class="stat-label">Średnia</span>
           <span id="statAvg" class="stat-value tabular">--:--.--</span>
         </div>
         <div class="stat-card stat-card-speed">
-          <span class="stat-label">Mediana</span>
-          <span id="statMedian" class="stat-value tabular">--:--.--</span>
-        </div>
-        <div class="stat-card stat-card-speed">
           <span class="stat-label">Tempo</span>
           <span id="statRate" class="stat-value tabular">0,00 / h</span>
         </div>
-        <div class="stat-card stat-card-speed">
-          <span class="stat-label">Najlepszy czas</span>
-          <span id="statBest" class="stat-value tabular">--:--.--</span>
-        </div>
       </section>
 
-      <!-- Pasek dodatkowych statystyk sesji -->
+      <!-- Jedna mniejsza kafelka zbiorcza na pozostałe statystyki sesji -->
       <section
-        id="insightsStrip"
-        class="insights-grid"
-        aria-label="Trendy i skuteczność sesji"
-        hidden
+        id="statsSummaryCard"
+        class="stats-summary-card"
+        aria-label="Pozostałe statystyki sesji"
       >
-        <div class="insight-card">
-          <span id="insight1Label" class="stat-label">Ost. 5 cykli</span>
-          <span id="insight1Val" class="insight-val tabular">--:--.--</span>
-          <span id="insight1Sub" class="insight-sub tabular"></span>
+        <div class="stats-summary-top">
+          <div class="stats-mini-item">
+            <span class="stats-mini-label">Czas łączny</span>
+            <span id="statTotal" class="stats-mini-val tabular">00:00:00</span>
+          </div>
+          <div class="stats-mini-item stat-secondary-speed">
+            <span class="stats-mini-label">Najlepszy czas</span>
+            <span id="statBest" class="stats-mini-val tabular">--:--.--</span>
+          </div>
+          <div class="stats-mini-item stat-secondary-speed">
+            <span class="stats-mini-label">Najgorszy czas</span>
+            <span id="statWorst" class="stats-mini-val tabular">--:--.--</span>
+          </div>
         </div>
-        <div class="insight-card">
-          <span id="insight2Label" class="stat-label">W progu</span>
-          <span id="insight2Val" class="insight-val tabular">0 / 0</span>
-          <span id="insight2Sub" class="insight-sub tabular"></span>
-        </div>
-        <div class="insight-card">
-          <span id="insight3Label" class="stat-label">Bez najgorszego</span>
-          <span id="insight3Val" class="insight-val tabular">--:--.--</span>
-          <span id="insight3Sub" class="insight-sub tabular"></span>
-        </div>
-      </section>
-
-      <!-- 5. Minimalistyczny wykres w czystym SVG -->
-      <section class="card chart-card" aria-label="Wykres czasów pozycji">
-        <div class="chart-meta">
-          <span id="chartTitle" class="panel-title">Czasy pozycji względem progu</span>
-          <span id="chartHoverInfo" class="chart-hover-info tabular"></span>
-        </div>
-        <div id="chartLegend" class="chart-legend" hidden></div>
-        <div id="chartBox" class="chart-box">
-          <div class="chart-empty">
-            Zalicz pierwszą pozycję, aby zobaczyć wykres
+        <div id="insightsStrip" class="insights-grid" hidden>
+          <div class="insight-card">
+            <span id="insight1Label" class="stats-mini-label">Ost. 5 cykli</span>
+            <span id="insight1Val" class="insight-val tabular">--:--.--</span>
+            <span id="insight1Sub" class="insight-sub tabular"></span>
+          </div>
+          <div class="insight-card">
+            <span id="insight2Label" class="stats-mini-label">W progu</span>
+            <span id="insight2Val" class="insight-val tabular">0 / 0</span>
+            <span id="insight2Sub" class="insight-sub tabular"></span>
+          </div>
+          <div class="insight-card">
+            <span id="insight3Label" class="stats-mini-label">Bez najgorszego</span>
+            <span id="insight3Val" class="insight-val tabular">--:--.--</span>
+            <span id="insight3Sub" class="insight-sub tabular"></span>
           </div>
         </div>
       </section>
@@ -2162,23 +2546,22 @@
         <div class="panel-header">
           <span class="panel-title">Analiza etapów</span>
           <span id="stageIdealPill" class="stage-ideal-pill tabular"
-            >Idealny cykl: --:--.--</span
+            >Cykle etapowe: 0</span
           >
         </div>
-        <div id="stageHighlights" class="stage-highlights"></div>
         <div class="stage-table-wrap">
           <table class="stage-stats-table tabular">
             <thead>
               <tr>
                 <th>Etap</th>
                 <th>Średnia</th>
-                <th>Mediana</th>
                 <th>Min – Max</th>
               </tr>
             </thead>
             <tbody id="stageStatsBody"></tbody>
           </table>
         </div>
+        <div id="stageHighlights" class="stage-highlights"></div>
       </section>
 
       <!-- 6. Lista pomiarów i eksport -->
@@ -2295,11 +2678,15 @@
           return ["Etap 1", "Etap 2", "Etap 3"];
         }
 
+        function createDefaultTagPresets() {
+          return ["#odłożyłem palety", "#pomyliłem lokalizację"];
+        }
+
         /* Domyślny stan aplikacji */
         function createDefaultState() {
           return {
             status: "idle", // "idle" | "running" | "paused"
-            laps: [], // [{ id: string, durationMs: number, stages?: Array<{name, durationMs}> }]
+            laps: [], // [{ id: string, durationMs: number, stages?: Array<{name, durationMs}>, tags?: Array<string> }]
             currentLapStartTs: null,
             currentLapAccumulatedMs: 0,
             targetSeconds: 360, // domyślnie 06:00 (10.0 / godz.)
@@ -2308,6 +2695,9 @@
             stageNames: createDefaultStageNames(),
             currentStageIndex: 0,
             currentCycleStages: [],
+            currentCycleBrokenSplits: [],
+            savedTags: createDefaultTagPresets(),
+            currentCycleTags: [],
             history: [],
           };
         }
@@ -2319,8 +2709,10 @@
         let storageWarningShown = false;
         let chartResizeTimer = null;
         let selectedStageFilter = null;
+        let chartHatchSeq = 0;
         const expandedLapIds = new Set();
         const expandedHistoryIds = new Set();
+        const historyStageFilters = new Map();
         const userToggledHistoryPeriods = new Map();
         const userToggledHistoryDays = new Map();
 
@@ -2351,8 +2743,10 @@
           balanceValue: document.getElementById("balanceValue"),
           stageBanner: document.getElementById("stageBanner"),
           stageBannerKicker: document.getElementById("stageBannerKicker"),
-          stageBannerName: document.getElementById("stageBannerName"),
+          stageBannerDot: document.getElementById("stageBannerDot"),
+          stageBannerTitle: document.getElementById("stageBannerTitle"),
           stageBannerTrail: document.getElementById("stageBannerTrail"),
+          stageSplitFixBtn: document.getElementById("stageSplitFixBtn"),
           currentLapLabel: document.getElementById("currentLapLabel"),
           currentLapDelta: document.getElementById("currentLapDelta"),
           currentLapProgress: document.getElementById("currentLapProgress"),
@@ -2360,25 +2754,31 @@
           mainBtn: document.getElementById("mainBtn"),
           mainBtnStageBar: document.getElementById("mainBtnStageBar"),
           mainBtnTop: document.getElementById("mainBtnTop"),
-          mainBtnStage: document.getElementById("mainBtnStage"),
-          mainBtnStageDot: document.getElementById("mainBtnStageDot"),
-          mainBtnStageName: document.getElementById("mainBtnStageName"),
           mainBtnTimer: document.getElementById("mainBtnTimer"),
           mainBtnSub: document.getElementById("mainBtnSub"),
           mainBtnAction: document.getElementById("mainBtnAction"),
           cooldownBar: document.getElementById("cooldownBar"),
 
+          controlsRow: document.getElementById("controlsRow"),
           pauseBtn: document.getElementById("pauseBtn"),
           undoBtn: document.getElementById("undoBtn"),
           finishBtn: document.getElementById("finishBtn"),
+          presetTagEditorList: document.getElementById("presetTagEditorList"),
+          cycleTagActiveBadge: document.getElementById("cycleTagActiveBadge"),
+          toggleCustomTagBtn: document.getElementById("toggleCustomTagBtn"),
+          cycleTagPills: document.getElementById("cycleTagPills"),
+          customTagRow: document.getElementById("customTagRow"),
+          customTagInput: document.getElementById("customTagInput"),
+          addCustomTagBtn: document.getElementById("addCustomTagBtn"),
 
           statsGrid: document.getElementById("statsGrid"),
+          statsSummaryCard: document.getElementById("statsSummaryCard"),
           statCount: document.getElementById("statCount"),
           statTotal: document.getElementById("statTotal"),
           statAvg: document.getElementById("statAvg"),
-          statMedian: document.getElementById("statMedian"),
           statRate: document.getElementById("statRate"),
           statBest: document.getElementById("statBest"),
+          statWorst: document.getElementById("statWorst"),
 
           insightsStrip: document.getElementById("insightsStrip"),
           insight1Label: document.getElementById("insight1Label"),
@@ -2442,6 +2842,94 @@
           return valid.length > 0 ? valid : null;
         }
 
+        function sanitizeTagString(raw) {
+          if (typeof raw !== "string") return null;
+          const collapsed = raw.trim().replace(/\s+/g, " ");
+          if (!collapsed) return null;
+          const withoutHash = collapsed.replace(/^#+/, "").trim();
+          if (!withoutHash) return null;
+          return `#${withoutHash}`.slice(0, 36);
+        }
+
+        function sanitizeTagsArray(arr, maxCount = 10) {
+          if (!Array.isArray(arr)) return null;
+          const seen = new Set();
+          const valid = [];
+          for (let i = 0; i < arr.length; i++) {
+            const clean = sanitizeTagString(arr[i]);
+            if (!clean) continue;
+            const key = clean.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            valid.push(clean);
+            if (valid.length >= maxCount) break;
+          }
+          return valid.length > 0 ? valid : null;
+        }
+
+        function sanitizeBrokenSplits(arr, stageCount) {
+          if (!Array.isArray(arr) || !Number.isInteger(stageCount) || stageCount < 2) {
+            return null;
+          }
+          const seen = new Set();
+          const valid = [];
+          for (let i = 0; i < arr.length; i++) {
+            const b = arr[i];
+            if (
+              typeof b === "number" &&
+              Number.isInteger(b) &&
+              b >= 0 &&
+              b < stageCount - 1 &&
+              !seen.has(b)
+            ) {
+              seen.add(b);
+              valid.push(b);
+            }
+          }
+          if (valid.length === 0) return null;
+          valid.sort((a, b) => a - b);
+          return valid;
+        }
+
+        function getBrokenStageIndicesSet(brokenSplits) {
+          const set = new Set();
+          if (!Array.isArray(brokenSplits)) return set;
+          for (let i = 0; i < brokenSplits.length; i++) {
+            const b = brokenSplits[i];
+            if (typeof b === "number" && Number.isInteger(b) && b >= 0) {
+              set.add(b);
+              set.add(b + 1);
+            }
+          }
+          return set;
+        }
+
+        function getMergedStageSegments(stages, brokenSplits) {
+          if (!Array.isArray(stages) || stages.length === 0) return [];
+          const splitSet = new Set(Array.isArray(brokenSplits) ? brokenSplits : []);
+          const segments = [];
+          let startIdx = 0;
+          while (startIdx < stages.length) {
+            let endIdx = startIdx;
+            let durationMs = stages[startIdx].durationMs;
+            const names = [stages[startIdx].name];
+            while (endIdx < stages.length - 1 && splitSet.has(endIdx)) {
+              endIdx += 1;
+              durationMs += stages[endIdx].durationMs;
+              names.push(stages[endIdx].name);
+            }
+            segments.push({
+              startIdx,
+              endIdx,
+              isMerged: endIdx > startIdx,
+              durationMs,
+              name: names.join(" + "),
+            });
+            startIdx = endIdx + 1;
+          }
+          return segments;
+        }
+
         function sanitizeLapItem(l, requireId) {
           if (!l || typeof l !== "object") return null;
           if (requireId && (typeof l.id !== "string" || l.id.length === 0)) {
@@ -2457,7 +2945,16 @@
           const clean = { durationMs: l.durationMs };
           if (requireId) clean.id = l.id;
           const stages = sanitizeStagesArray(l.stages);
-          if (stages) clean.stages = stages;
+          if (stages) {
+            clean.stages = stages;
+            const brokenSplits = sanitizeBrokenSplits(
+              l.brokenSplits,
+              stages.length,
+            );
+            if (brokenSplits) clean.brokenSplits = brokenSplits;
+          }
+          const tags = sanitizeTagsArray(l.tags, 10);
+          if (tags) clean.tags = tags;
           return clean;
         }
 
@@ -2596,6 +3093,19 @@
               ? Math.max(0, Math.min(stageNames.length - 1, rawStageIdx))
               : 0;
 
+            const savedTags = Array.isArray(parsed.savedTags)
+              ? sanitizeTagsArray(parsed.savedTags, 20) || []
+              : createDefaultTagPresets();
+            const currentCycleTags =
+              sanitizeTagsArray(parsed.currentCycleTags, 10) || [];
+
+            const currentCycleBrokenSplits = isActiveStages
+              ? sanitizeBrokenSplits(
+                  parsed.currentCycleBrokenSplits,
+                  currentStageIndex + 1,
+                ) || []
+              : [];
+
             return {
               status,
               laps: Array.isArray(parsed.laps)
@@ -2622,6 +3132,9 @@
               stageNames,
               currentStageIndex,
               currentCycleStages: isActiveStages ? currentCycleStages : [],
+              currentCycleBrokenSplits,
+              savedTags,
+              currentCycleTags,
               history: Array.isArray(parsed.history)
                 ? parsed.history.map(sanitizeHistoryItem).filter(Boolean)
                 : [],
@@ -2740,6 +3253,14 @@
           return sum;
         }
 
+        function getCompletedTotalMs() {
+          let sum = 0;
+          for (let i = 0; i < state.laps.length; i++) {
+            sum += state.laps[i].durationMs;
+          }
+          return sum;
+        }
+
         function computeStats() {
           const count = state.laps.length;
           const targetMs = state.targetSeconds * 1000;
@@ -2839,11 +3360,15 @@
           if (stageLaps.length === 0) return null;
 
           let maxStages = 0;
-          let totalStageCyclesMs = 0;
+          let excludedSplitsCount = 0;
+          let totalCycleDurationMs = 0;
           for (let i = 0; i < stageLaps.length; i++) {
-            totalStageCyclesMs += stageLaps[i].durationMs;
+            totalCycleDurationMs += stageLaps[i].durationMs;
             if (stageLaps[i].stages.length > maxStages) {
               maxStages = stageLaps[i].stages.length;
+            }
+            if (Array.isArray(stageLaps[i].brokenSplits)) {
+              excludedSplitsCount += stageLaps[i].brokenSplits.length;
             }
           }
 
@@ -2855,23 +3380,30 @@
 
           for (let idx = 0; idx < maxStages; idx++) {
             const durations = [];
+            let hasObservation = false;
             let lastSeenName = "";
             let sum = 0;
             let minMs = Infinity;
             let maxMs = 0;
 
             for (let i = 0; i < stageLaps.length; i++) {
-              const st = stageLaps[i].stages[idx];
+              const lap = stageLaps[i];
+              const st = lap.stages[idx];
               if (st) {
+                hasObservation = true;
+                lastSeenName = st.name;
+                const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
+                if (brokenSet.has(idx)) {
+                  continue;
+                }
                 durations.push(st.durationMs);
                 sum += st.durationMs;
                 if (st.durationMs < minMs) minMs = st.durationMs;
                 if (st.durationMs > maxMs) maxMs = st.durationMs;
-                lastSeenName = st.name;
               }
             }
 
-            if (durations.length === 0) {
+            if (!hasObservation) {
               allStagesPresent = false;
               continue;
             }
@@ -2880,6 +3412,26 @@
               useCurrentNames && state.stageNames[idx]
                 ? state.stageNames[idx]
                 : lastSeenName || `Etap ${idx + 1}`;
+
+            if (durations.length === 0) {
+              allStagesPresent = false;
+              rows.push({
+                idx,
+                name,
+                color: STAGE_COLORS[idx % STAGE_COLORS.length],
+                count: 0,
+                totalMs: 0,
+                avgMs: 0,
+                medianMs: 0,
+                minMs: 0,
+                maxMs: 0,
+                spreadMs: 0,
+                sharePct: null,
+                trend: null,
+              });
+              continue;
+            }
+
             const avgMs = sum / durations.length;
             const sorted = durations.slice().sort((a, b) => a - b);
             const mid = Math.floor(sorted.length / 2);
@@ -2888,8 +3440,6 @@
                 ? sorted[mid]
                 : (sorted[mid - 1] + sorted[mid]) / 2;
             const spreadMs = maxMs - minMs;
-            const sharePct =
-              totalStageCyclesMs > 0 ? (sum / totalStageCyclesMs) * 100 : 0;
 
             let trend = null;
             if (durations.length >= 4) {
@@ -2918,26 +3468,50 @@
               minMs,
               maxMs,
               spreadMs,
-              sharePct,
+              sharePct: 0,
               trend,
             };
             rows.push(row);
 
-            if (!bottleneck || row.totalMs > bottleneck.totalMs) {
+            if (!bottleneck || row.avgMs > bottleneck.avgMs) {
               bottleneck = row;
             }
-            if (!mostVariable || row.spreadMs > mostVariable.spreadMs) {
+            if (
+              row.count >= 2 &&
+              (!mostVariable || row.spreadMs > mostVariable.spreadMs)
+            ) {
               mostVariable = row;
             }
           }
 
           if (rows.length === 0) return null;
+          const hasAllValidRows = rows.every((r) => r.count > 0);
+          if (hasAllValidRows) {
+            let sumOfAvgMs = 0;
+            for (let i = 0; i < rows.length; i++) {
+              sumOfAvgMs += rows[i].avgMs;
+            }
+            for (let i = 0; i < rows.length; i++) {
+              rows[i].sharePct =
+                sumOfAvgMs > 0 ? (rows[i].avgMs / sumOfAvgMs) * 100 : 0;
+            }
+          } else {
+            const avgTotalCycleMs = totalCycleDurationMs / stageLaps.length;
+            for (let i = 0; i < rows.length; i++) {
+              rows[i].sharePct =
+                rows[i].count > 0 && avgTotalCycleMs > 0
+                  ? Math.min(100, (rows[i].avgMs / avgTotalCycleMs) * 100)
+                  : null;
+            }
+          }
+
           return {
             cycleCount: stageLaps.length,
+            excludedSplitsCount,
             rows,
             idealCycleMs: allStagesPresent ? idealCycleMs : 0,
             bottleneck,
-            mostVariable: stageLaps.length >= 2 ? mostVariable : null,
+            mostVariable,
           };
         }
 
@@ -3054,9 +3628,11 @@
         function renderStageBanner() {
           if (state.mode !== "stages") {
             els.stageBanner.hidden = true;
+            els.stageSplitFixBtn.hidden = true;
             return;
           }
           els.stageBanner.hidden = false;
+          els.stageSplitFixBtn.hidden = false;
           const stageCount = state.stageNames.length;
           const safeStageIdx = Math.max(
             0,
@@ -3069,12 +3645,13 @@
             : state.stageNames[safeStageIdx];
 
           els.stageBanner.style.borderLeftColor = stageColor;
+          els.stageBannerDot.style.background = stageColor;
           els.stageBannerKicker.textContent = isIdle
-            ? `Gotowy · Etap 1 z ${stageCount}`
+            ? `Gotowy · 1/${stageCount}`
             : state.status === "paused"
-              ? `Wstrzymano · Etap ${safeStageIdx + 1} z ${stageCount}`
-              : `Aktualny etap · ${safeStageIdx + 1} z ${stageCount}`;
-          els.stageBannerName.textContent = currentName;
+              ? `Pauza · ${safeStageIdx + 1}/${stageCount}`
+              : `${safeStageIdx + 1} / ${stageCount}`;
+          els.stageBannerTitle.textContent = currentName;
 
           const parts = [];
           for (let i = 0; i < stageCount; i++) {
@@ -3088,9 +3665,30 @@
               parts.push(`<span class="stage-trail-item">${label}</span>`);
             }
           }
-          els.stageBannerTrail.innerHTML = parts.join(
-            '<span class="stage-trail-sep">→</span>',
-          );
+          const splitSet = new Set(state.currentCycleBrokenSplits || []);
+          let trailHtml = "";
+          for (let i = 0; i < parts.length; i++) {
+            if (i > 0) {
+              const isBrokenSplit = splitSet.has(i - 1);
+              trailHtml += isBrokenSplit
+                ? '<span class="stage-trail-sep broken" title="Błędna granica — złączone">+</span>'
+                : '<span class="stage-trail-sep">→</span>';
+            }
+            trailHtml += parts[i];
+          }
+          els.stageBannerTrail.innerHTML = trailHtml;
+
+          const canFixSplit = !isIdle && safeStageIdx > 0;
+          const isBroken = canFixSplit && splitSet.has(safeStageIdx - 1);
+          els.stageSplitFixBtn.disabled = !canFixSplit;
+          els.stageSplitFixBtn.classList.toggle("split-active", isBroken);
+          els.stageSplitFixBtn.setAttribute("aria-pressed", String(isBroken));
+          els.stageSplitFixBtn.textContent = isBroken
+            ? "✓ Złączono"
+            : "Błędna granica";
+          els.stageSplitFixBtn.title = canFixSplit
+            ? `Błędna granica: ${state.stageNames[safeStageIdx - 1]} ↔ ${currentName}`
+            : "Dostępne od 2. etapu aktywnego cyklu";
         }
 
         /* Aktualizacja płynnych liczników (wywoływana w pętli rAF) */
@@ -3102,7 +3700,7 @@
             ? getActiveCycleFinishedStagesMs() + currentStageMs
             : currentStageMs;
           const targetMs = state.targetSeconds * 1000;
-          const stats = computeStats();
+          const completedTotalMs = getCompletedTotalMs();
 
           // Główny przycisk i jego stan
           const isLocked = nowTs < lockoutUntil;
@@ -3128,7 +3726,6 @@
           els.mainBtn.classList.toggle("slow-flow-active", isFlow);
           els.mainBtn.classList.toggle("stages-active", isStages);
           els.mainBtnStageBar.style.background = "transparent";
-          els.mainBtnStage.hidden = !isStages;
           els.mainBtnSub.hidden = !isStages || state.status === "idle";
           els.mainBtnAction.hidden = isStages && state.status === "running";
 
@@ -3138,21 +3735,14 @@
             0,
             Math.min(stageCount - 1, state.currentStageIndex),
           );
-          const currentStageName = state.stageNames[safeStageIdx];
           const currentStageColor =
             STAGE_COLORS[safeStageIdx % STAGE_COLORS.length];
-
-          if (isStages) {
-            els.mainBtnStageDot.style.background = currentStageColor;
-            els.mainBtnStageName.textContent =
-              state.status === "idle" ? state.stageNames[0] : currentStageName;
-          }
 
           if (state.status === "idle") {
             if (isFlow) {
               els.mainBtnTop.textContent = "Tryb Slow Flow — gotowy";
             } else if (isStages) {
-              els.mainBtnTop.textContent = `Tryb etapowy · Etap 1 z ${stageCount}`;
+              els.mainBtnTop.textContent = "Tryb etapowy — gotowy";
             } else {
               els.mainBtnTop.textContent = "Gotowy do startu";
             }
@@ -3166,7 +3756,7 @@
             }
             if (isStages) {
               els.mainBtnStageBar.style.background = currentStageColor;
-              els.mainBtnTop.textContent = `Pozycja #${state.laps.length + 1} · Etap ${safeStageIdx + 1} z ${stageCount}`;
+              els.mainBtnTop.textContent = `Pozycja #${state.laps.length + 1}`;
               els.mainBtnTimer.textContent = formatLapMs(currentStageMs);
               els.mainBtnSub.textContent = `Cykl: ${formatLapMs(activeCycleMs)}`;
             } else {
@@ -3178,10 +3768,10 @@
             els.mainBtn.classList.add("paused");
             if (isStages) {
               els.mainBtnStageBar.style.background = currentStageColor;
-              els.mainBtnTop.textContent = `Wstrzymano · Pozycja #${state.laps.length + 1} · Etap ${safeStageIdx + 1} z ${stageCount}`;
+              els.mainBtnTop.textContent = `Wstrzymano — Pozycja #${state.laps.length + 1}`;
               els.mainBtnTimer.textContent = formatLapMs(currentStageMs);
               els.mainBtnSub.textContent = `Cykl: ${formatLapMs(activeCycleMs)}`;
-              els.mainBtnAction.textContent = "WZNÓW ETAP";
+              els.mainBtnAction.textContent = "WZNÓW POMIAR";
             } else {
               els.mainBtnTop.textContent = `Wstrzymano — Pozycja #${state.laps.length + 1}`;
               els.mainBtnTimer.textContent = formatMainTimer(currentStageMs);
@@ -3191,7 +3781,7 @@
 
           // Czas łączny sesji (ukończone + aktywny cykl)
           const liveSessionTotalMs =
-            stats.completedTotalMs +
+            completedTotalMs +
             (state.status === "idle" ? 0 : activeCycleMs);
           els.statTotal.textContent = formatHMS(liveSessionTotalMs);
 
@@ -3333,21 +3923,19 @@
 
           // Przyciski sterujące
           const hasActivity = state.status !== "idle" || stats.count > 0;
-          const canUndo =
-            stats.count > 0 || state.currentCycleStages.length > 0;
           els.pauseBtn.disabled = state.status === "idle";
           els.pauseBtn.textContent =
             state.status === "paused" ? "Wznów" : "Pauza";
-          els.undoBtn.disabled = !canUndo;
-          els.undoBtn.textContent = isStages
-            ? "Cofnij etap"
-            : "Cofnij ostatnią";
+          els.undoBtn.hidden = isStages;
+          els.undoBtn.disabled = isStages || stats.count === 0;
+          els.undoBtn.textContent = "Cofnij ostatnią";
           els.finishBtn.disabled = !hasActivity;
           els.copyListBtn.disabled = stats.count === 0;
           els.exportCsvBtn.disabled = stats.count === 0;
 
           // Karty statystyk
           els.statsGrid.classList.toggle("slow-flow", isFlow);
+          els.statsSummaryCard.classList.toggle("slow-flow", isFlow);
           els.statCount.textContent = String(stats.count);
           els.statAvg.className = "stat-value tabular";
           if (stats.count > 0) {
@@ -3357,21 +3945,22 @@
                 stats.avgMs <= targetMs ? "good" : "bad",
               );
             }
-            els.statMedian.textContent = formatLapMs(stats.medianMs);
             els.statRate.textContent = `${formatPlDecimal(stats.ratePerHour, 2)} / h`;
             els.statBest.textContent = formatLapMs(stats.bestMs);
+            els.statWorst.textContent = formatLapMs(stats.worstMs);
           } else {
             els.statAvg.textContent = "--:--.--";
-            els.statMedian.textContent = "--:--.--";
             els.statRate.textContent = "0,00 / h";
             els.statBest.textContent = "--:--.--";
+            els.statWorst.textContent = "--:--.--";
           }
 
           renderInsights(stats, stageStats);
           renderSvgChart(stageStats);
           renderStageStats(stageStats);
+          renderCycleTags();
+          renderPresetTagEditor();
           renderLapList();
-          renderHistory();
         }
 
         function renderInsights(stats, stageStats) {
@@ -3410,49 +3999,48 @@
           els.insight2Sub.className = "insight-sub tabular";
           els.insight2Sub.textContent = `${ins.hitPct}% skuteczności`;
 
-          // 3. Idealny cykl (gdy są etapy) lub Bez najgorszego
-          if (stageStats && stageStats.idealCycleMs > 0) {
-            els.insight3Label.textContent = "Idealny cykl";
-            els.insight3Val.textContent = formatLapMs(stageStats.idealCycleMs);
-            els.insight3Sub.className = "insight-sub tabular";
-            els.insight3Sub.textContent = `Najgorszy: ${formatLapMs(stats.worstMs)}`;
-          } else {
-            els.insight3Label.textContent =
-              stats.count >= 3 ? "Bez najgorszego" : "Najgorszy czas";
-            els.insight3Val.textContent =
-              stats.count >= 3
-                ? formatLapMs(ins.trimmedAvgMs)
-                : formatLapMs(stats.worstMs);
-            els.insight3Sub.className = "insight-sub tabular";
-            els.insight3Sub.textContent =
-              stats.count >= 3
-                ? `Najgorszy: ${formatLapMs(stats.worstMs)}`
-                : "Średnia po 3. pozycji";
-          }
+          // 3. Bez najgorszego (średnia po odcięciu najdłuższego cyklu)
+          els.insight3Label.textContent = "Bez najgorszego";
+          els.insight3Val.textContent =
+            stats.count >= 3 ? formatLapMs(ins.trimmedAvgMs) : "--:--.--";
+          els.insight3Sub.className = "insight-sub tabular";
+          els.insight3Sub.textContent =
+            stats.count >= 3 ? "bez 1 najdłuższego" : "od 3. pozycji";
         }
 
         function buildStageStatsRowsHtml(stageStats) {
           let bodyHtml = "";
           for (let i = 0; i < stageStats.rows.length; i++) {
             const r = stageStats.rows[i];
+            const shareText =
+              r.count === 0
+                ? "wykluczony"
+                : r.sharePct !== null
+                  ? `${Math.round(r.sharePct)}%`
+                  : "—";
             const trendHtml =
               r.trend === "faster"
                 ? '<span class="stage-trend faster" title="Przyspiesza">↓</span>'
                 : r.trend === "slower"
                   ? '<span class="stage-trend slower" title="Zwalnia">↑</span>'
                   : "";
+            const avgCell =
+              r.count > 0 ? `${formatLapMs(r.avgMs)}${trendHtml}` : "—";
+            const rangeCell =
+              r.count > 0
+                ? `${formatShortMS(r.minMs / 1000)}–${formatShortMS(r.maxMs / 1000)}`
+                : "błędne granice";
             bodyHtml += `
               <tr>
                 <td>
                   <div class="stage-cell-name">
                     <span class="legend-dot" style="background:${r.color}"></span>
                     <span>${escapeHtml(r.name)}</span>
-                    <span class="stage-share">${Math.round(r.sharePct)}%</span>
+                    <span class="stage-share">${shareText}</span>
                   </div>
                 </td>
-                <td>${formatLapMs(r.avgMs)}${trendHtml}</td>
-                <td>${formatLapMs(r.medianMs)}</td>
-                <td>${formatShortMS(r.minMs / 1000)}–${formatShortMS(r.maxMs / 1000)}</td>
+                <td>${avgCell}</td>
+                <td>${rangeCell}</td>
               </tr>
             `;
           }
@@ -3465,20 +4053,28 @@
             return;
           }
           els.stageStatsCard.hidden = false;
-          els.stageIdealPill.textContent =
-            stageStats.idealCycleMs > 0
-              ? `Idealny cykl: ${formatLapMs(stageStats.idealCycleMs)}`
-              : `Cykle etapowe: ${stageStats.cycleCount}`;
+          els.stageIdealPill.textContent = `Cykle etapowe: ${stageStats.cycleCount}`;
 
           const chips = [];
           if (stageStats.bottleneck) {
+            const pct = Math.round(stageStats.bottleneck.sharePct);
+            const name = escapeHtml(stageStats.bottleneck.name);
             chips.push(
-              `<span class="stage-highlight-chip">Najdłuższy etap: <strong>${escapeHtml(stageStats.bottleneck.name)}</strong> (${Math.round(stageStats.bottleneck.sharePct)}%)</span>`,
+              `<div class="stage-highlight-chip" title="Najdłuższy etap: ${name} (${pct}%)"><span class="stage-highlight-k">Najdłuższy</span><span class="stage-highlight-v"><span class="legend-dot" style="background:${stageStats.bottleneck.color}"></span><strong>${name}</strong><span>${pct}%</span></span></div>`,
             );
           }
           if (stageStats.mostVariable) {
+            const deltaStr = formatShortMS(stageStats.mostVariable.spreadMs / 1000);
+            const name = escapeHtml(stageStats.mostVariable.name);
             chips.push(
-              `<span class="stage-highlight-chip">Największy rozrzut: <strong>${escapeHtml(stageStats.mostVariable.name)}</strong> (Δ ${formatShortMS(stageStats.mostVariable.spreadMs / 1000)})</span>`,
+              `<div class="stage-highlight-chip" title="Największy rozrzut: ${name} (Δ ${deltaStr})"><span class="stage-highlight-k">Najw. rozrzut</span><span class="stage-highlight-v"><span class="legend-dot" style="background:${stageStats.mostVariable.color}"></span><strong>${name}</strong><span>Δ ${deltaStr}</span></span></div>`,
+            );
+          }
+          if (stageStats.excludedSplitsCount > 0) {
+            const n = stageStats.excludedSplitsCount;
+            const unit = n === 1 ? "podział" : n < 5 ? "podziały" : "podziałów";
+            chips.push(
+              `<div class="stage-highlight-chip" title="Wykluczone podziały: ${n}"><span class="stage-highlight-k">Wykluczone</span><span class="stage-highlight-v"><strong class="stage-highlight-warn">${n}</strong><span>${unit}</span></span></div>`,
             );
           }
           els.stageHighlights.innerHTML = chips.join("");
@@ -3491,48 +4087,183 @@
           return "pozycjach";
         }
 
-        /* Renderowanie minimalistycznego wykresu słupkowego w czystym SVG */
-        function renderSvgChart(stageStats) {
-          els.chartHoverInfo.textContent = "";
-          const laps = state.laps;
-          if (laps.length === 0) {
-            els.chartLegend.hidden = true;
-            els.chartBox.innerHTML =
+        /* Renderowanie tagów bieżącego cyklu oraz zapisanych presetów */
+        function hasTagInList(list, tag) {
+          const targetKey = tag.toLowerCase();
+          return list.some((t) => t.toLowerCase() === targetKey);
+        }
+
+        function renderCycleTags() {
+          const allPills = [...state.savedTags];
+          for (let i = 0; i < state.currentCycleTags.length; i++) {
+            const t = state.currentCycleTags[i];
+            if (!hasTagInList(allPills, t)) allPills.push(t);
+          }
+
+          if (state.currentCycleTags.length > 0) {
+            els.cycleTagActiveBadge.hidden = false;
+            els.cycleTagActiveBadge.textContent = String(
+              state.currentCycleTags.length,
+            );
+          } else {
+            els.cycleTagActiveBadge.hidden = true;
+          }
+
+          if (allPills.length === 0) {
+            els.cycleTagPills.innerHTML =
+              '<span class="cycle-tags-empty">Brak zapisanych tagów — kliknij + Tag</span>';
+            return;
+          }
+
+          els.cycleTagPills.innerHTML = allPills
+            .map((tag) => {
+              const active = hasTagInList(state.currentCycleTags, tag);
+              return `<button type="button" class="tag-pill${active ? " active" : ""}" data-cycle-tag="${escapeHtml(tag)}" aria-pressed="${active}">${escapeHtml(tag)}</button>`;
+            })
+            .join("");
+        }
+
+        function renderPresetTagEditor() {
+          if (state.savedTags.length === 0) {
+            els.presetTagEditorList.innerHTML =
+              '<span class="setting-desc">Brak zapisanych szybkich tagów</span>';
+            return;
+          }
+          els.presetTagEditorList.innerHTML = state.savedTags
+            .map(
+              (tag) =>
+                `<span class="preset-tag-chip"><span>${escapeHtml(tag)}</span><button type="button" class="preset-tag-del" data-preset-tag-del="${escapeHtml(tag)}" aria-label="Usuń tag ${escapeHtml(tag)}" title="Usuń z szybkich tagów">x</button></span>`,
+            )
+            .join("");
+        }
+
+        function toggleCycleTag(rawTag) {
+          const clean = sanitizeTagString(rawTag);
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          const idx = state.currentCycleTags.findIndex(
+            (t) => t.toLowerCase() === key,
+          );
+          if (idx >= 0) {
+            state.currentCycleTags.splice(idx, 1);
+          } else {
+            if (state.currentCycleTags.length >= 10) {
+              showToast("Można dodać maksymalnie 10 tagów do jednego cyklu");
+              return;
+            }
+            state.currentCycleTags.push(clean);
+          }
+          triggerVibration(15);
+          saveState();
+          renderCycleTags();
+        }
+
+        function addCustomCycleTag(rawValue) {
+          const clean = sanitizeTagString(rawValue);
+          if (!clean) {
+            showToast("Wpisz nazwę tagu");
+            return false;
+          }
+          if (
+            !hasTagInList(state.currentCycleTags, clean) &&
+            state.currentCycleTags.length >= 10
+          ) {
+            showToast("Można dodać maksymalnie 10 tagów do jednego cyklu");
+            return false;
+          }
+          if (!hasTagInList(state.currentCycleTags, clean)) {
+            state.currentCycleTags.push(clean);
+          }
+          if (!hasTagInList(state.savedTags, clean)) {
+            if (state.savedTags.length < 20) {
+              state.savedTags.push(clean);
+            }
+          }
+          triggerVibration(15);
+          saveState();
+          renderCycleTags();
+          renderPresetTagEditor();
+          showToast(`Dodano tag ${clean}`);
+          return true;
+        }
+
+        /* Budowa ścieżki SVG słupka z zaokrąglonymi wyłącznie górnymi rogami */
+        function buildTopRoundedBarPath(x, y, w, h, r) {
+          if (w <= 0 || h <= 0) return "";
+          const cr = Math.max(0, Math.min(r, w / 2, h));
+          const x1 = x.toFixed(2);
+          const x2 = (x + w).toFixed(2);
+          const y1 = y.toFixed(2);
+          const y2 = (y + h).toFixed(2);
+          if (cr <= 0.05) {
+            return `M${x1} ${y1} H${x2} V${y2} H${x1} Z`;
+          }
+          const rx1 = (x + cr).toFixed(2);
+          const rx2 = (x + w - cr).toFixed(2);
+          const ry = (y + cr).toFixed(2);
+          const rs = cr.toFixed(2);
+          return `M${x1} ${y2} V${ry} A${rs} ${rs} 0 0 1 ${rx1} ${y1} H${rx2} A${rs} ${rs} 0 0 1 ${x2} ${ry} V${y2} Z`;
+        }
+
+        /* Renderowanie minimalistycznego wykresu słupkowego w czystym SVG (wspólne dla sesji i historii) */
+        function renderSvgBarChart(config) {
+          const {
+            laps,
+            isFlow,
+            targetSeconds,
+            stageStats,
+            chartBoxEl,
+            hoverInfoEl,
+            legendEl,
+            selectedFilter,
+            onFilterChange,
+          } = config;
+
+          hoverInfoEl.textContent = "";
+          hoverInfoEl.hidden = true;
+          if (!Array.isArray(laps) || laps.length === 0) {
+            legendEl.hidden = true;
+            chartBoxEl.innerHTML =
               '<div class="chart-empty">Zalicz pierwszą pozycję, aby zobaczyć wykres</div>';
             return;
           }
 
-          const isFlow = state.mode === "slowflow";
-
+          let activeFilter = selectedFilter;
           if (isFlow || !stageStats || stageStats.rows.length === 0) {
-            selectedStageFilter = null;
-            els.chartLegend.hidden = true;
+            activeFilter = null;
+            legendEl.hidden = true;
           } else {
             if (
-              selectedStageFilter !== null &&
-              selectedStageFilter >= stageStats.rows.length
+              activeFilter !== null &&
+              !stageStats.rows.some((r) => r.idx === activeFilter)
             ) {
-              selectedStageFilter = null;
+              activeFilter = null;
             }
-            els.chartLegend.hidden = false;
-            els.chartLegend.innerHTML = stageStats.rows
+            legendEl.hidden = false;
+            legendEl.innerHTML = stageStats.rows
               .map((r) => {
-                const isSelected = selectedStageFilter === r.idx;
-                const isDimmed =
-                  selectedStageFilter !== null && !isSelected;
+                const isSelected = activeFilter === r.idx;
+                const isDimmed = activeFilter !== null && !isSelected;
                 return `<button type="button" class="legend-pill${isSelected ? " active" : ""}${isDimmed ? " dimmed" : ""}" data-stage-filter="${r.idx}"><span class="legend-dot" style="background:${r.color}"></span><span>${escapeHtml(r.name)}</span></button>`;
               })
               .join("");
+            legendEl.onclick = (e) => {
+              const pill = e.target.closest("[data-stage-filter]");
+              if (!pill) return;
+              const idx = parseInt(pill.getAttribute("data-stage-filter"), 10);
+              onFilterChange(activeFilter === idx ? null : idx);
+            };
           }
 
-          const filterIdx = selectedStageFilter;
-          const isSingleStageView = filterIdx !== null;
-          const targetMs = state.targetSeconds * 1000;
+          const isSingleStageView = activeFilter !== null;
+          const targetMs = targetSeconds * 1000;
 
           const displayValues = laps.map((l) => {
             if (isSingleStageView) {
-              return l.stages && l.stages[filterIdx]
-                ? l.stages[filterIdx].durationMs
+              const brokenSet = getBrokenStageIndicesSet(l.brokenSplits);
+              if (brokenSet.has(activeFilter)) return 0;
+              return l.stages && l.stages[activeFilter]
+                ? l.stages[activeFilter].durationMs
                 : 0;
             }
             return l.durationMs;
@@ -3541,18 +4272,20 @@
           const maxLapMs = Math.max(...displayValues, 0);
           const showTargetLine = !isFlow && !isSingleStageView;
           const maxScaleMs = showTargetLine
-            ? Math.max(targetMs * 1.25, maxLapMs * 1.1, 60000)
-            : Math.max(maxLapMs * 1.15, 60000);
+            ? Math.max(targetMs * 1.25, maxLapMs * 1.15, 60000)
+            : Math.max(maxLapMs * 1.18, 60000);
 
-          const measuredW = Math.round(els.chartBox.clientWidth || 0);
-          const vbW = measuredW >= 200 ? measuredW : 480;
-          const vbH = 155;
+          const measuredW = Math.round(chartBoxEl.clientWidth || 0);
+          const vbW = measuredW >= 180 ? measuredW : 440;
+          const vbH = chartBoxEl.classList.contains("history-chart-box")
+            ? 145
+            : 155;
           const needsHours =
-            (showTargetLine && state.targetSeconds >= 3600) ||
+            (showTargetLine && targetSeconds >= 3600) ||
             maxScaleMs >= 3600000;
           const padLeft = needsHours ? 56 : 42;
           const padRight = 10;
-          const padTop = 12;
+          const padTop = 14;
           const padBottom = 20;
           const plotW = vbW - padLeft - padRight;
           const plotH = vbH - padTop - padBottom;
@@ -3568,51 +4301,134 @@
               ? Math.max(1, step * 0.8)
               : Math.max(1.5, Math.min(34, step - gap));
 
+          let defsHtml = "";
           let barsHtml = "";
+          let markersHtml = "";
           let hitsHtml = "";
+          chartHatchSeq += 1;
+          const hatchId = `brokenHatch_${chartHatchSeq}`;
           for (let i = 0; i < count; i++) {
             const lap = laps[i];
             const x = padLeft + i * step + (step - barW) / 2;
             const radius = barW > 8 ? 3 : 1.5;
+            let barTopY = padTop + plotH;
+            const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
 
             if (isSingleStageView) {
-              const st = lap.stages && lap.stages[filterIdx];
-              if (st) {
+              const st = lap.stages && lap.stages[activeFilter];
+              if (st && !brokenSet.has(activeFilter)) {
                 const barH = Math.max(2, (st.durationMs / maxScaleMs) * plotH);
                 const y = padTop + plotH - barH;
-                const color = STAGE_COLORS[filterIdx % STAGE_COLORS.length];
-                barsHtml += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="${radius}" fill="${color}" opacity="0.92"></rect>`;
+                barTopY = y;
+                const color = STAGE_COLORS[activeFilter % STAGE_COLORS.length];
+                const barPath = buildTopRoundedBarPath(
+                  x,
+                  y,
+                  barW,
+                  barH,
+                  radius,
+                );
+                barsHtml += `<path d="${barPath}" fill="${color}" opacity="0.92"></path>`;
+              } else if (st && brokenSet.has(activeFilter)) {
+                const barH = Math.min(
+                  plotH,
+                  Math.max(8, (st.durationMs / maxScaleMs) * plotH),
+                );
+                const y = padTop + plotH - barH;
+                barTopY = y;
+                const color = STAGE_COLORS[activeFilter % STAGE_COLORS.length];
+                const barPath = buildTopRoundedBarPath(
+                  x,
+                  y,
+                  barW,
+                  barH,
+                  radius,
+                );
+                barsHtml += `<path d="${barPath}" fill="${color}" opacity="0.42"></path>`;
+                barsHtml += `<path d="${barPath}" fill="url(#${hatchId})" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 2"></path>`;
+                if (barW >= 10 && barH >= 13) {
+                  markersHtml += `<text x="${(x + barW / 2).toFixed(1)}" y="${(y + barH / 2 + 3.5).toFixed(1)}" fill="#fde68a" font-size="10" font-weight="800" text-anchor="middle">!</text>`;
+                }
               }
             } else if (
               !isFlow &&
               Array.isArray(lap.stages) &&
               lap.stages.length > 0
             ) {
+              const segments = getMergedStageSegments(
+                lap.stages,
+                lap.brokenSplits,
+              );
               let currentBottomY = padTop + plotH;
-              for (let s = 0; s < lap.stages.length; s++) {
-                const segMs = lap.stages[s].durationMs;
-                const segH = Math.max(1, (segMs / maxScaleMs) * plotH);
-                const segY = Math.max(padTop, currentBottomY - segH);
-                const actualH = currentBottomY - segY;
-                const segColor = STAGE_COLORS[s % STAGE_COLORS.length];
-                barsHtml += `<rect x="${x.toFixed(1)}" y="${segY.toFixed(1)}" width="${barW.toFixed(1)}" height="${actualH.toFixed(1)}" rx="${s === lap.stages.length - 1 ? radius : 0}" fill="${segColor}" opacity="0.92"></rect>`;
-                currentBottomY = segY;
+              let stackHtml = "";
+              for (let s = 0; s < segments.length; s++) {
+                const seg = segments[s];
+                const sliceCount = seg.endIdx - seg.startIdx + 1;
+                const rawH = Math.max(
+                  sliceCount * 2,
+                  (seg.durationMs / maxScaleMs) * plotH,
+                );
+                const segTopY = Math.max(padTop, currentBottomY - rawH);
+                const actualSegH = currentBottomY - segTopY;
+                const sliceH = actualSegH / sliceCount;
+
+                if (sliceH > 0) {
+                  for (let sub = 0; sub < sliceCount; sub++) {
+                    const stageIdx = seg.startIdx + sub;
+                    const subBottomY = currentBottomY - sub * sliceH;
+                    const subY =
+                      sub === sliceCount - 1 ? segTopY : subBottomY - sliceH;
+                    const rectH = subBottomY - subY;
+                    const segColor =
+                      STAGE_COLORS[stageIdx % STAGE_COLORS.length];
+                    const isCorrupted = seg.isMerged;
+                    stackHtml += `<rect x="${x.toFixed(2)}" y="${subY.toFixed(2)}" width="${barW.toFixed(2)}" height="${rectH.toFixed(2)}" fill="${segColor}" opacity="${isCorrupted ? "0.52" : "0.92"}"></rect>`;
+                    if (isCorrupted) {
+                      stackHtml += `<rect x="${x.toFixed(2)}" y="${subY.toFixed(2)}" width="${barW.toFixed(2)}" height="${rectH.toFixed(2)}" fill="url(#${hatchId})"></rect>`;
+                      if (sub < sliceCount - 1) {
+                        markersHtml += `<line x1="${(x - 1).toFixed(1)}" y1="${subY.toFixed(1)}" x2="${(x + barW + 1).toFixed(1)}" y2="${subY.toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2" />`;
+                      }
+                    }
+                  }
+                }
+                currentBottomY = segTopY;
+              }
+              barTopY = currentBottomY;
+              const totalBarH = padTop + plotH - barTopY;
+              if (totalBarH > 0 && stackHtml) {
+                const barClipId = `${hatchId}_clip_${i}`;
+                defsHtml += `<clipPath id="${barClipId}"><path d="${buildTopRoundedBarPath(x, barTopY, barW, totalBarH, radius)}"></path></clipPath>`;
+                barsHtml += `<g clip-path="url(#${barClipId})">${stackHtml}</g>`;
               }
             } else {
               const barH = Math.max(2, (lap.durationMs / maxScaleMs) * plotH);
               const y = padTop + plotH - barH;
+              barTopY = y;
               const fill = isFlow
                 ? "#818cf8"
                 : lap.durationMs <= targetMs
                   ? "#22c55e"
                   : "#ef4444";
-              barsHtml += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="${radius}" fill="${fill}" opacity="0.9"></rect>`;
+              const barPath = buildTopRoundedBarPath(
+                x,
+                y,
+                barW,
+                barH,
+                radius,
+              );
+              barsHtml += `<path d="${barPath}" fill="${fill}" opacity="0.9"></path>`;
+            }
+
+            if (Array.isArray(lap.tags) && lap.tags.length > 0) {
+              const cx = x + barW / 2;
+              const cy = Math.max(5, barTopY - 5);
+              const mr = Math.min(3.2, Math.max(2, barW * 0.28));
+              markersHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${mr.toFixed(1)}" fill="#f59e0b" />`;
             }
 
             hitsHtml += `<rect class="svg-hit" data-idx="${i}" x="${(padLeft + i * step).toFixed(1)}" y="${padTop}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer"></rect>`;
           }
 
-          // Etykiety osi X (pierwszy, środkowy, ostatni)
           let xLabelsHtml = `<text x="${padLeft + step / 2}" y="${vbH - 4}" fill="#64748b" font-size="10" text-anchor="middle">1</text>`;
           if (count >= 3) {
             const midIdx = Math.floor((count - 1) / 2);
@@ -3622,7 +4438,6 @@
             xLabelsHtml += `<text x="${padLeft + (count - 1) * step + step / 2}" y="${vbH - 4}" fill="#64748b" font-size="10" text-anchor="middle">${count}</text>`;
           }
 
-          // Ukrywamy skrajne etykiety osi Y, jeśli nachodzą na etykietę progu docelowego
           const showTopLabel =
             !showTargetLine || Math.abs(targetY - padTop) >= 12;
           const showBottomLabel =
@@ -3632,54 +4447,92 @@
             ? ""
             : `<!-- Przerywana linia progu docelowego -->
             <line x1="${padLeft}" y1="${targetY.toFixed(1)}" x2="${vbW - padRight}" y2="${targetY.toFixed(1)}" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 4" />
-            <text x="${padLeft - 6}" y="${(targetY + 3).toFixed(1)}" fill="#3b82f6" font-size="10" font-weight="700" text-anchor="end">${formatShortMS(state.targetSeconds)}</text>`;
+            <text x="${padLeft - 6}" y="${(targetY + 3).toFixed(1)}" fill="#3b82f6" font-size="10" font-weight="700" text-anchor="end">${formatShortMS(targetSeconds)}</text>`;
 
-          const svgHtml = `
+          chartBoxEl.innerHTML = `
           <svg viewBox="0 0 ${vbW} ${vbH}" aria-label="Wykres słupkowy czasów">
-            <!-- Linia osi dolnej i górnej siatki -->
+            <defs>
+              <pattern id="${hatchId}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#0e1014" stroke-width="2" stroke-opacity="0.7" />
+              </pattern>
+              ${defsHtml}
+            </defs>
             <line x1="${padLeft}" y1="${padTop}" x2="${vbW - padRight}" y2="${padTop}" stroke="#262b36" stroke-width="1" />
             <line x1="${padLeft}" y1="${padTop + plotH}" x2="${vbW - padRight}" y2="${padTop + plotH}" stroke="#262b36" stroke-width="1" />
-
-            <!-- Etykiety osi Y -->
             ${showTopLabel ? `<text x="${padLeft - 6}" y="${padTop + 4}" fill="#64748b" font-size="10" text-anchor="end">${formatShortMS(maxScaleMs / 1000)}</text>` : ""}
             ${showBottomLabel ? `<text x="${padLeft - 6}" y="${padTop + plotH + 3}" fill="#64748b" font-size="10" text-anchor="end">00:00</text>` : ""}
-
-            <!-- Słupki pozycji -->
             ${barsHtml}
-
+            ${markersHtml}
             ${targetOverlayHtml}
-
-            <!-- Etykiety osi X -->
             ${xLabelsHtml}
-
-            <!-- Obszary kliknięcia / najechania -->
             ${hitsHtml}
           </svg>
         `;
 
-          els.chartBox.innerHTML = svgHtml;
-
-          // Podgląd dokładnego czasu po kliknięciu lub najechaniu na słupek
-          const hits = els.chartBox.querySelectorAll(".svg-hit");
+          const hits = chartBoxEl.querySelectorAll(".svg-hit");
           hits.forEach((hit) => {
             const showBarInfo = () => {
               const idx = parseInt(hit.getAttribute("data-idx"), 10);
-              const lap = state.laps[idx];
+              const lap = laps[idx];
               if (!lap) return;
+              hoverInfoEl.hidden = false;
+              const tagSuffix =
+                Array.isArray(lap.tags) && lap.tags.length > 0
+                  ? ` · ${lap.tags.join(" ")}`
+                  : "";
+              const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
               if (isSingleStageView) {
-                const st = lap.stages && lap.stages[filterIdx];
-                els.chartHoverInfo.textContent = st
-                  ? `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)}`
-                  : `#${idx + 1}: brak etapu`;
-              } else if (isFlow) {
-                els.chartHoverInfo.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)}`;
+                const st = lap.stages && lap.stages[activeFilter];
+                if (st && brokenSet.has(activeFilter)) {
+                  hoverInfoEl.textContent = `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)} · ⚠ błędny podział (poza analizą)${tagSuffix}`;
+                } else {
+                  hoverInfoEl.textContent = st
+                    ? `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)}${tagSuffix}`
+                    : `#${idx + 1}: brak etapu${tagSuffix}`;
+                }
               } else {
-                const diffMs = targetMs - lap.durationMs;
-                els.chartHoverInfo.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)} (${formatSignedMS(diffMs)})`;
+                const mergedNames =
+                  Array.isArray(lap.stages) &&
+                  Array.isArray(lap.brokenSplits) &&
+                  lap.brokenSplits.length > 0
+                    ? getMergedStageSegments(lap.stages, lap.brokenSplits)
+                        .filter((seg) => seg.isMerged)
+                        .map(
+                          (seg) =>
+                            `${seg.name}: ${formatLapMs(seg.durationMs)}`,
+                        )
+                    : [];
+                const mergedSuffix =
+                  mergedNames.length > 0
+                    ? ` · ⚠ błędny podział: ${mergedNames.join(", ")} (poza analizą)`
+                    : "";
+                if (isFlow) {
+                  hoverInfoEl.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)}${mergedSuffix}${tagSuffix}`;
+                } else {
+                  const diffMs = targetMs - lap.durationMs;
+                  hoverInfoEl.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)} (${formatSignedMS(diffMs)})${mergedSuffix}${tagSuffix}`;
+                }
               }
             };
             hit.addEventListener("mouseenter", showBarInfo);
             hit.addEventListener("click", showBarInfo);
+          });
+        }
+
+        function renderSvgChart(stageStats) {
+          renderSvgBarChart({
+            laps: state.laps,
+            isFlow: state.mode === "slowflow",
+            targetSeconds: state.targetSeconds,
+            stageStats,
+            chartBoxEl: els.chartBox,
+            hoverInfoEl: els.chartHoverInfo,
+            legendEl: els.chartLegend,
+            selectedFilter: selectedStageFilter,
+            onFilterChange: (nextIdx) => {
+              selectedStageFilter = nextIdx;
+              renderSvgChart(computeStageStats());
+            },
           });
         }
 
@@ -3726,8 +4579,13 @@
             const expandHint = hasStages
               ? ` <span style="color:var(--text-dim);font-size:0.74rem">${isExpanded ? "▴" : "▾"}</span>`
               : "";
+            const hasBrokenSplits =
+              Array.isArray(lap.brokenSplits) && lap.brokenSplits.length > 0;
+            const splitFlag = hasBrokenSplits
+              ? '<span class="lap-split-flag" title="Błędna granica między etapami">⚡</span>'
+              : "";
             row.innerHTML = `
-            <span class="lap-num">#${i + 1}${expandHint}</span>
+            <span class="lap-num">#${i + 1}${splitFlag}${expandHint}</span>
             <span class="lap-time">${formatLapMs(lap.durationMs)}</span>
             <span class="lap-cum">${formatHMSCs(cumulative[i])}</span>
             ${diffHtml}
@@ -3735,15 +4593,55 @@
           `;
             itemWrap.appendChild(row);
 
+            if (Array.isArray(lap.tags) && lap.tags.length > 0) {
+              const tagsRow = document.createElement("div");
+              tagsRow.className = "lap-tags-row";
+              tagsRow.innerHTML = lap.tags
+                .map((tag) => `<span class="lap-tag-chip">${escapeHtml(tag)}</span>`)
+                .join("");
+              itemWrap.appendChild(tagsRow);
+            }
+
             if (isExpanded) {
               const detail = document.createElement("div");
               detail.className = "lap-stages-detail tabular";
-              detail.innerHTML = lap.stages
-                .map((st, sIdx) => {
-                  const color = STAGE_COLORS[sIdx % STAGE_COLORS.length];
-                  return `<span class="lap-stage-chip"><span class="legend-dot" style="background:${color}"></span><span>${escapeHtml(st.name)}:</span><strong>${formatLapMs(st.durationMs)}</strong></span>`;
-                })
-                .join("");
+              const splitSet = new Set(
+                Array.isArray(lap.brokenSplits) ? lap.brokenSplits : [],
+              );
+              const brokenIdxSet = getBrokenStageIndicesSet(lap.brokenSplits);
+              const chunks = [];
+              for (let sIdx = 0; sIdx < lap.stages.length; sIdx++) {
+                const st = lap.stages[sIdx];
+                const color = STAGE_COLORS[sIdx % STAGE_COLORS.length];
+                const isBrokenStage = brokenIdxSet.has(sIdx);
+                chunks.push(
+                  `<span class="lap-stage-chip${isBrokenStage ? " broken" : ""}"><span class="legend-dot" style="background:${color}"></span><span>${escapeHtml(st.name)}:</span><strong>${formatLapMs(st.durationMs)}</strong></span>`,
+                );
+                if (sIdx < lap.stages.length - 1) {
+                  const isSplitBroken = splitSet.has(sIdx);
+                  const nextSt = lap.stages[sIdx + 1];
+                  chunks.push(
+                    `<button type="button" class="lap-split-btn${isSplitBroken ? " broken" : ""}" data-toggle-split="${escapeHtml(lap.id)}:${sIdx}" aria-pressed="${isSplitBroken}" title="${isSplitBroken ? "Cofnij oznaczenie błędnej granicy" : `Oznacz błędną granicę: ${escapeHtml(st.name)} ↔ ${escapeHtml(nextSt.name)}`}">${isSplitBroken ? "+" : "↔"}</button>`,
+                  );
+                }
+              }
+              if (hasBrokenSplits) {
+                const mergedTexts = getMergedStageSegments(
+                  lap.stages,
+                  lap.brokenSplits,
+                )
+                  .filter((seg) => seg.isMerged)
+                  .map(
+                    (seg) =>
+                      `${escapeHtml(seg.name)} = ${formatLapMs(seg.durationMs)}`,
+                  );
+                if (mergedTexts.length > 0) {
+                  chunks.push(
+                    `<div class="lap-split-note">Poza analizą etapów (${mergedTexts.join(" · ")})</div>`,
+                  );
+                }
+              }
+              detail.innerHTML = chunks.join("");
               itemWrap.appendChild(detail);
             }
 
@@ -3963,15 +4861,6 @@
           const durations = item.laps
             .map((l) => l.durationMs)
             .sort((a, b) => a - b);
-          const mid = Math.floor(durations.length / 2);
-          const fallbackMedianMs =
-            durations.length % 2 === 1
-              ? durations[mid]
-              : (durations[mid - 1] + durations[mid]) / 2;
-          const medianMs =
-            typeof item.medianMs === "number" && Number.isFinite(item.medianMs)
-              ? item.medianMs
-              : fallbackMedianMs;
           const bestMs =
             typeof item.bestMs === "number" && Number.isFinite(item.bestMs)
               ? item.bestMs
@@ -3980,10 +4869,6 @@
 
           const extraStatsHtml = isFlowSession
             ? `
-              <div class="h-stat">
-                <span class="h-stat-k">Mediana</span>
-                <span class="h-stat-v">${formatLapMs(medianMs)}</span>
-              </div>
               <div class="h-stat">
                 <span class="h-stat-k">Najlepszy</span>
                 <span class="h-stat-v">${formatLapMs(bestMs)}</span>
@@ -3998,10 +4883,6 @@
               </div>
             `
             : `
-              <div class="h-stat">
-                <span class="h-stat-k">Mediana</span>
-                <span class="h-stat-v">${formatLapMs(medianMs)}</span>
-              </div>
               <div class="h-stat">
                 <span class="h-stat-k">Najlepszy</span>
                 <span class="h-stat-v">${formatLapMs(bestMs)}</span>
@@ -4019,15 +4900,12 @@
           const stageStats = computeStageStats(item.laps, false);
           let stageBlockHtml = "";
           if (stageStats) {
-            const idealLabel =
-              stageStats.idealCycleMs > 0
-                ? `Idealny cykl: ${formatLapMs(stageStats.idealCycleMs)}`
-                : `Cykle etapowe: ${stageStats.cycleCount}`;
+            const stageCountLabel = `Cykle etapowe: ${stageStats.cycleCount}`;
             stageBlockHtml = `
               <div class="history-stage-block">
                 <div class="history-detail-bar">
                   <span class="history-detail-subtitle">Analiza etapów</span>
-                  <span class="history-group-meta tabular">${idealLabel}</span>
+                  <span class="history-group-meta tabular">${stageCountLabel}</span>
                 </div>
                 <div class="stage-table-wrap">
                   <table class="stage-stats-table tabular">
@@ -4035,7 +4913,6 @@
                       <tr>
                         <th>Etap</th>
                         <th>Średnia</th>
-                        <th>Mediana</th>
                         <th>Min – Max</th>
                       </tr>
                     </thead>
@@ -4046,50 +4923,22 @@
             `;
           }
 
-          let runningSum = 0;
-          let lapsHtml = "";
-          for (let i = 0; i < item.laps.length; i++) {
-            const lap = item.laps[i];
-            runningSum += lap.durationMs;
-            const diff = targetMs - lap.durationMs;
-            const diffClass = diff >= 0 ? "plus" : "minus";
-            const diffHtml = isFlowSession
-              ? ""
-              : `<span class="lap-diff ${diffClass}">${formatSignedMS(diff)}</span>`;
-            const hasStages =
-              Array.isArray(lap.stages) && lap.stages.length > 0;
-            let chipsHtml = "";
-            if (hasStages) {
-              const chipItems = lap.stages
-                .map((s, idx) => {
-                  const color = STAGE_COLORS[idx % STAGE_COLORS.length];
-                  return `<span class="lap-stage-chip"><span class="legend-dot" style="background:${color}"></span>${escapeHtml(s.name)}: <strong>${formatLapMs(s.durationMs)}</strong></span>`;
-                })
-                .join("");
-              chipsHtml = `<div class="lap-stages-detail">${chipItems}</div>`;
-            }
-            lapsHtml += `
-              <div class="history-lap-item">
-                <div class="history-lap-row tabular${isFlowSession ? " slow-flow" : ""}">
-                  <span class="lap-num">#${i + 1}</span>
-                  <span class="lap-time">${formatLapMs(lap.durationMs)}</span>
-                  <span class="lap-cum">${formatHMS(runningSum)}</span>
-                  ${diffHtml}
-                </div>
-                ${chipsHtml}
-              </div>
-            `;
-          }
-
           return `
             <div class="history-details">
-              <div class="history-item-stats tabular">${extraStatsHtml}</div>
+              <div class="history-item-stats three-cols tabular">${extraStatsHtml}</div>
               ${stageBlockHtml}
               <div class="history-detail-bar">
-                <span class="history-detail-subtitle">Pomiary w sesji (${item.laps.length})</span>
+                <span class="history-detail-subtitle">Wykres pozycji (${item.laps.length})</span>
                 <button class="mini-btn" type="button" data-hist-csv="${safeId}">Eksport CSV</button>
               </div>
-              <div class="history-laps-list">${lapsHtml}</div>
+              <div class="history-chart-wrap" data-hist-chart-wrap="${safeId}">
+                <div class="chart-meta">
+                  <span class="history-group-meta">Kliknij słupek, aby zobaczyć czas i tagi</span>
+                  <span class="chart-hover-info tabular" data-hist-chart-info="${safeId}"></span>
+                </div>
+                <div class="chart-legend" data-hist-chart-legend="${safeId}" hidden></div>
+                <div class="chart-box history-chart-box" data-hist-chart="${safeId}"></div>
+              </div>
             </div>
           `;
         }
@@ -4113,7 +4962,7 @@
               : "";
 
           const card = document.createElement("div");
-          card.className = "history-item";
+          card.className = "history-item" + (isExpanded ? " expanded" : "");
           card.innerHTML = `
             <div class="history-item-top">
               <div class="history-date-wrap">
@@ -4122,7 +4971,6 @@
               </div>
               <div class="history-actions">
                 <button class="mini-btn" type="button" data-hist-copy="${safeId}">Kopiuj</button>
-                <button class="history-expand-btn${isExpanded ? " open" : ""}" type="button" data-hist-toggle="${safeId}" aria-expanded="${isExpanded}" aria-label="Pokaż szczegóły sesji" title="Szczegóły sesji">v</button>
                 <button class="row-del-btn" type="button" data-hist-del="${safeId}" aria-label="Usuń sesję z historii" title="Usuń sesję">x</button>
               </div>
             </div>
@@ -4144,6 +4992,15 @@
                 <span class="h-stat-v${fourthStatClass}">${fourthStatValue}</span>
               </div>
             </div>
+            <button
+              class="history-expand-bar"
+              type="button"
+              data-hist-toggle="${safeId}"
+              aria-expanded="${isExpanded}"
+            >
+              <span>${isExpanded ? "Ukryj szczegóły" : "Szczegóły i wykres"}</span>
+              <span class="chevron${isExpanded ? " open" : ""}" aria-hidden="true">v</span>
+            </button>
             ${isExpanded ? buildHistoryDetailsHtml(item) : ""}
           `;
           return card;
@@ -4161,6 +5018,43 @@
             return userToggledHistoryDays.get(dayGroup.key);
           }
           return dayGroup.isToday;
+        }
+
+        function renderSingleHistoryChart(item, wrapEl) {
+          if (!item || !wrapEl) return;
+          const chartBoxEl = wrapEl.querySelector("[data-hist-chart]");
+          const hoverInfoEl = wrapEl.querySelector("[data-hist-chart-info]");
+          const legendEl = wrapEl.querySelector("[data-hist-chart-legend]");
+          if (!chartBoxEl || !hoverInfoEl || !legendEl) return;
+          const isFlow = item.mode === "slowflow";
+          const stageStats = computeStageStats(item.laps, false);
+          renderSvgBarChart({
+            laps: item.laps,
+            isFlow,
+            targetSeconds: item.targetSeconds,
+            stageStats,
+            chartBoxEl,
+            hoverInfoEl,
+            legendEl,
+            selectedFilter: historyStageFilters.has(item.id)
+              ? historyStageFilters.get(item.id)
+              : null,
+            onFilterChange: (nextIdx) => {
+              historyStageFilters.set(item.id, nextIdx);
+              renderSingleHistoryChart(item, wrapEl);
+            },
+          });
+        }
+
+        function mountHistoryCharts() {
+          const wraps = els.historyContent.querySelectorAll(
+            "[data-hist-chart-wrap]",
+          );
+          wraps.forEach((wrapEl) => {
+            const id = wrapEl.getAttribute("data-hist-chart-wrap");
+            const item = state.history.find((h) => h.id === id);
+            if (item) renderSingleHistoryChart(item, wrapEl);
+          });
         }
 
         /* Renderowanie historii sesji */
@@ -4250,6 +5144,7 @@
 
           els.historyContent.innerHTML = "";
           els.historyContent.appendChild(frag);
+          mountHistoryCharts();
         }
 
         function escapeHtml(str) {
@@ -4281,6 +5176,7 @@
             state.currentLapStartTs = nowTs;
             state.currentStageIndex = 0;
             state.currentCycleStages = [];
+            state.currentCycleBrokenSplits = [];
             triggerVibration(30);
             saveState();
             renderAllStatic();
@@ -4316,13 +5212,23 @@
               for (let i = 0; i < state.currentCycleStages.length; i++) {
                 cycleTotalMs += state.currentCycleStages[i].durationMs;
               }
-              state.laps.push({
+              const cycleTags = sanitizeTagsArray(state.currentCycleTags, 10);
+              const cycleSplits = sanitizeBrokenSplits(
+                state.currentCycleBrokenSplits,
+                state.currentCycleStages.length,
+              );
+              const cycleLap = {
                 id: `${nowTs}_${Math.random().toString(36).slice(2, 7)}`,
                 durationMs: cycleTotalMs,
                 stages: state.currentCycleStages.slice(),
-              });
+              };
+              if (cycleSplits) cycleLap.brokenSplits = cycleSplits;
+              if (cycleTags) cycleLap.tags = cycleTags;
+              state.laps.push(cycleLap);
               state.currentCycleStages = [];
               state.currentStageIndex = 0;
+              state.currentCycleBrokenSplits = [];
+              state.currentCycleTags = [];
             }
 
             if (state.doubleTapGuard) {
@@ -4337,10 +5243,14 @@
           }
 
           // Stan running (Cel / Slow Flow): zaliczamy pozycję
-          state.laps.push({
+          const cycleTags = sanitizeTagsArray(state.currentCycleTags, 10);
+          const nextLap = {
             id: `${nowTs}_${Math.random().toString(36).slice(2, 7)}`,
             durationMs: stageMs,
-          });
+          };
+          if (cycleTags) nextLap.tags = cycleTags;
+          state.laps.push(nextLap);
+          state.currentCycleTags = [];
           state.currentLapAccumulatedMs = 0;
           state.currentLapStartTs = nowTs;
 
@@ -4379,59 +5289,18 @@
         }
 
         function handleUndoLast() {
+          if (state.mode === "stages" || state.laps.length === 0) return;
           const nowTs = Date.now();
-          if (state.mode === "stages" && state.currentCycleStages.length > 0) {
-            const removedStage = state.currentCycleStages.pop();
-            state.currentStageIndex = Math.max(
-              0,
-              Math.min(
-                state.stageNames.length - 1,
-                state.currentCycleStages.length,
-              ),
-            );
-            if (state.status === "running" || state.status === "paused") {
-              state.currentLapAccumulatedMs += removedStage.durationMs;
-            }
-            lockoutUntil = 0;
-            saveState();
-            renderAllStatic();
-            updateLiveDisplay(nowTs);
-            showToast(
-              `Cofnięto etap "${removedStage.name}" (${formatLapMs(removedStage.durationMs)})`,
-            );
-            return;
-          }
-
-          if (state.laps.length === 0) return;
           const removed = state.laps.pop();
           expandedLapIds.delete(removed.id);
-
-          if (
-            state.mode === "stages" &&
-            Array.isArray(removed.stages) &&
-            removed.stages.length >= 2 &&
-            removed.stages.length <= state.stageNames.length
-          ) {
-            const lastStage = removed.stages[removed.stages.length - 1];
-            state.currentCycleStages = removed.stages.slice(0, -1);
-            state.currentStageIndex = state.currentCycleStages.length;
-            if (state.status === "running" || state.status === "paused") {
-              state.currentLapAccumulatedMs += lastStage.durationMs;
-            }
-            lockoutUntil = 0;
-            saveState();
-            renderAllStatic();
-            updateLiveDisplay(nowTs);
-            showToast(
-              `Cofnięto do etapu "${lastStage.name}" z pozycji #${state.laps.length + 1} (${formatLapMs(lastStage.durationMs)})`,
-            );
-            return;
+          if (Array.isArray(removed.tags) && removed.tags.length > 0) {
+            state.currentCycleTags =
+              sanitizeTagsArray(
+                [...state.currentCycleTags, ...removed.tags],
+                10,
+              ) || [];
           }
 
-          if (state.mode === "stages") {
-            state.currentCycleStages = [];
-            state.currentStageIndex = 0;
-          }
           // Przywracamy czas cofniętej pozycji do bieżącego okrążenia, jeśli sesja jest aktywna
           if (state.status === "running" || state.status === "paused") {
             state.currentLapAccumulatedMs += removed.durationMs;
@@ -4485,6 +5354,7 @@
               onClick: () => {
                 archiveCurrentSession();
                 resetCurrentSession();
+                renderHistory();
                 closeModal();
                 showToast("Sesja zapisana w historii");
               },
@@ -4538,6 +5408,12 @@
                   durationMs: s.durationMs,
                 }));
               }
+              if (Array.isArray(l.brokenSplits) && l.brokenSplits.length > 0) {
+                out.brokenSplits = l.brokenSplits.slice();
+              }
+              if (Array.isArray(l.tags) && l.tags.length > 0) {
+                out.tags = l.tags.slice();
+              }
               return out;
             }),
           };
@@ -4552,6 +5428,8 @@
           state.currentLapAccumulatedMs = 0;
           state.currentStageIndex = 0;
           state.currentCycleStages = [];
+          state.currentCycleBrokenSplits = [];
+          state.currentCycleTags = [];
           expandedLapIds.clear();
           selectedStageFilter = null;
           lockoutUntil = 0;
@@ -4571,10 +5449,18 @@
             const cumStr = formatHMSCs(sum);
             let extra = "";
             if (Array.isArray(laps[i].stages) && laps[i].stages.length > 0) {
-              const parts = laps[i].stages.map(
-                (s) => `${s.name}: ${formatLapMs(s.durationMs)}`,
+              const segments = getMergedStageSegments(
+                laps[i].stages,
+                laps[i].brokenSplits,
+              );
+              const parts = segments.map(
+                (seg) =>
+                  `${seg.name}: ${formatLapMs(seg.durationMs)}${seg.isMerged ? " (błędny podział)" : ""}`,
               );
               extra = `   [${parts.join(" | ")}]`;
+            }
+            if (Array.isArray(laps[i].tags) && laps[i].tags.length > 0) {
+              extra += `   (${laps[i].tags.join(" ")})`;
             }
             lines.push(`${nr}   ${lapStr}   ${cumStr}${extra}`);
           }
@@ -4664,6 +5550,12 @@
             stageHeaders.push(`"${label.replace(/"/g, '""')}"`);
           }
 
+          const hasAnyTags = laps.some(
+            (l) => Array.isArray(l.tags) && l.tags.length > 0,
+          );
+          const hasAnyBrokenSplits = laps.some(
+            (l) => Array.isArray(l.brokenSplits) && l.brokenSplits.length > 0,
+          );
           const headCols = [
             "Nr",
             ...stageHeaders,
@@ -4672,6 +5564,8 @@
             "Sekundy",
           ];
           if (!isFlow) headCols.push("Bilans wzgledem progu");
+          if (hasAnyBrokenSplits) headCols.push("Zlaczone etapy");
+          if (hasAnyTags) headCols.push("Tagi");
           const rows = [headCols.join(";")];
           let sum = 0;
 
@@ -4682,10 +5576,13 @@
             const centiSec = (Math.floor(d / 10) / 100)
               .toFixed(2)
               .replace(".", ",");
+            const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
             const stageCols = [];
             for (let s = 0; s < maxStages; s++) {
               const st = lap.stages && lap.stages[s];
-              stageCols.push(st ? formatHMSCs(st.durationMs) : "");
+              stageCols.push(
+                st && !brokenSet.has(s) ? formatHMSCs(st.durationMs) : "",
+              );
             }
             const cols = [
               i + 1,
@@ -4697,6 +5594,23 @@
             if (!isFlow) {
               const diff = targetMs - d;
               cols.push(`" ${formatSignedMS(diff)}"`);
+            }
+            if (hasAnyBrokenSplits) {
+              const mergedText = Array.isArray(lap.stages)
+                ? getMergedStageSegments(lap.stages, lap.brokenSplits)
+                    .filter((seg) => seg.isMerged)
+                    .map(
+                      (seg) => `${seg.name}: ${formatHMSCs(seg.durationMs)}`,
+                    )
+                    .join(", ")
+                : "";
+              cols.push(`"${mergedText.replace(/"/g, '""')}"`);
+            }
+            if (hasAnyTags) {
+              const tagText = Array.isArray(lap.tags)
+                ? lap.tags.join(", ")
+                : "";
+              cols.push(`"${tagText.replace(/"/g, '""')}"`);
             }
             rows.push(cols.join(";"));
           }
@@ -4847,6 +5761,7 @@
                   onClick: () => {
                     state.history = sortHistoryNewestFirst(imported);
                     expandedHistoryIds.clear();
+                    historyStageFilters.clear();
                     userToggledHistoryPeriods.clear();
                     userToggledHistoryDays.clear();
                     saveState();
@@ -4915,6 +5830,7 @@
               state.currentLapAccumulatedMs += getActiveCycleFinishedStagesMs();
               state.currentCycleStages = [];
             }
+            state.currentCycleBrokenSplits = [];
             state.currentStageIndex = 0;
           }
 
@@ -5027,12 +5943,48 @@
           updateLiveDisplay(Date.now());
         });
 
-        els.chartLegend.addEventListener("click", (e) => {
-          const pill = e.target.closest("[data-stage-filter]");
+        els.presetTagEditorList.addEventListener("click", (e) => {
+          const delBtn = e.target.closest("[data-preset-tag-del]");
+          if (!delBtn) return;
+          const targetTag = delBtn.getAttribute("data-preset-tag-del");
+          const targetKey = targetTag.toLowerCase();
+          state.savedTags = state.savedTags.filter(
+            (t) => t.toLowerCase() !== targetKey,
+          );
+          saveState();
+          renderPresetTagEditor();
+          renderCycleTags();
+        });
+
+        els.cycleTagPills.addEventListener("click", (e) => {
+          const pill = e.target.closest("[data-cycle-tag]");
           if (!pill) return;
-          const idx = parseInt(pill.getAttribute("data-stage-filter"), 10);
-          selectedStageFilter = selectedStageFilter === idx ? null : idx;
-          renderSvgChart(computeStageStats());
+          toggleCycleTag(pill.getAttribute("data-cycle-tag"));
+        });
+
+        els.toggleCustomTagBtn.addEventListener("click", () => {
+          const opening = els.customTagRow.hidden;
+          els.customTagRow.hidden = !opening;
+          if (opening) {
+            els.customTagInput.focus();
+          }
+        });
+
+        els.addCustomTagBtn.addEventListener("click", () => {
+          if (addCustomCycleTag(els.customTagInput.value)) {
+            els.customTagInput.value = "";
+            els.customTagRow.hidden = true;
+          }
+        });
+
+        els.customTagInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (addCustomCycleTag(els.customTagInput.value)) {
+              els.customTagInput.value = "";
+              els.customTagRow.hidden = true;
+            }
+          }
         });
 
         function closeGoalPanel() {
@@ -5091,12 +6043,90 @@
 
         els.exportCsvBtn.addEventListener("click", exportCsv);
 
+        els.stageSplitFixBtn.addEventListener("click", () => {
+          if (state.mode !== "stages" || state.status === "idle") return;
+          const stageCount = state.stageNames.length;
+          const safeStageIdx = Math.max(
+            0,
+            Math.min(stageCount - 1, state.currentStageIndex),
+          );
+          if (safeStageIdx <= 0) return;
+          const boundaryIdx = safeStageIdx - 1;
+          const current = new Set(state.currentCycleBrokenSplits || []);
+          let added = false;
+          if (current.has(boundaryIdx)) {
+            current.delete(boundaryIdx);
+          } else {
+            current.add(boundaryIdx);
+            added = true;
+          }
+          state.currentCycleBrokenSplits = Array.from(current).sort(
+            (a, b) => a - b,
+          );
+          triggerVibration(20);
+          saveState();
+          renderStageBanner();
+          const prevName = state.stageNames[boundaryIdx];
+          const curName = state.stageNames[safeStageIdx];
+          showToast(
+            added
+              ? `Złączono ${prevName} + ${curName} (poza analizą etapów)`
+              : `Przywrócono podział ${prevName} ↔ ${curName}`,
+          );
+        });
+
         // Delegacja usuwania i rozwijania pojedynczego pomiaru
         els.lapList.addEventListener("click", (e) => {
           const btn = e.target.closest("[data-del-id]");
           if (btn) {
             const lapId = btn.getAttribute("data-del-id");
             deleteSingleLap(lapId);
+            return;
+          }
+          const splitBtn = e.target.closest("[data-toggle-split]");
+          if (splitBtn) {
+            const val = splitBtn.getAttribute("data-toggle-split") || "";
+            const colonIdx = val.lastIndexOf(":");
+            if (colonIdx > 0) {
+              const lapId = val.slice(0, colonIdx);
+              const splitIdx = parseInt(val.slice(colonIdx + 1), 10);
+              const lap = state.laps.find((l) => l.id === lapId);
+              if (
+                lap &&
+                Array.isArray(lap.stages) &&
+                !isNaN(splitIdx) &&
+                splitIdx >= 0 &&
+                splitIdx < lap.stages.length - 1
+              ) {
+                const set = new Set(
+                  Array.isArray(lap.brokenSplits) ? lap.brokenSplits : [],
+                );
+                let marked = false;
+                if (set.has(splitIdx)) {
+                  set.delete(splitIdx);
+                } else {
+                  set.add(splitIdx);
+                  marked = true;
+                }
+                const nextSplits = Array.from(set).sort((a, b) => a - b);
+                if (nextSplits.length > 0) {
+                  lap.brokenSplits = nextSplits;
+                } else {
+                  delete lap.brokenSplits;
+                }
+                triggerVibration(15);
+                saveState();
+                renderAllStatic();
+                updateLiveDisplay(Date.now());
+                const sA = lap.stages[splitIdx].name;
+                const sB = lap.stages[splitIdx + 1].name;
+                showToast(
+                  marked
+                    ? `Wykluczono podział ${sA} + ${sB} z analizy etapów`
+                    : `Przywrócono etapy ${sA} i ${sB} do analizy`,
+                );
+              }
+            }
             return;
           }
           const toggleRow = e.target.closest("[data-toggle-lap]");
@@ -5116,6 +6146,9 @@
           const isOpen = els.historyBody.classList.toggle("open");
           els.historyChevron.classList.toggle("open", isOpen);
           els.historyToggleBtn.setAttribute("aria-expanded", String(isOpen));
+          if (isOpen) {
+            mountHistoryCharts();
+          }
         });
 
         // Eksport i import historii sesji (JSON)
@@ -5171,6 +6204,7 @@
                   onClick: () => {
                     state.history = state.history.filter((h) => h.id !== id);
                     expandedHistoryIds.delete(id);
+                    historyStageFilters.delete(id);
                     saveState();
                     renderHistory();
                     closeModal();
@@ -5259,6 +6293,9 @@
           if (chartResizeTimer) clearTimeout(chartResizeTimer);
           chartResizeTimer = setTimeout(() => {
             if (state.laps.length > 0) renderSvgChart(computeStageStats());
+            if (els.historyBody.classList.contains("open")) {
+              mountHistoryCharts();
+            }
           }, 120);
         });
 
@@ -5273,6 +6310,7 @@
         /* Inicjalizacja aplikacji przy starcie */
         syncGoalInputs("all");
         renderAllStatic();
+        renderHistory();
         updateLiveDisplay(Date.now());
         ensureLoop();
       })();
