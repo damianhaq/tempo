@@ -78,10 +78,10 @@
         width: 100%;
         max-width: 540px;
         margin: 0 auto;
-        padding: 12px 14px 40px;
+        padding: 8px 12px 32px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 8px;
       }
 
       /* Górny pasek nawigacji */
@@ -89,28 +89,30 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px 10px;
-        padding: 4px 2px;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 2px 2px;
       }
 
       .header-actions {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
         margin-left: auto;
+        min-width: 0;
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 6px;
+        flex-shrink: 0;
       }
 
       .brand-title {
-        font-size: 1.15rem;
+        font-size: clamp(0.95rem, 3.6vw, 1.12rem);
         font-weight: 800;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.08em;
         color: var(--text);
       }
 
@@ -139,6 +141,11 @@
         box-shadow: 0 0 10px rgba(20, 184, 166, 0.7);
       }
 
+      .status-dot.running.extra {
+        background: #fb923c;
+        box-shadow: 0 0 10px rgba(251, 146, 60, 0.8);
+      }
+
       .status-dot.paused {
         background: #f59e0b;
         box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
@@ -163,9 +170,9 @@
         background: transparent;
         border: none;
         color: var(--text-muted);
-        padding: 5px 9px;
+        padding: 4px 7px;
         border-radius: 7px;
-        font-size: 0.78rem;
+        font-size: clamp(0.7rem, 2.7vw, 0.78rem);
         font-weight: 600;
         cursor: pointer;
         touch-action: manipulation;
@@ -197,14 +204,16 @@
       .goal-toggle-btn {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 5px;
         background: var(--card);
         border: 1px solid var(--border);
         color: var(--text);
-        padding: 8px 12px;
+        padding: 6px 9px;
         border-radius: var(--radius-sm);
-        font-size: 0.85rem;
+        font-size: clamp(0.74rem, 2.8vw, 0.83rem);
         font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
         cursor: pointer;
         touch-action: manipulation;
         transition:
@@ -457,8 +466,8 @@
       .balance-card {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        padding: 11px 12px;
+        gap: 6px;
+        padding: 9px 11px;
         transition:
           border-color 0.2s,
           background 0.2s;
@@ -558,12 +567,12 @@
       .stage-banner {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
         background: var(--bg);
         border: 1px solid var(--border);
         border-left: 4px solid var(--teal);
         border-radius: var(--radius-sm);
-        padding: 7px 10px;
+        padding: 6px 9px;
       }
 
       .stage-banner[hidden] {
@@ -610,13 +619,48 @@
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 3px 5px;
+        gap: 4px 6px;
         font-size: 0.72rem;
         color: var(--text-dim);
       }
 
-      .stage-trail-sep {
-        opacity: 0.55;
+      .stage-trail-sep-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 24px;
+        padding: 0 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s,
+          opacity 0.15s;
+      }
+
+      .stage-trail-sep-btn:hover:not(:disabled) {
+        border-color: var(--text-dim);
+        color: var(--text);
+      }
+
+      .stage-trail-sep-btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .stage-trail-sep-btn.broken {
+        background: rgba(245, 158, 11, 0.18);
+        border-color: rgba(245, 158, 11, 0.6);
+        color: #fde68a;
+        font-weight: 800;
       }
 
       .stage-trail-item {
@@ -632,12 +676,6 @@
       .stage-trail-item.active {
         color: var(--text);
         font-weight: 700;
-      }
-
-      .stage-trail-sep.broken {
-        color: #fbbf24;
-        opacity: 1;
-        font-weight: 800;
       }
 
       .current-lap-bar-wrap {
@@ -709,6 +747,15 @@
         border: 1px solid var(--border);
         box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
         overflow: hidden;
+        transition: border-color 0.25s;
+      }
+
+      .progress-track.warn {
+        border-color: rgba(245, 158, 11, 0.5);
+      }
+
+      .progress-track.over {
+        border-color: rgba(239, 68, 68, 0.55);
       }
 
       .progress-trend-ghost {
@@ -770,8 +817,8 @@
       .progress-stage-seg {
         height: 100%;
         flex-shrink: 0;
-        opacity: 0.92;
-        box-shadow: inset -1px 0 0 rgba(14, 16, 20, 0.75);
+        opacity: 0.94;
+        box-shadow: inset -1px 0 0 rgba(14, 16, 20, 0.78);
       }
 
       .progress-fill {
@@ -791,12 +838,56 @@
         box-shadow: 0 0 8px rgba(74, 222, 128, 0.32);
       }
 
+      .progress-fill.warn {
+        background: linear-gradient(90deg, #b45309 0%, #f59e0b 75%, #fbbf24 100%);
+      }
+
+      .progress-fill.running.warn {
+        box-shadow: 0 0 8px rgba(245, 158, 11, 0.34);
+      }
+
       .progress-fill.over {
         background: linear-gradient(90deg, #b91c1c 0%, #ef4444 75%, #f87171 100%);
       }
 
       .progress-fill.running.over {
         box-shadow: 0 0 8px rgba(248, 113, 113, 0.35);
+      }
+
+      .progress-pulse {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 38%;
+        z-index: 4;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateX(-120%);
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 100%
+        );
+      }
+
+      .progress-pulse.active {
+        animation: progressSweep 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes progressSweep {
+        0% {
+          opacity: 0;
+          transform: translateX(-110%);
+        }
+        25% {
+          opacity: 0.9;
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(270%);
+        }
       }
 
       .progress-trend-marker {
@@ -906,6 +997,16 @@
         background: linear-gradient(180deg, #45270b 0%, #2a1807 100%);
       }
 
+      .main-btn.extra-active {
+        border-color: #fb923c;
+        background: linear-gradient(180deg, #9a3412 0%, #7c2d12 100%);
+      }
+
+      .main-btn.extra-active.paused {
+        border-color: #d97706;
+        background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+      }
+
       .main-btn.locked {
         opacity: 0.72;
         cursor: wait;
@@ -984,18 +1085,19 @@
 
       /* Rząd przycisków sterujących pod głównym przyciskiem */
       .controls-row {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        display: flex;
+        gap: 6px;
       }
 
       .ctrl-btn {
+        flex: 1 1 0;
+        min-width: 0;
         background: var(--card);
         border: 1px solid var(--border);
         color: var(--text);
-        padding: 12px 8px;
+        padding: 11px 5px;
         border-radius: var(--radius-sm);
-        font-size: 0.82rem;
+        font-size: clamp(0.71rem, 2.75vw, 0.81rem);
         font-weight: 600;
         cursor: pointer;
         touch-action: manipulation;
@@ -1011,14 +1113,17 @@
           opacity 0.15s;
       }
 
-      .ctrl-btn[hidden] {
-        display: none;
+      @media (max-width: 340px) {
+        .controls-row {
+          flex-wrap: wrap;
+        }
+        .ctrl-btn {
+          flex: 1 1 calc(50% - 4px);
+        }
       }
 
-      .ctrl-btn.split-active:not(:disabled) {
-        background: rgba(245, 158, 11, 0.16);
-        border-color: rgba(245, 158, 11, 0.58);
-        color: #fde68a;
+      .ctrl-btn[hidden] {
+        display: none;
       }
 
       .ctrl-btn:hover:not(:disabled) {
@@ -1040,7 +1145,24 @@
         color: #fca5a5;
       }
 
-      /* Szybkie tagi bieżącego cyklu — kompaktowy pasek pod sterowaniem */
+      .ctrl-btn.extra-ctrl-btn:not(:disabled) {
+        border-color: rgba(251, 146, 60, 0.42);
+        color: #fed7aa;
+      }
+
+      .ctrl-btn.extra-ctrl-btn:hover:not(:disabled) {
+        border-color: rgba(251, 146, 60, 0.72);
+        background: rgba(234, 88, 12, 0.14);
+      }
+
+      .ctrl-btn.extra-btn-active:not(:disabled) {
+        background: rgba(234, 88, 12, 0.24);
+        border-color: #fb923c;
+        color: #ffedd5;
+        font-weight: 700;
+      }
+
+      /* Kompaktowy pasek wyboru powodów zadań pobocznych */
       .cycle-tags-card {
         display: flex;
         flex-direction: column;
@@ -1102,6 +1224,36 @@
 
       .tag-active-badge[hidden] {
         display: none;
+      }
+
+      .extra-reason-card {
+        border-color: rgba(251, 146, 60, 0.5);
+        background: rgba(154, 52, 18, 0.14);
+      }
+
+      .extra-reason-card[hidden] {
+        display: none;
+      }
+
+      .extra-reason-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .extra-reason-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #fdba74;
+      }
+
+      .extra-reason-pill.active {
+        background: rgba(234, 88, 12, 0.28);
+        border-color: #fb923c;
+        color: #ffedd5;
       }
 
       .tag-pills-wrap {
@@ -1194,25 +1346,6 @@
 
       .preset-tag-del:hover {
         color: var(--red);
-      }
-
-      .lap-tags-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5px;
-        padding: 0 4px 8px 42px;
-      }
-
-      .lap-tag-chip {
-        display: inline-flex;
-        align-items: center;
-        background: rgba(245, 158, 11, 0.12);
-        border: 1px solid rgba(245, 158, 11, 0.35);
-        color: #fde68a;
-        border-radius: 999px;
-        padding: 2px 8px;
-        font-size: 0.72rem;
-        font-weight: 600;
       }
 
       /* Siatka najważniejszych statystyk na żywo (Pozycje, Średnia, Tempo) */
@@ -1365,11 +1498,94 @@
         color: var(--red);
       }
 
+      .stats-extra-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-top: 7px;
+        border-top: 1px solid var(--border);
+      }
+
+      .stats-extra-row[hidden] {
+        display: none;
+      }
+
+      .stats-extra-top {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 10px;
+      }
+
+      .stats-extra-val {
+        color: #fdba74;
+      }
+
+      .stats-extra-reasons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .stats-extra-reasons:empty {
+        display: none;
+      }
+
+      .extra-reason-summary-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 146, 60, 0.35);
+        background: rgba(234, 88, 12, 0.1);
+        color: #fed7aa;
+        font-size: 0.71rem;
+        font-weight: 600;
+      }
+
+      .extra-entries-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .extra-entries-list:empty {
+        display: none;
+      }
+
+      .extra-entry-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 2px;
+        border-top: 1px dashed rgba(38, 43, 54, 0.65);
+        font-size: 0.75rem;
+      }
+
+      .extra-entry-reason {
+        color: var(--text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .extra-entry-meta {
+        color: var(--text-dim);
+        font-size: 0.7rem;
+      }
+
+      .extra-entry-time {
+        color: #fdba74;
+        font-weight: 700;
+      }
+
       /* Karta wykresu SVG */
       .chart-card {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 6px;
+        padding: 10px 12px;
       }
 
       .chart-meta {
@@ -1379,6 +1595,51 @@
         flex-wrap: wrap;
         gap: 4px 8px;
         min-height: 20px;
+      }
+
+      .chart-extra-share {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 2px;
+      }
+
+      .chart-extra-share[hidden] {
+        display: none;
+      }
+
+      .chart-extra-share-bar {
+        display: flex;
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .chart-extra-share-work {
+        background: rgba(34, 197, 94, 0.72);
+        height: 100%;
+      }
+
+      .chart-extra-share-loss {
+        background: #fb923c;
+        height: 100%;
+      }
+
+      .chart-extra-share-text {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+      }
+
+      .chart-extra-share-text strong {
+        color: #fdba74;
+        font-weight: 700;
       }
 
       .chart-hover-info {
@@ -1582,11 +1843,50 @@
         position: relative;
       }
 
-      .chart-box svg {
+      .chart-split-wrap {
+        display: flex;
+        align-items: stretch;
         width: 100%;
         height: 100%;
-        display: block;
+      }
+
+      .chart-y-axis {
+        flex: 0 0 auto;
+        height: 100%;
         overflow: visible;
+      }
+
+      .chart-y-axis svg {
+        display: block;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .chart-scroll-pane {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-strong) transparent;
+      }
+
+      .chart-scroll-pane::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      .chart-scroll-pane::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 999px;
+      }
+
+      .chart-scroll-pane svg {
+        display: block;
+        height: 100%;
       }
 
       .chart-empty {
@@ -1642,7 +1942,7 @@
 
       .lap-table-head {
         display: grid;
-        grid-template-columns: minmax(36px, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(60px, auto) 30px;
+        grid-template-columns: minmax(36px, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(60px, auto);
         gap: 6px;
         padding: 0 4px 8px;
         border-bottom: 1px solid var(--border);
@@ -1666,7 +1966,7 @@
 
       .lap-row {
         display: grid;
-        grid-template-columns: minmax(36px, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(60px, auto) 30px;
+        grid-template-columns: minmax(36px, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(60px, auto);
         gap: 6px;
         align-items: center;
         padding: 9px 4px;
@@ -1676,7 +1976,7 @@
 
       .lap-section.slow-flow .lap-table-head,
       .lap-section.slow-flow .lap-row {
-        grid-template-columns: minmax(36px, auto) minmax(0, 1fr) minmax(0, 1fr) 30px;
+        grid-template-columns: minmax(36px, auto) minmax(0, 1fr) minmax(0, 1fr);
       }
 
       .lap-section.slow-flow .lap-col-diff {
@@ -2212,6 +2512,26 @@
         padding-top: 2px;
       }
 
+      .history-extra-block {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(251, 146, 60, 0.3);
+        background: rgba(234, 88, 12, 0.08);
+      }
+
+      .history-extra-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #fdba74;
+        background: rgba(234, 88, 12, 0.15);
+        border: 1px solid rgba(251, 146, 60, 0.4);
+        border-radius: 999px;
+        padding: 1px 7px;
+      }
+
       .history-chart-wrap {
         display: flex;
         flex-direction: column;
@@ -2470,8 +2790,8 @@
           </p>
         </div>
         <div class="tag-config-wrap">
-          <span class="field-label">Zapisane szybkie tagi</span>
-          <div id="presetTagEditorList" class="tag-pills-wrap"></div>
+          <span class="field-label">Zapisane powody poboczne</span>
+          <div id="presetExtraEditorList" class="tag-pills-wrap"></div>
         </div>
         <div class="setting-row">
           <span class="setting-desc"
@@ -2524,7 +2844,7 @@
               >Próg: 06:00</span
             >
           </div>
-          <div class="progress-track">
+          <div id="progressTrack" class="progress-track">
             <div
               id="currentLapTrendGhost"
               class="progress-trend-ghost"
@@ -2538,6 +2858,7 @@
               hidden
             ></div>
             <div id="currentLapProgress" class="progress-fill"></div>
+            <div id="progressPulse" class="progress-pulse" aria-hidden="true"></div>
             <div
               id="currentLapTrendMarker"
               class="progress-trend-marker"
@@ -2566,18 +2887,16 @@
         <button id="pauseBtn" class="ctrl-btn" type="button" disabled>
           Pauza
         </button>
+        <button
+          id="extraTaskBtn"
+          class="ctrl-btn extra-ctrl-btn"
+          type="button"
+          disabled
+        >
+          + Poboczne
+        </button>
         <button id="undoBtn" class="ctrl-btn" type="button" disabled>
           Cofnij ostatnią
-        </button>
-        <button
-          id="stageSplitFixBtn"
-          class="ctrl-btn"
-          type="button"
-          aria-pressed="false"
-          disabled
-          hidden
-        >
-          Błędna granica
         </button>
         <button
           id="finishBtn"
@@ -2589,42 +2908,44 @@
         </button>
       </div>
 
-      <!-- Szybkie tagi powodów dla bieżącego cyklu -->
+      <!-- Pasek wyboru powodu aktywnego zadania pobocznego (widoczny tylko w trakcie straty pobocznej) -->
       <section
-        id="cycleTagsSection"
-        class="card cycle-tags-card"
-        aria-label="Tagi bieżącego cyklu"
+        id="extraReasonBar"
+        class="card cycle-tags-card extra-reason-card"
+        aria-label="Powód zadania pobocznego"
+        hidden
       >
+        <div class="extra-reason-head">
+          <span class="extra-reason-title">Powód straty (opcjonalny)</span>
+          <span
+            id="extraReasonActiveBadge"
+            class="tag-active-badge"
+            hidden
+          ></span>
+        </div>
         <div class="cycle-tags-bar">
-          <div id="cycleTagPills" class="tag-pills-wrap"></div>
+          <div id="extraReasonPills" class="tag-pills-wrap"></div>
           <div class="cycle-tags-actions">
-            <span
-              id="cycleTagActiveBadge"
-              class="tag-active-badge tabular"
-              title="Aktywne tagi w bieżącym cyklu"
-              hidden
-              >0</span
-            >
             <button
-              id="toggleCustomTagBtn"
+              id="toggleExtraCustomBtn"
               class="mini-btn"
               type="button"
-              title="Dodaj własny tag"
+              title="Dodaj własny powód poboczny"
             >
-              + Tag
+              + Powód
             </button>
           </div>
         </div>
-        <div id="customTagRow" class="custom-tag-row" hidden>
+        <div id="extraCustomRow" class="custom-tag-row" hidden>
           <input
-            id="customTagInput"
+            id="extraCustomInput"
             class="input-box custom-tag-input"
             type="text"
             maxlength="36"
-            placeholder="np. #pomyliłem lokalizację"
-            aria-label="Nowy tag dla bieżącego cyklu"
+            placeholder="np. poprawka etykiety"
+            aria-label="Własny powód zadania pobocznego"
           />
-          <button id="addCustomTagBtn" class="mini-btn" type="button">
+          <button id="addExtraCustomBtn" class="mini-btn" type="button">
             Dodaj
           </button>
         </div>
@@ -2642,6 +2963,7 @@
             Zalicz pierwszą pozycję, aby zobaczyć wykres
           </div>
         </div>
+        <div id="chartExtraShare" class="chart-extra-share tabular" hidden></div>
       </section>
 
       <!-- Najważniejsze kafelki statystyk sesji (Pozycje, Średnia, Tempo) -->
@@ -2701,6 +3023,20 @@
             <span id="insight3Sub" class="insight-sub tabular"></span>
           </div>
         </div>
+        <div id="statsExtraRow" class="stats-extra-row" hidden>
+          <div class="stats-extra-top">
+            <div class="stats-mini-item">
+              <span class="stats-mini-label">Straty poboczne</span>
+              <span id="statExtraTotal" class="stats-mini-val stats-extra-val tabular">00:00 (0×)</span>
+            </div>
+            <div class="stats-mini-item">
+              <span class="stats-mini-label">Czas brutto (z pracą)</span>
+              <span id="statGrossTotal" class="stats-mini-val tabular">00:00:00</span>
+            </div>
+          </div>
+          <div id="statExtraBreakdown" class="stats-extra-reasons tabular"></div>
+          <div id="statExtraEntries" class="extra-entries-list tabular"></div>
+        </div>
       </section>
 
       <!-- Analiza poszczególnych etapów -->
@@ -2753,7 +3089,6 @@
           <span>Czas</span>
           <span>Łącznie</span>
           <span class="lap-col-diff">Bilans</span>
-          <span></span>
         </div>
         <div id="lapList" class="lap-list">
           <div class="empty-msg">Brak zapisanych pomiarów w tej sesji</div>
@@ -2845,15 +3180,15 @@
           return ["Etap 1", "Etap 2", "Etap 3"];
         }
 
-        function createDefaultTagPresets() {
-          return ["#odłożyłem palety", "#pomyliłem lokalizację"];
+        function createDefaultExtraPresets() {
+          return ["błąd własny", "poprawka", "szukanie"];
         }
 
         /* Domyślny stan aplikacji */
         function createDefaultState() {
           return {
             status: "idle", // "idle" | "running" | "paused"
-            laps: [], // [{ id: string, durationMs: number, stages?: Array<{name, durationMs}>, tags?: Array<string> }]
+            laps: [], // [{ id: string, durationMs: number, stages?: Array<{name, durationMs}> }]
             currentLapStartTs: null,
             currentLapAccumulatedMs: 0,
             targetSeconds: 360, // domyślnie 06:00 (10.0 / godz.)
@@ -2863,8 +3198,12 @@
             currentStageIndex: 0,
             currentCycleStages: [],
             currentCycleBrokenSplits: [],
-            savedTags: createDefaultTagPresets(),
-            currentCycleTags: [],
+            extraActive: false,
+            extraStartTs: null,
+            extraAccumulatedMs: 0,
+            extraCurrentReason: "",
+            extraTasks: [], // [{ id: string, durationMs: number, reason: string, afterLapIndex: number }]
+            savedExtraReasons: createDefaultExtraPresets(),
             history: [],
           };
         }
@@ -2915,16 +3254,17 @@
           stageBannerDot: document.getElementById("stageBannerDot"),
           stageBannerTitle: document.getElementById("stageBannerTitle"),
           stageBannerTrail: document.getElementById("stageBannerTrail"),
-          stageSplitFixBtn: document.getElementById("stageSplitFixBtn"),
           currentLapLabel: document.getElementById("currentLapLabel"),
           currentLapTrendTag: document.getElementById("currentLapTrendTag"),
           currentLapTrendVal: document.getElementById("currentLapTrendVal"),
           currentLapDelta: document.getElementById("currentLapDelta"),
+          progressTrack: document.getElementById("progressTrack"),
           currentLapTrendGhost: document.getElementById("currentLapTrendGhost"),
           progressStageSegments: document.getElementById(
             "progressStageSegments",
           ),
           currentLapProgress: document.getElementById("currentLapProgress"),
+          progressPulse: document.getElementById("progressPulse"),
           currentLapTrendMarker: document.getElementById(
             "currentLapTrendMarker",
           ),
@@ -2937,20 +3277,26 @@
           mainBtnAction: document.getElementById("mainBtnAction"),
           cooldownBar: document.getElementById("cooldownBar"),
 
-          controlsRow: document.getElementById("controlsRow"),
           pauseBtn: document.getElementById("pauseBtn"),
+          extraTaskBtn: document.getElementById("extraTaskBtn"),
           undoBtn: document.getElementById("undoBtn"),
           finishBtn: document.getElementById("finishBtn"),
-          presetTagEditorList: document.getElementById("presetTagEditorList"),
-          cycleTagActiveBadge: document.getElementById("cycleTagActiveBadge"),
-          toggleCustomTagBtn: document.getElementById("toggleCustomTagBtn"),
-          cycleTagPills: document.getElementById("cycleTagPills"),
-          customTagRow: document.getElementById("customTagRow"),
-          customTagInput: document.getElementById("customTagInput"),
-          addCustomTagBtn: document.getElementById("addCustomTagBtn"),
+          extraReasonBar: document.getElementById("extraReasonBar"),
+          extraReasonActiveBadge: document.getElementById("extraReasonActiveBadge"),
+          extraReasonPills: document.getElementById("extraReasonPills"),
+          toggleExtraCustomBtn: document.getElementById("toggleExtraCustomBtn"),
+          extraCustomRow: document.getElementById("extraCustomRow"),
+          extraCustomInput: document.getElementById("extraCustomInput"),
+          addExtraCustomBtn: document.getElementById("addExtraCustomBtn"),
+          presetExtraEditorList: document.getElementById("presetExtraEditorList"),
 
           statsGrid: document.getElementById("statsGrid"),
           statsSummaryCard: document.getElementById("statsSummaryCard"),
+          statsExtraRow: document.getElementById("statsExtraRow"),
+          statExtraTotal: document.getElementById("statExtraTotal"),
+          statGrossTotal: document.getElementById("statGrossTotal"),
+          statExtraBreakdown: document.getElementById("statExtraBreakdown"),
+          statExtraEntries: document.getElementById("statExtraEntries"),
           statCount: document.getElementById("statCount"),
           statTotal: document.getElementById("statTotal"),
           statAvg: document.getElementById("statAvg"),
@@ -2973,6 +3319,7 @@
           chartTitle: document.getElementById("chartTitle"),
           chartLegend: document.getElementById("chartLegend"),
           chartHoverInfo: document.getElementById("chartHoverInfo"),
+          chartExtraShare: document.getElementById("chartExtraShare"),
 
           stageStatsCard: document.getElementById("stageStatsCard"),
           stageIdealPill: document.getElementById("stageIdealPill"),
@@ -3017,31 +3364,6 @@
               name: s.name.trim() || "Etap",
               durationMs: s.durationMs,
             }));
-          return valid.length > 0 ? valid : null;
-        }
-
-        function sanitizeTagString(raw) {
-          if (typeof raw !== "string") return null;
-          const collapsed = raw.trim().replace(/\s+/g, " ");
-          if (!collapsed) return null;
-          const withoutHash = collapsed.replace(/^#+/, "").trim();
-          if (!withoutHash) return null;
-          return `#${withoutHash}`.slice(0, 36);
-        }
-
-        function sanitizeTagsArray(arr, maxCount = 10) {
-          if (!Array.isArray(arr)) return null;
-          const seen = new Set();
-          const valid = [];
-          for (let i = 0; i < arr.length; i++) {
-            const clean = sanitizeTagString(arr[i]);
-            if (!clean) continue;
-            const key = clean.toLowerCase();
-            if (seen.has(key)) continue;
-            seen.add(key);
-            valid.push(clean);
-            if (valid.length >= maxCount) break;
-          }
           return valid.length > 0 ? valid : null;
         }
 
@@ -3131,9 +3453,64 @@
             );
             if (brokenSplits) clean.brokenSplits = brokenSplits;
           }
-          const tags = sanitizeTagsArray(l.tags, 10);
-          if (tags) clean.tags = tags;
           return clean;
+        }
+
+        function sanitizeExtraReason(raw) {
+          if (typeof raw !== "string") return null;
+          const collapsed = raw.trim().replace(/\s+/g, " ");
+          if (!collapsed) return null;
+          return collapsed.slice(0, 36);
+        }
+
+        function sanitizeExtraReasonsList(arr, maxCount = 20) {
+          if (!Array.isArray(arr)) return null;
+          const seen = new Set();
+          const valid = [];
+          for (let i = 0; i < arr.length; i++) {
+            const clean = sanitizeExtraReason(arr[i]);
+            if (!clean) continue;
+            const key = clean.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            valid.push(clean);
+            if (valid.length >= maxCount) break;
+          }
+          return valid.length > 0 ? valid : null;
+        }
+
+        function sanitizeExtraTaskItem(t, requireId) {
+          if (!t || typeof t !== "object") return null;
+          if (requireId && (typeof t.id !== "string" || t.id.length === 0)) {
+            return null;
+          }
+          if (
+            typeof t.durationMs !== "number" ||
+            !Number.isFinite(t.durationMs) ||
+            t.durationMs < 0
+          ) {
+            return null;
+          }
+          const clean = {
+            durationMs: t.durationMs,
+            reason: sanitizeExtraReason(t.reason) || "Zadanie poboczne",
+            afterLapIndex:
+              typeof t.afterLapIndex === "number" &&
+              Number.isInteger(t.afterLapIndex) &&
+              t.afterLapIndex >= 0
+                ? t.afterLapIndex
+                : 0,
+          };
+          if (requireId) clean.id = t.id;
+          return clean;
+        }
+
+        function sanitizeExtraTasksArray(arr, requireId) {
+          if (!Array.isArray(arr)) return null;
+          const valid = arr
+            .map((t) => sanitizeExtraTaskItem(t, requireId))
+            .filter(Boolean);
+          return valid.length > 0 ? valid : null;
         }
 
         function sanitizeHistoryItem(item) {
@@ -3203,6 +3580,14 @@
             item.bestMs >= 0
               ? item.bestMs
               : undefined;
+          const validExtraTasks = sanitizeExtraTasksArray(item.extraTasks, false);
+          let extraTotalMs;
+          if (validExtraTasks) {
+            extraTotalMs = 0;
+            for (let i = 0; i < validExtraTasks.length; i++) {
+              extraTotalMs += validExtraTasks[i].durationMs;
+            }
+          }
           return {
             id: item.id.trim().slice(0, 64),
             ...(createdAt !== undefined ? { createdAt } : {}),
@@ -3216,6 +3601,9 @@
             ...(bestMs !== undefined ? { bestMs } : {}),
             targetSeconds: item.targetSeconds,
             laps: validLaps,
+            ...(validExtraTasks
+              ? { extraTasks: validExtraTasks, extraTotalMs }
+              : {}),
           };
         }
 
@@ -3242,20 +3630,51 @@
             let status = ["idle", "running", "paused"].includes(parsed.status)
               ? parsed.status
               : "idle";
-            const currentLapStartTs =
+            let currentLapStartTs =
               typeof parsed.currentLapStartTs === "number" &&
               Number.isFinite(parsed.currentLapStartTs)
                 ? parsed.currentLapStartTs
                 : null;
-            if (status === "running" && currentLapStartTs === null) {
-              status = "paused";
-            }
 
             let mode = "target";
             if (["target", "slowflow", "stages"].includes(parsed.mode)) {
               mode = parsed.mode;
             } else if (parsed.slowFlow === true) {
               mode = "slowflow";
+            }
+
+            let extraActive =
+              parsed.extraActive === true &&
+              status !== "idle" &&
+              mode !== "slowflow";
+            let extraStartTs =
+              extraActive &&
+              typeof parsed.extraStartTs === "number" &&
+              Number.isFinite(parsed.extraStartTs)
+                ? parsed.extraStartTs
+                : null;
+            let extraAccumulatedMs =
+              extraActive &&
+              typeof parsed.extraAccumulatedMs === "number" &&
+              Number.isFinite(parsed.extraAccumulatedMs)
+                ? Math.max(0, parsed.extraAccumulatedMs)
+                : 0;
+            let extraCurrentReason = extraActive
+              ? sanitizeExtraReason(parsed.extraCurrentReason) || ""
+              : "";
+
+            if (extraActive) {
+              currentLapStartTs = null;
+              if (status === "running" && extraStartTs === null) {
+                status = "paused";
+              }
+            } else {
+              extraStartTs = null;
+              extraAccumulatedMs = 0;
+              extraCurrentReason = "";
+              if (status === "running" && currentLapStartTs === null) {
+                status = "paused";
+              }
             }
 
             const stageNames = sanitizeStageNames(parsed.stageNames);
@@ -3271,11 +3690,11 @@
               ? Math.max(0, Math.min(stageNames.length - 1, rawStageIdx))
               : 0;
 
-            const savedTags = Array.isArray(parsed.savedTags)
-              ? sanitizeTagsArray(parsed.savedTags, 20) || []
-              : createDefaultTagPresets();
-            const currentCycleTags =
-              sanitizeTagsArray(parsed.currentCycleTags, 10) || [];
+            const savedExtraReasons = Array.isArray(parsed.savedExtraReasons)
+              ? sanitizeExtraReasonsList(parsed.savedExtraReasons, 20) || []
+              : createDefaultExtraPresets();
+            const extraTasks =
+              sanitizeExtraTasksArray(parsed.extraTasks, true) || [];
 
             const currentCycleBrokenSplits = isActiveStages
               ? sanitizeBrokenSplits(
@@ -3311,8 +3730,12 @@
               currentStageIndex,
               currentCycleStages: isActiveStages ? currentCycleStages : [],
               currentCycleBrokenSplits,
-              savedTags,
-              currentCycleTags,
+              extraActive,
+              extraStartTs,
+              extraAccumulatedMs,
+              extraCurrentReason,
+              extraTasks,
+              savedExtraReasons,
               history: Array.isArray(parsed.history)
                 ? parsed.history.map(sanitizeHistoryItem).filter(Boolean)
                 : [],
@@ -3392,13 +3815,55 @@
 
         /* Obliczenia bieżącego czasu i statystyk */
         function getCurrentLapMs(nowTs) {
-          if (state.status === "running" && state.currentLapStartTs !== null) {
+          if (
+            !state.extraActive &&
+            state.status === "running" &&
+            state.currentLapStartTs !== null
+          ) {
             return (
               state.currentLapAccumulatedMs +
               Math.max(0, nowTs - state.currentLapStartTs)
             );
           }
           return state.currentLapAccumulatedMs;
+        }
+
+        function getCurrentExtraMs(nowTs) {
+          if (!state.extraActive) return 0;
+          if (state.status === "running" && state.extraStartTs !== null) {
+            return (
+              state.extraAccumulatedMs +
+              Math.max(0, nowTs - state.extraStartTs)
+            );
+          }
+          return state.extraAccumulatedMs;
+        }
+
+        function getExtraTasksTotalMs(extraList = state.extraTasks) {
+          if (!Array.isArray(extraList) || extraList.length === 0) return 0;
+          let sum = 0;
+          for (let i = 0; i < extraList.length; i++) {
+            sum += extraList[i].durationMs;
+          }
+          return sum;
+        }
+
+        function groupExtraTasksByReason(extraList) {
+          if (!Array.isArray(extraList) || extraList.length === 0) return [];
+          const map = new Map();
+          for (let i = 0; i < extraList.length; i++) {
+            const item = extraList[i];
+            const reason =
+              sanitizeExtraReason(item.reason) || "Zadanie poboczne";
+            const key = reason.toLowerCase();
+            if (!map.has(key)) {
+              map.set(key, { reason, totalMs: 0, count: 0 });
+            }
+            const entry = map.get(key);
+            entry.totalMs += item.durationMs;
+            entry.count += 1;
+          }
+          return Array.from(map.values()).sort((a, b) => b.totalMs - a.totalMs);
         }
 
         function getActiveCycleFinishedStagesMs() {
@@ -3694,10 +4159,10 @@
             els.goalSummaryText.textContent = "Opcje";
           } else if (state.mode === "stages") {
             els.goalPillLabel.hidden = true;
-            els.goalSummaryText.textContent = `${formatShortMS(totalSec)} · ${state.stageNames.length} et.`;
+            els.goalSummaryText.textContent = `${formatShortMS(totalSec)}·${state.stageNames.length}et`;
           } else {
-            els.goalPillLabel.hidden = false;
-            els.goalSummaryText.textContent = `${formatShortMS(totalSec)} | ${formatPlDecimal(rate, 1)}/h`;
+            els.goalPillLabel.hidden = true;
+            els.goalSummaryText.textContent = formatShortMS(totalSec);
           }
           els.doubleTapGuard.checked = state.doubleTapGuard;
         }
@@ -3784,11 +4249,9 @@
         function renderStageBanner() {
           if (state.mode !== "stages") {
             els.stageBanner.hidden = true;
-            els.stageSplitFixBtn.hidden = true;
             return;
           }
           els.stageBanner.hidden = false;
-          els.stageSplitFixBtn.hidden = false;
           const stageCount = state.stageNames.length;
           const safeStageIdx = Math.max(
             0,
@@ -3804,9 +4267,11 @@
           els.stageBannerDot.style.background = stageColor;
           els.stageBannerKicker.textContent = isIdle
             ? `Gotowy · 1/${stageCount}`
-            : state.status === "paused"
-              ? `Pauza · ${safeStageIdx + 1}/${stageCount}`
-              : `${safeStageIdx + 1} / ${stageCount}`;
+            : state.extraActive
+              ? `Poboczne · ${safeStageIdx + 1}/${stageCount}`
+              : state.status === "paused"
+                ? `Pauza · ${safeStageIdx + 1}/${stageCount}`
+                : `${safeStageIdx + 1} / ${stageCount}`;
           els.stageBannerTitle.textContent = currentName;
 
           const parts = [];
@@ -3825,26 +4290,20 @@
           let trailHtml = "";
           for (let i = 0; i < parts.length; i++) {
             if (i > 0) {
-              const isBrokenSplit = splitSet.has(i - 1);
-              trailHtml += isBrokenSplit
-                ? '<span class="stage-trail-sep broken" title="Błędna granica — złączone">+</span>'
-                : '<span class="stage-trail-sep">→</span>';
+              const boundaryIdx = i - 1;
+              const isBrokenSplit = splitSet.has(boundaryIdx);
+              const prevName = escapeHtml(state.stageNames[boundaryIdx]);
+              const nextName = escapeHtml(state.stageNames[i]);
+              const sepTitle = isIdle
+                ? "Dostępne po starcie cyklu"
+                : isBrokenSplit
+                  ? `Przywróć podział ${prevName} ↔ ${nextName}`
+                  : `Złącz ${prevName} + ${nextName} (poza analizą etapów)`;
+              trailHtml += `<button type="button" class="stage-trail-sep-btn${isBrokenSplit ? " broken" : ""}" data-banner-split="${boundaryIdx}" aria-pressed="${isBrokenSplit}" title="${sepTitle}"${isIdle ? " disabled" : ""}>${isBrokenSplit ? "+" : "↔"}</button>`;
             }
             trailHtml += parts[i];
           }
           els.stageBannerTrail.innerHTML = trailHtml;
-
-          const canFixSplit = !isIdle && safeStageIdx > 0;
-          const isBroken = canFixSplit && splitSet.has(safeStageIdx - 1);
-          els.stageSplitFixBtn.disabled = !canFixSplit;
-          els.stageSplitFixBtn.classList.toggle("split-active", isBroken);
-          els.stageSplitFixBtn.setAttribute("aria-pressed", String(isBroken));
-          els.stageSplitFixBtn.textContent = isBroken
-            ? "✓ Złączono"
-            : "Błędna granica";
-          els.stageSplitFixBtn.title = canFixSplit
-            ? `Błędna granica: ${state.stageNames[safeStageIdx - 1]} ↔ ${currentName}`
-            : "Dostępne od 2. etapu aktywnego cyklu";
         }
 
         /* Aktualizacja płynnych liczników (wywoływana w pętli rAF) */
@@ -3919,11 +4378,20 @@
           }
 
           const isOverTarget =
-            state.status === "running" && !isFlow && activeCycleMs > targetMs;
+            !state.extraActive &&
+            state.status === "running" &&
+            !isFlow &&
+            activeCycleMs > targetMs;
+          const isExtra =
+            state.extraActive && state.status !== "idle" && !isFlow;
+          const currentExtraMs = isExtra ? getCurrentExtraMs(nowTs) : 0;
           const mainBtnClasses = ["main-btn"];
           if (isFlow) mainBtnClasses.push("slow-flow-active");
           if (isStages) mainBtnClasses.push("stages-active");
-          if (state.status === "running") {
+          if (isExtra) {
+            mainBtnClasses.push("extra-active");
+            if (state.status === "paused") mainBtnClasses.push("paused");
+          } else if (state.status === "running") {
             mainBtnClasses.push("running");
             if (isOverTarget) mainBtnClasses.push("over-target");
           } else if (state.status === "paused") {
@@ -3939,8 +4407,9 @@
           );
           const currentStageColor =
             STAGE_COLORS[safeStageIdx % STAGE_COLORS.length];
-          const stageBarBg =
-            isStages && state.status !== "idle"
+          const stageBarBg = isExtra
+            ? "#fb923c"
+            : isStages && state.status !== "idle"
               ? currentStageColor
               : "transparent";
           if (liveUiCache.stageBarBg !== stageBarBg) {
@@ -3951,15 +4420,42 @@
           setLiveHidden(
             "mainBtnSubHidden",
             els.mainBtnSub,
-            !isStages || state.status === "idle",
+            (!isStages && !isExtra) || state.status === "idle",
           );
           setLiveHidden(
             "mainBtnActionHidden",
             els.mainBtnAction,
-            isStages && state.status === "running",
+            !isExtra && isStages && state.status === "running",
           );
 
-          if (state.status === "idle") {
+          if (isExtra) {
+            const pausedLabel = isStages
+              ? state.stageNames[safeStageIdx]
+              : `Pozycja #${state.laps.length + 1}`;
+            const pausedWorkCtx = isStages
+              ? `Wstrzymano: ${pausedLabel} (${formatLapWholeSec(currentStageMs)}) · Cykl ${formatLapWholeSec(activeCycleMs)}`
+              : `Wstrzymano: ${pausedLabel} · ${formatLapWholeSec(currentStageMs)}`;
+            const reasonSuffix = state.extraCurrentReason
+              ? ` · ${state.extraCurrentReason}`
+              : "";
+            setLiveText(
+              "mainBtnTop",
+              els.mainBtnTop,
+              (state.status === "paused" ? "Pauza poboczna" : "Zadanie poboczne") +
+                reasonSuffix,
+            );
+            setLiveText(
+              "mainBtnTimer",
+              els.mainBtnTimer,
+              formatLapWholeSec(currentExtraMs),
+            );
+            setLiveText("mainBtnSub", els.mainBtnSub, pausedWorkCtx);
+            setLiveText(
+              "mainBtnAction",
+              els.mainBtnAction,
+              isStages ? "WRÓĆ DO ETAPU" : "WRÓĆ DO POZYCJI",
+            );
+          } else if (state.status === "idle") {
             const idleTop = isFlow
               ? "Tryb Slow Flow — gotowy"
               : isStages
@@ -4018,6 +4514,21 @@
             completedTotalMs + (state.status === "idle" ? 0 : activeCycleMs);
           setLiveText("statTotal", els.statTotal, formatHMS(liveSessionTotalMs));
 
+          if (isExtra || state.extraTasks.length > 0) {
+            const liveExtraTotalMs = getExtraTasksTotalMs() + currentExtraMs;
+            const liveExtraCount = state.extraTasks.length + (isExtra ? 1 : 0);
+            setLiveText(
+              "statExtraTotal",
+              els.statExtraTotal,
+              `${formatLapWholeSec(liveExtraTotalMs)} (${liveExtraCount}×)`,
+            );
+            setLiveText(
+              "statGrossTotal",
+              els.statGrossTotal,
+              formatHMS(liveSessionTotalMs + liveExtraTotalMs),
+            );
+          }
+
           if (isFlow) {
             setLiveText(
               "balanceValue",
@@ -4046,8 +4557,28 @@
             );
             if (liveUiCache.progressW !== "0%") {
               liveUiCache.progressW = "0%";
+              liveUiCache.progressPctNum = 0;
+              els.currentLapProgress.style.transition = "none";
               els.currentLapProgress.style.width = "0%";
+              els.currentLapProgress.style.background = "";
+              els.currentLapProgress.style.boxShadow = "";
+              void els.currentLapProgress.offsetWidth;
+              els.currentLapProgress.style.transition = "";
             }
+            liveUiCache.stageSegScaleKey = "";
+            if (liveUiCache.progressBg !== "") {
+              liveUiCache.progressBg = "";
+              els.currentLapProgress.style.background = "";
+            }
+            if (liveUiCache.progressShadow !== "") {
+              liveUiCache.progressShadow = "";
+              els.currentLapProgress.style.boxShadow = "";
+            }
+            setLiveClass(
+              "progressTrackClass",
+              els.progressTrack,
+              "progress-track",
+            );
             setLiveClass(
               "progressClass",
               els.currentLapProgress,
@@ -4062,23 +4593,95 @@
                 : `Bieżąca pozycja #${state.laps.length + 1}`,
             );
             const diffToTargetMs = targetMs - activeCycleMs;
-            const pct = Math.min(100, (activeCycleMs / targetMs) * 100);
+            const scaleBaseMs =
+              isStages && activeCycleMs > targetMs
+                ? activeCycleMs
+                : targetMs;
+            const pct =
+              scaleBaseMs > 0
+                ? Math.min(100, (activeCycleMs / scaleBaseMs) * 100)
+                : 0;
             const pctStr = `${pct.toFixed(1)}%`;
-            if (liveUiCache.progressW !== pctStr) {
-              liveUiCache.progressW = pctStr;
-              els.currentLapProgress.style.width = pctStr;
+            const prevPctNum =
+              typeof liveUiCache.progressPctNum === "number"
+                ? liveUiCache.progressPctNum
+                : 0;
+            const isBackwardReset = pct < prevPctNum - 0.5 || pct === 0;
+
+            if (isStages && state.currentCycleStages.length > 0 && scaleBaseMs > 0) {
+              const scaleKey = `${Math.round(scaleBaseMs / 1000)}:${state.currentCycleStages.length}`;
+              if (liveUiCache.stageSegScaleKey !== scaleKey || scaleBaseMs > targetMs) {
+                liveUiCache.stageSegScaleKey = scaleKey;
+                const segEls = els.progressStageSegments.children;
+                for (let sIdx = 0; sIdx < segEls.length; sIdx++) {
+                  const stMs = parseFloat(segEls[sIdx].getAttribute("data-stage-ms") || "0");
+                  const segW = Math.max(0, Math.min(100, (stMs / scaleBaseMs) * 100));
+                  segEls[sIdx].style.width = `${segW.toFixed(2)}%`;
+                }
+              }
+            } else {
+              liveUiCache.stageSegScaleKey = "";
             }
+
+            const progressBg = isStages ? currentStageColor : "";
+            const progressShadow =
+              isStages && state.status === "running" && pct > 0
+                ? `0 0 8px ${currentStageColor}66`
+                : "";
             const progressClasses = ["progress-fill"];
             if (state.status === "running" && pct > 0) {
               progressClasses.push("running");
             }
-            if (diffToTargetMs < 0) {
-              progressClasses.push("over");
+            if (!isStages) {
+              if (diffToTargetMs < 0) {
+                progressClasses.push("over");
+              } else if (pct >= 80) {
+                progressClasses.push("warn");
+              }
             }
+            const nextTrackClass =
+              diffToTargetMs < 0
+                ? "progress-track over"
+                : !isStages && pct >= 80
+                  ? "progress-track warn"
+                  : "progress-track";
+
+            if (isBackwardReset && liveUiCache.progressW !== pctStr) {
+              els.currentLapProgress.style.transition = "none";
+              els.currentLapProgress.style.width = pctStr;
+              els.currentLapProgress.style.background = progressBg;
+              els.currentLapProgress.style.boxShadow = progressShadow;
+              els.currentLapProgress.className = progressClasses.join(" ");
+              liveUiCache.progressW = pctStr;
+              liveUiCache.progressBg = progressBg;
+              liveUiCache.progressShadow = progressShadow;
+              liveUiCache.progressClass = progressClasses.join(" ");
+              void els.currentLapProgress.offsetWidth;
+              els.currentLapProgress.style.transition = "";
+            } else {
+              if (liveUiCache.progressW !== pctStr) {
+                liveUiCache.progressW = pctStr;
+                els.currentLapProgress.style.width = pctStr;
+              }
+              if (liveUiCache.progressBg !== progressBg) {
+                liveUiCache.progressBg = progressBg;
+                els.currentLapProgress.style.background = progressBg;
+              }
+              if (liveUiCache.progressShadow !== progressShadow) {
+                liveUiCache.progressShadow = progressShadow;
+                els.currentLapProgress.style.boxShadow = progressShadow;
+              }
+              setLiveClass(
+                "progressClass",
+                els.currentLapProgress,
+                progressClasses.join(" "),
+              );
+            }
+            liveUiCache.progressPctNum = pct;
             setLiveClass(
-              "progressClass",
-              els.currentLapProgress,
-              progressClasses.join(" "),
+              "progressTrackClass",
+              els.progressTrack,
+              nextTrackClass,
             );
 
             if (diffToTargetMs >= 0) {
@@ -4116,6 +4719,11 @@
         }
 
         function getMsUntilNextSecondFlip(nowTs) {
+          if (state.extraActive) {
+            const extraMs = getCurrentExtraMs(nowTs);
+            const remExtra = 1000 - (extraMs % 1000);
+            return Math.max(25, remExtra + 8);
+          }
           const currentStageMs = getCurrentLapMs(nowTs);
           const isStages = state.mode === "stages";
           const activeCycleMs = isStages
@@ -4186,11 +4794,19 @@
           syncGoalInputs("all");
 
           // Kropka statusu
+          const isExtraMode =
+            state.extraActive && state.status !== "idle" && !isFlow;
           els.statusDot.className =
             "status-dot" +
             (state.status !== "idle" ? ` ${state.status}` : "") +
-            (isFlow ? " slow-flow" : isStages ? " stages" : "");
-          if (isStages && state.status === "running") {
+            (isExtraMode
+              ? " extra"
+              : isFlow
+                ? " slow-flow"
+                : isStages
+                  ? " stages"
+                  : "");
+          if (!isExtraMode && isStages && state.status === "running") {
             const dotColor =
               STAGE_COLORS[
                 Math.max(0, Math.min(state.stageNames.length - 1, state.currentStageIndex)) %
@@ -4232,10 +4848,19 @@
           }
 
           // Przyciski sterujące
-          const hasActivity = state.status !== "idle" || stats.count > 0;
+          const hasActivity =
+            state.status !== "idle" ||
+            stats.count > 0 ||
+            state.extraTasks.length > 0;
           els.pauseBtn.disabled = state.status === "idle";
           els.pauseBtn.textContent =
             state.status === "paused" ? "Wznów" : "Pauza";
+          els.extraTaskBtn.hidden = isFlow;
+          els.extraTaskBtn.disabled = isFlow || state.status === "idle";
+          els.extraTaskBtn.classList.toggle("extra-btn-active", isExtraMode);
+          els.extraTaskBtn.textContent = isExtraMode
+            ? "Wróć do pracy"
+            : "+ Poboczne";
           els.undoBtn.hidden = isStages;
           els.undoBtn.disabled = isStages || stats.count === 0;
           els.undoBtn.textContent = "Cofnij ostatnią";
@@ -4310,29 +4935,33 @@
             state.currentCycleStages.length > 0 &&
             targetMs > 0
           ) {
-            const completedStagesMs = getActiveCycleFinishedStagesMs();
-            const scaleBaseMs = Math.max(targetMs, completedStagesMs);
+            const activeMsNow =
+              getActiveCycleFinishedStagesMs() + getCurrentLapMs(Date.now());
+            const segBaseMs = Math.max(targetMs, activeMsNow);
             els.progressStageSegments.innerHTML = state.currentCycleStages
               .map((st, idx) => {
                 const wPct = Math.max(
                   0,
-                  Math.min(100, (st.durationMs / scaleBaseMs) * 100),
+                  Math.min(100, (st.durationMs / segBaseMs) * 100),
                 );
                 const color = STAGE_COLORS[idx % STAGE_COLORS.length];
-                return `<span class="progress-stage-seg" style="width:${wPct.toFixed(2)}%;background:${color}"></span>`;
+                return `<span class="progress-stage-seg" data-stage-ms="${st.durationMs}" style="width:${wPct.toFixed(2)}%;background:${color}"></span>`;
               })
               .join("");
+            liveUiCache.stageSegScaleKey = "";
             els.progressStageSegments.hidden = false;
           } else {
+            liveUiCache.stageSegScaleKey = "";
             els.progressStageSegments.innerHTML = "";
             els.progressStageSegments.hidden = true;
           }
 
           renderInsights(stats, stageStats, ins);
+          renderExtraReasonBar();
+          renderPresetExtraEditor();
+          renderExtraStatsSummary(stats);
           renderSvgChart(stageStats);
           renderStageStats(stageStats);
-          renderCycleTags();
-          renderPresetTagEditor();
           renderLapList();
         }
 
@@ -4460,104 +5089,161 @@
           return "pozycjach";
         }
 
-        /* Renderowanie tagów bieżącego cyklu oraz zapisanych presetów */
-        function hasTagInList(list, tag) {
-          const targetKey = tag.toLowerCase();
-          return list.some((t) => t.toLowerCase() === targetKey);
+        /* Renderowanie powodów zadań pobocznych oraz zapisanych presetów */
+        function hasReasonInList(list, item) {
+          const targetKey = item.toLowerCase();
+          return list.some((r) => r.toLowerCase() === targetKey);
         }
 
-        function renderCycleTags() {
-          const allPills = [...state.savedTags];
-          for (let i = 0; i < state.currentCycleTags.length; i++) {
-            const t = state.currentCycleTags[i];
-            if (!hasTagInList(allPills, t)) allPills.push(t);
-          }
-
-          if (state.currentCycleTags.length > 0) {
-            els.cycleTagActiveBadge.hidden = false;
-            els.cycleTagActiveBadge.textContent = String(
-              state.currentCycleTags.length,
-            );
-          } else {
-            els.cycleTagActiveBadge.hidden = true;
-          }
-
-          if (allPills.length === 0) {
-            els.cycleTagPills.innerHTML =
-              '<span class="cycle-tags-empty">Brak zapisanych tagów — kliknij + Tag</span>';
+        function renderExtraReasonBar() {
+          const isExtraVisible =
+            state.extraActive &&
+            state.status !== "idle" &&
+            state.mode !== "slowflow";
+          els.extraReasonBar.hidden = !isExtraVisible;
+          if (!isExtraVisible) {
+            els.extraCustomRow.hidden = true;
             return;
           }
 
-          els.cycleTagPills.innerHTML = allPills
-            .map((tag) => {
-              const active = hasTagInList(state.currentCycleTags, tag);
-              return `<button type="button" class="tag-pill${active ? " active" : ""}" data-cycle-tag="${escapeHtml(tag)}" aria-pressed="${active}">${escapeHtml(tag)}</button>`;
+          const allReasons = [...state.savedExtraReasons];
+          if (
+            state.extraCurrentReason &&
+            !hasReasonInList(allReasons, state.extraCurrentReason)
+          ) {
+            allReasons.push(state.extraCurrentReason);
+          }
+
+          if (state.extraCurrentReason) {
+            els.extraReasonActiveBadge.hidden = false;
+            els.extraReasonActiveBadge.textContent = state.extraCurrentReason;
+          } else {
+            els.extraReasonActiveBadge.hidden = true;
+          }
+
+          if (allReasons.length === 0) {
+            els.extraReasonPills.innerHTML =
+              '<span class="cycle-tags-empty">Brak powodów — kliknij + Powód</span>';
+            return;
+          }
+
+          const currentKey = state.extraCurrentReason.toLowerCase();
+          els.extraReasonPills.innerHTML = allReasons
+            .map((reason) => {
+              const active = reason.toLowerCase() === currentKey;
+              return `<button type="button" class="tag-pill extra-reason-pill${active ? " active" : ""}" data-extra-reason="${escapeHtml(reason)}" aria-pressed="${active}">${escapeHtml(reason)}</button>`;
             })
             .join("");
         }
 
-        function renderPresetTagEditor() {
-          if (state.savedTags.length === 0) {
-            els.presetTagEditorList.innerHTML =
-              '<span class="setting-desc">Brak zapisanych szybkich tagów</span>';
+        function renderPresetExtraEditor() {
+          if (state.savedExtraReasons.length === 0) {
+            els.presetExtraEditorList.innerHTML =
+              '<span class="setting-desc">Brak zapisanych powodów pobocznych</span>';
             return;
           }
-          els.presetTagEditorList.innerHTML = state.savedTags
+          els.presetExtraEditorList.innerHTML = state.savedExtraReasons
             .map(
-              (tag) =>
-                `<span class="preset-tag-chip"><span>${escapeHtml(tag)}</span><button type="button" class="preset-tag-del" data-preset-tag-del="${escapeHtml(tag)}" aria-label="Usuń tag ${escapeHtml(tag)}" title="Usuń z szybkich tagów">x</button></span>`,
+              (reason) =>
+                `<span class="preset-tag-chip"><span>${escapeHtml(reason)}</span><button type="button" class="preset-tag-del" data-preset-extra-del="${escapeHtml(reason)}" aria-label="Usuń powód ${escapeHtml(reason)}" title="Usuń z zapisanych powodów">x</button></span>`,
             )
             .join("");
         }
 
-        function toggleCycleTag(rawTag) {
-          const clean = sanitizeTagString(rawTag);
+        function selectExtraReason(rawReason) {
+          if (!state.extraActive) return;
+          const clean = sanitizeExtraReason(rawReason);
           if (!clean) return;
-          const key = clean.toLowerCase();
-          const idx = state.currentCycleTags.findIndex(
-            (t) => t.toLowerCase() === key,
-          );
-          if (idx >= 0) {
-            state.currentCycleTags.splice(idx, 1);
+          if (
+            state.extraCurrentReason &&
+            state.extraCurrentReason.toLowerCase() === clean.toLowerCase()
+          ) {
+            state.extraCurrentReason = "";
           } else {
-            if (state.currentCycleTags.length >= 10) {
-              showToast("Można dodać maksymalnie 10 tagów do jednego cyklu");
-              return;
-            }
-            state.currentCycleTags.push(clean);
+            state.extraCurrentReason = clean;
           }
           triggerVibration(15);
           saveState();
-          renderCycleTags();
+          renderExtraReasonBar();
+          updateLiveDisplay(Date.now());
         }
 
-        function addCustomCycleTag(rawValue) {
-          const clean = sanitizeTagString(rawValue);
+        function addCustomExtraReason(rawValue) {
+          const clean = sanitizeExtraReason(rawValue);
           if (!clean) {
-            showToast("Wpisz nazwę tagu");
+            showToast("Wpisz nazwę powodu pobocznego");
             return false;
           }
-          if (
-            !hasTagInList(state.currentCycleTags, clean) &&
-            state.currentCycleTags.length >= 10
-          ) {
-            showToast("Można dodać maksymalnie 10 tagów do jednego cyklu");
-            return false;
-          }
-          if (!hasTagInList(state.currentCycleTags, clean)) {
-            state.currentCycleTags.push(clean);
-          }
-          if (!hasTagInList(state.savedTags, clean)) {
-            if (state.savedTags.length < 20) {
-              state.savedTags.push(clean);
+          state.extraCurrentReason = clean;
+          if (!hasReasonInList(state.savedExtraReasons, clean)) {
+            if (state.savedExtraReasons.length < 20) {
+              state.savedExtraReasons.push(clean);
             }
           }
           triggerVibration(15);
           saveState();
-          renderCycleTags();
-          renderPresetTagEditor();
-          showToast(`Dodano tag ${clean}`);
+          renderExtraReasonBar();
+          renderPresetExtraEditor();
+          updateLiveDisplay(Date.now());
+          showToast(`Wybrano powód: ${clean}`);
           return true;
+        }
+
+        function renderExtraStatsSummary(stats) {
+          const hasExtra =
+            state.extraTasks.length > 0 ||
+            (state.extraActive && state.status !== "idle");
+          els.statsExtraRow.hidden = !hasExtra;
+          if (!hasExtra) {
+            els.statExtraBreakdown.innerHTML = "";
+            els.statExtraEntries.innerHTML = "";
+            return;
+          }
+
+          const grouped = groupExtraTasksByReason(state.extraTasks);
+          els.statExtraBreakdown.innerHTML = grouped
+            .map(
+              (g) =>
+                `<span class="extra-reason-summary-chip">${escapeHtml(g.reason)} · ${formatLapWholeSec(g.totalMs)}${g.count > 1 ? ` (${g.count}×)` : ""}</span>`,
+            )
+            .join("");
+
+          if (state.extraTasks.length === 0) {
+            els.statExtraEntries.innerHTML = "";
+          } else {
+            els.statExtraEntries.innerHTML = state.extraTasks
+              .slice()
+              .reverse()
+              .map((t, revIdx) => {
+                const origIdx = state.extraTasks.length - 1 - revIdx;
+                const posMeta =
+                  t.afterLapIndex > 0 ? `po #${t.afterLapIndex}` : "w #1";
+                return `<div class="extra-entry-item"><span class="extra-entry-reason">${origIdx + 1}. ${escapeHtml(t.reason)}</span><span class="extra-entry-meta">${posMeta}</span><span class="extra-entry-time">${formatLapMs(t.durationMs)}</span></div>`;
+              })
+              .join("");
+          }
+
+          const nowTs = Date.now();
+          const currentExtraMs =
+            state.extraActive && state.status !== "idle"
+              ? getCurrentExtraMs(nowTs)
+              : 0;
+          const liveExtraTotalMs = getExtraTasksTotalMs() + currentExtraMs;
+          const liveExtraCount =
+            state.extraTasks.length +
+            (state.extraActive && state.status !== "idle" ? 1 : 0);
+          const activeWorkMs =
+            state.status === "idle"
+              ? 0
+              : (state.mode === "stages"
+                  ? getActiveCycleFinishedStagesMs()
+                  : 0) + getCurrentLapMs(nowTs);
+          const liveWorkTotalMs = stats.completedTotalMs + activeWorkMs;
+
+          els.statExtraTotal.textContent = `${formatLapWholeSec(liveExtraTotalMs)} (${liveExtraCount}×)`;
+          els.statGrossTotal.textContent = formatHMS(
+            liveWorkTotalMs + liveExtraTotalMs,
+          );
         }
 
         /* Budowa ścieżki SVG słupka z zaokrąglonymi wyłącznie górnymi rogami */
@@ -4578,6 +5264,50 @@
           return `M${x1} ${y2} V${ry} A${rs} ${rs} 0 0 1 ${rx1} ${y1} H${rx2} A${rs} ${rs} 0 0 1 ${x2} ${ry} V${y2} Z`;
         }
 
+        /* Grupowanie zadań pobocznych według pozycji przerwania dla osi wykresu */
+        function buildExtraTasksBySlotMap(extraTasks, lapCount) {
+          const map = new Map();
+          let totalMs = 0;
+          if (!Array.isArray(extraTasks) || extraTasks.length === 0) {
+            return { map, totalMs: 0 };
+          }
+          for (let i = 0; i < extraTasks.length; i++) {
+            const t = extraTasks[i];
+            if (!t || typeof t.durationMs !== "number") continue;
+            const rawSlot =
+              typeof t.afterLapIndex === "number" &&
+              Number.isInteger(t.afterLapIndex)
+                ? t.afterLapIndex
+                : 0;
+            const slotIdx = Math.max(0, Math.min(lapCount, rawSlot));
+            if (!map.has(slotIdx)) {
+              map.set(slotIdx, { slotIdx, totalMs: 0, items: [] });
+            }
+            const entry = map.get(slotIdx);
+            entry.totalMs += t.durationMs;
+            entry.items.push(t);
+            totalMs += t.durationMs;
+          }
+          return { map, totalMs };
+        }
+
+        function formatExtraSlotHoverText(slotEntry, isClipped = false) {
+          if (!slotEntry) return "";
+          const where =
+            slotEntry.slotIdx === 0
+              ? "W trakcie poz. #1"
+              : `Po poz. #${slotEntry.slotIdx}`;
+          const grouped = groupExtraTasksByReason(slotEntry.items);
+          const reasonList = grouped
+            .map(
+              (g) =>
+                `${g.reason}: ${formatLapWholeSec(g.totalMs)}${g.count > 1 ? ` (${g.count}×)` : ""}`,
+            )
+            .join(", ");
+          const clipNote = isClipped ? " (ponad skalę wykresu)" : "";
+          return `Poboczne (${where}): ${formatLapWholeSec(slotEntry.totalMs)}${clipNote}${reasonList ? ` · ${reasonList}` : ""}`;
+        }
+
         /* Renderowanie minimalistycznego wykresu słupkowego w czystym SVG (wspólne dla sesji i historii) */
         function renderSvgBarChart(config) {
           const {
@@ -4585,17 +5315,28 @@
             isFlow,
             targetSeconds,
             stageStats,
+            extraTasks,
             chartBoxEl,
             hoverInfoEl,
             legendEl,
+            extraShareEl,
             selectedFilter,
+            autoScrollEnd,
             onFilterChange,
           } = config;
 
+          const extraList = Array.isArray(extraTasks) ? extraTasks : [];
+          const hasLaps = Array.isArray(laps) && laps.length > 0;
+          const hasExtra = extraList.length > 0;
+
           hoverInfoEl.textContent = "";
           hoverInfoEl.hidden = true;
-          if (!Array.isArray(laps) || laps.length === 0) {
+          if (!hasLaps) {
             legendEl.hidden = true;
+            if (extraShareEl) {
+              extraShareEl.hidden = true;
+              extraShareEl.innerHTML = "";
+            }
             chartBoxEl.innerHTML =
               '<div class="chart-empty">Zalicz pierwszą pozycję, aby zobaczyć wykres</div>';
             return;
@@ -4630,6 +5371,34 @@
 
           const isSingleStageView = activeFilter !== null;
           const targetMs = targetSeconds * 1000;
+          const { map: extraBySlot, totalMs: extraTotalMs } =
+            buildExtraTasksBySlotMap(extraList, laps.length);
+
+          if (extraShareEl) {
+            if (!hasExtra) {
+              extraShareEl.hidden = true;
+              extraShareEl.innerHTML = "";
+            } else {
+              let workSumMs = 0;
+              for (let i = 0; i < laps.length; i++) {
+                workSumMs += laps[i].durationMs;
+              }
+              const grossMs = workSumMs + extraTotalMs;
+              const workPct = grossMs > 0 ? (workSumMs / grossMs) * 100 : 100;
+              const lossPct = Math.max(0, 100 - workPct);
+              extraShareEl.hidden = false;
+              extraShareEl.innerHTML = `
+                <div class="chart-extra-share-bar" aria-hidden="true">
+                  <span class="chart-extra-share-work" style="width:${workPct.toFixed(1)}%"></span>
+                  <span class="chart-extra-share-loss" style="width:${lossPct.toFixed(1)}%"></span>
+                </div>
+                <div class="chart-extra-share-text">
+                  <span>Praca netto: ${formatHMS(workSumMs)} (${workPct.toFixed(0)}%)</span>
+                  <span>Straty poboczne: <strong>${formatLapWholeSec(extraTotalMs)}</strong> (${lossPct.toFixed(0)}%)</span>
+                </div>
+              `;
+            }
+          }
 
           const displayValues = laps.map((l) => {
             if (isSingleStageView) {
@@ -4642,47 +5411,116 @@
             return l.durationMs;
           });
 
-          const maxLapMs = Math.max(...displayValues, 0);
+          // Skala Y bazuje wyłącznie na czasie pracy netto i progu (bezpieczny sufit dla długich przerw)
+          const maxWorkMs = Math.max(...displayValues, 0);
           const showTargetLine = !isFlow && !isSingleStageView;
           const maxScaleMs = showTargetLine
-            ? Math.max(targetMs * 1.25, maxLapMs * 1.15, 60000)
-            : Math.max(maxLapMs * 1.18, 60000);
+            ? Math.max(targetMs * 1.25, maxWorkMs * 1.15, 60000)
+            : Math.max(maxWorkMs * 1.18, 60000);
 
           const measuredW = Math.round(chartBoxEl.clientWidth || 0);
-          const vbW = measuredW >= 180 ? measuredW : 440;
+          const containerW = measuredW >= 180 ? measuredW : 440;
           const vbH = chartBoxEl.classList.contains("history-chart-box")
             ? 145
             : 155;
           const needsHours =
             (showTargetLine && targetSeconds >= 3600) ||
             maxScaleMs >= 3600000;
-          const padLeft = needsHours ? 56 : 42;
-          const padRight = 10;
+          const axisW = needsHours ? 56 : 42;
+          const padRight = 8;
           const padTop = 14;
           const padBottom = 20;
-          const plotW = vbW - padLeft - padRight;
           const plotH = vbH - padTop - padBottom;
+          const scrollViewportW = Math.max(120, containerW - axisW);
+          const availPlotW = Math.max(100, scrollViewportW - padRight);
 
           const yForMs = (ms) => padTop + plotH - (ms / maxScaleMs) * plotH;
           const targetY = yForMs(targetMs);
 
           const count = laps.length;
-          const step = plotW / count;
-          const gap = count > 35 ? 1.5 : count > 15 ? 3 : 5;
-          const barW =
-            step <= 2.5
-              ? Math.max(1, step * 0.8)
-              : Math.max(1.5, Math.min(34, step - gap));
+          const timelineItems = [];
+          let extraColsCount = 0;
+          if (hasExtra && extraBySlot.has(0)) {
+            timelineItems.push({ kind: "extra", slotEntry: extraBySlot.get(0) });
+            extraColsCount += 1;
+          }
+          for (let i = 0; i < count; i++) {
+            timelineItems.push({ kind: "lap", lapIdx: i, lap: laps[i] });
+            if (hasExtra && extraBySlot.has(i + 1)) {
+              timelineItems.push({
+                kind: "extra",
+                slotEntry: extraBySlot.get(i + 1),
+              });
+              extraColsCount += 1;
+            }
+          }
+
+          const totalWeight = count * 1.0 + extraColsCount * 0.65;
+          const minPlotW = Math.ceil(totalWeight * 24);
+          const plotW = Math.max(availPlotW, minPlotW);
+          const plotSvgW = Math.ceil(plotW + padRight);
+          const unitStep = plotW / totalWeight;
+
+          const prevPane = chartBoxEl.querySelector(".chart-scroll-pane");
+          const prevScrollLeft = prevPane ? prevPane.scrollLeft : 0;
+          const prevMaxScroll = prevPane
+            ? Math.max(0, prevPane.scrollWidth - prevPane.clientWidth)
+            : 0;
+          const wasAtRight = !prevPane || prevMaxScroll - prevScrollLeft < 24;
 
           let defsHtml = "";
           let barsHtml = "";
           let markersHtml = "";
           let hitsHtml = "";
+          let extraHitsHtml = "";
           chartHatchSeq += 1;
           const hatchId = `brokenHatch_${chartHatchSeq}`;
-          for (let i = 0; i < count; i++) {
-            const lap = laps[i];
-            const x = padLeft + i * step + (step - barW) / 2;
+          const extraHatchId = `extraHatch_${chartHatchSeq}`;
+          const lapCenterXMap = new Map();
+          let curX = 0;
+
+          for (let colIdx = 0; colIdx < timelineItems.length; colIdx++) {
+            const colItem = timelineItems[colIdx];
+            const colStep =
+              unitStep * (colItem.kind === "extra" ? 0.65 : 1.0);
+            const colX = curX;
+            curX += colStep;
+
+            if (colItem.kind === "extra") {
+              const slotEntry = colItem.slotEntry;
+              const extraBarW = Math.max(8, Math.min(20, colStep - 5));
+              const ex = colX + (colStep - extraBarW) / 2;
+              const radius = extraBarW > 6 ? 2.5 : 1.5;
+              const isClipped = slotEntry.totalMs > maxScaleMs;
+              const barH = isClipped
+                ? plotH
+                : Math.max(3, (slotEntry.totalMs / maxScaleMs) * plotH);
+              const ey = padTop + plotH - barH;
+              const extraPath = buildTopRoundedBarPath(
+                ex,
+                ey,
+                extraBarW,
+                barH,
+                isClipped ? 1.5 : radius,
+              );
+              barsHtml += `<path d="${extraPath}" fill="#ea580c" opacity="0.86"></path>`;
+              barsHtml += `<path d="${extraPath}" fill="url(#${extraHatchId})" stroke="#fb923c" stroke-width="0.9"></path>`;
+              if (isClipped) {
+                barsHtml += `<rect x="${ex.toFixed(2)}" y="${padTop}" width="${extraBarW.toFixed(2)}" height="3" rx="1" fill="#ffedd5"></rect>`;
+                if (extraBarW >= 10) {
+                  const mx = ex + extraBarW / 2;
+                  markersHtml += `<polygon points="${mx.toFixed(1)},${padTop + 5} ${(mx + 3.2).toFixed(1)},${padTop + 10} ${(mx - 3.2).toFixed(1)},${padTop + 10}" fill="#ffedd5" />`;
+                }
+              }
+              extraHitsHtml += `<rect class="svg-extra-hit" data-extra-slot="${slotEntry.slotIdx}" x="${colX.toFixed(1)}" y="${padTop}" width="${colStep.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer"></rect>`;
+              continue;
+            }
+
+            const i = colItem.lapIdx;
+            const lap = colItem.lap;
+            lapCenterXMap.set(i, colX + colStep / 2);
+            const barW = Math.max(12, Math.min(34, colStep - 6));
+            const x = colX + (colStep - barW) / 2;
             const radius = barW > 8 ? 3 : 1.5;
             let barTopY = padTop + plotH;
             const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
@@ -4792,23 +5630,23 @@
               barsHtml += `<path d="${barPath}" fill="${fill}" opacity="0.9"></path>`;
             }
 
-            if (Array.isArray(lap.tags) && lap.tags.length > 0) {
-              const cx = x + barW / 2;
-              const cy = Math.max(5, barTopY - 5);
-              const mr = Math.min(3.2, Math.max(2, barW * 0.28));
-              markersHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${mr.toFixed(1)}" fill="#f59e0b" />`;
+            hitsHtml += `<rect class="svg-hit" data-idx="${i}" x="${colX.toFixed(1)}" y="${padTop}" width="${colStep.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer"></rect>`;
+          }
+
+          let xLabelsHtml = "";
+          for (let i = 0; i < count; i++) {
+            const num = i + 1;
+            let showLabel = false;
+            if (count <= 14) {
+              showLabel = true;
+            } else if (num === 1 || num === count) {
+              showLabel = true;
+            } else if (num % 5 === 0 && count - num >= 2) {
+              showLabel = true;
             }
-
-            hitsHtml += `<rect class="svg-hit" data-idx="${i}" x="${(padLeft + i * step).toFixed(1)}" y="${padTop}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer"></rect>`;
-          }
-
-          let xLabelsHtml = `<text x="${padLeft + step / 2}" y="${vbH - 4}" fill="#64748b" font-size="10" text-anchor="middle">1</text>`;
-          if (count >= 3) {
-            const midIdx = Math.floor((count - 1) / 2);
-            xLabelsHtml += `<text x="${padLeft + midIdx * step + step / 2}" y="${vbH - 4}" fill="#64748b" font-size="10" text-anchor="middle">${midIdx + 1}</text>`;
-          }
-          if (count >= 2) {
-            xLabelsHtml += `<text x="${padLeft + (count - 1) * step + step / 2}" y="${vbH - 4}" fill="#64748b" font-size="10" text-anchor="middle">${count}</text>`;
+            if (showLabel && lapCenterXMap.has(i)) {
+              xLabelsHtml += `<text x="${lapCenterXMap.get(i).toFixed(1)}" y="${vbH - 4}" fill="#64748b" font-size="10" text-anchor="middle">${num}</text>`;
+            }
           }
 
           const showTopLabel =
@@ -4816,31 +5654,60 @@
           const showBottomLabel =
             !showTargetLine || Math.abs(targetY - (padTop + plotH)) >= 12;
 
-          const targetOverlayHtml = !showTargetLine
+          const axisTargetHtml = !showTargetLine
+            ? ""
+            : `<line x1="${axisW - 4}" y1="${targetY.toFixed(1)}" x2="${axisW}" y2="${targetY.toFixed(1)}" stroke="#3b82f6" stroke-width="1.6" />
+               <text x="${axisW - 6}" y="${(targetY + 3).toFixed(1)}" fill="#3b82f6" font-size="10" font-weight="700" text-anchor="end">${formatShortMS(targetSeconds)}</text>`;
+
+          const plotTargetHtml = !showTargetLine
             ? ""
             : `<!-- Przerywana linia progu docelowego -->
-            <line x1="${padLeft}" y1="${targetY.toFixed(1)}" x2="${vbW - padRight}" y2="${targetY.toFixed(1)}" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 4" />
-            <text x="${padLeft - 6}" y="${(targetY + 3).toFixed(1)}" fill="#3b82f6" font-size="10" font-weight="700" text-anchor="end">${formatShortMS(targetSeconds)}</text>`;
+               <line x1="0" y1="${targetY.toFixed(1)}" x2="${plotW.toFixed(1)}" y2="${targetY.toFixed(1)}" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 4" />`;
 
           chartBoxEl.innerHTML = `
-          <svg viewBox="0 0 ${vbW} ${vbH}" aria-label="Wykres słupkowy czasów">
-            <defs>
-              <pattern id="${hatchId}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#0e1014" stroke-width="2" stroke-opacity="0.7" />
-              </pattern>
-              ${defsHtml}
-            </defs>
-            <line x1="${padLeft}" y1="${padTop}" x2="${vbW - padRight}" y2="${padTop}" stroke="#262b36" stroke-width="1" />
-            <line x1="${padLeft}" y1="${padTop + plotH}" x2="${vbW - padRight}" y2="${padTop + plotH}" stroke="#262b36" stroke-width="1" />
-            ${showTopLabel ? `<text x="${padLeft - 6}" y="${padTop + 4}" fill="#64748b" font-size="10" text-anchor="end">${formatShortMS(maxScaleMs / 1000)}</text>` : ""}
-            ${showBottomLabel ? `<text x="${padLeft - 6}" y="${padTop + plotH + 3}" fill="#64748b" font-size="10" text-anchor="end">00:00</text>` : ""}
-            ${barsHtml}
-            ${markersHtml}
-            ${targetOverlayHtml}
-            ${xLabelsHtml}
-            ${hitsHtml}
-          </svg>
+          <div class="chart-split-wrap">
+            <div class="chart-y-axis" aria-hidden="true">
+              <svg width="${axisW}" height="${vbH}" viewBox="0 0 ${axisW} ${vbH}" style="width:${axisW}px;height:${vbH}px">
+                <line x1="${axisW - 0.5}" y1="${padTop}" x2="${axisW - 0.5}" y2="${padTop + plotH}" stroke="#262b36" stroke-width="1" />
+                <line x1="${axisW - 4}" y1="${padTop}" x2="${axisW}" y2="${padTop}" stroke="#262b36" stroke-width="1" />
+                <line x1="${axisW - 4}" y1="${padTop + plotH}" x2="${axisW}" y2="${padTop + plotH}" stroke="#262b36" stroke-width="1" />
+                ${showTopLabel ? `<text x="${axisW - 6}" y="${padTop + 4}" fill="#64748b" font-size="10" text-anchor="end">${formatShortMS(maxScaleMs / 1000)}</text>` : ""}
+                ${showBottomLabel ? `<text x="${axisW - 6}" y="${padTop + plotH + 3}" fill="#64748b" font-size="10" text-anchor="end">00:00</text>` : ""}
+                ${axisTargetHtml}
+              </svg>
+            </div>
+            <div class="chart-scroll-pane">
+              <svg width="${plotSvgW}" height="${vbH}" viewBox="0 0 ${plotSvgW} ${vbH}" style="width:${plotSvgW}px;height:${vbH}px" aria-label="Wykres słupkowy czasów">
+                <defs>
+                  <pattern id="${hatchId}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#0e1014" stroke-width="2" stroke-opacity="0.7" />
+                  </pattern>
+                  <pattern id="${extraHatchId}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                    <line x1="0" y1="0" x2="0" y2="5" stroke="#fdba74" stroke-width="1.4" stroke-opacity="0.35" />
+                  </pattern>
+                  ${defsHtml}
+                </defs>
+                <line x1="0" y1="${padTop}" x2="${plotW.toFixed(1)}" y2="${padTop}" stroke="#262b36" stroke-width="1" />
+                <line x1="0" y1="${padTop + plotH}" x2="${plotW.toFixed(1)}" y2="${padTop + plotH}" stroke="#262b36" stroke-width="1" />
+                ${barsHtml}
+                ${markersHtml}
+                ${plotTargetHtml}
+                ${xLabelsHtml}
+                ${hitsHtml}
+                ${extraHitsHtml}
+              </svg>
+            </div>
+          </div>
         `;
+
+          const nextPane = chartBoxEl.querySelector(".chart-scroll-pane");
+          if (nextPane && nextPane.scrollWidth > nextPane.clientWidth) {
+            if (autoScrollEnd && wasAtRight) {
+              nextPane.scrollLeft = nextPane.scrollWidth;
+            } else if (prevPane) {
+              nextPane.scrollLeft = prevScrollLeft;
+            }
+          }
 
           const hits = chartBoxEl.querySelectorAll(".svg-hit");
           hits.forEach((hit) => {
@@ -4849,19 +5716,15 @@
               const lap = laps[idx];
               if (!lap) return;
               hoverInfoEl.hidden = false;
-              const tagSuffix =
-                Array.isArray(lap.tags) && lap.tags.length > 0
-                  ? ` · ${lap.tags.join(" ")}`
-                  : "";
               const brokenSet = getBrokenStageIndicesSet(lap.brokenSplits);
               if (isSingleStageView) {
                 const st = lap.stages && lap.stages[activeFilter];
                 if (st && brokenSet.has(activeFilter)) {
-                  hoverInfoEl.textContent = `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)} · ⚠ błędny podział (poza analizą)${tagSuffix}`;
+                  hoverInfoEl.textContent = `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)} · ⚠ błędny podział (poza analizą)`;
                 } else {
                   hoverInfoEl.textContent = st
-                    ? `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)}${tagSuffix}`
-                    : `#${idx + 1}: brak etapu${tagSuffix}`;
+                    ? `#${idx + 1} (${st.name}): ${formatLapMs(st.durationMs)}`
+                    : `#${idx + 1}: brak etapu`;
                 }
               } else {
                 const mergedNames =
@@ -4880,15 +5743,34 @@
                     ? ` · ⚠ błędny podział: ${mergedNames.join(", ")} (poza analizą)`
                     : "";
                 if (isFlow) {
-                  hoverInfoEl.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)}${mergedSuffix}${tagSuffix}`;
+                  hoverInfoEl.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)}${mergedSuffix}`;
                 } else {
                   const diffMs = targetMs - lap.durationMs;
-                  hoverInfoEl.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)} (${formatSignedMS(diffMs)})${mergedSuffix}${tagSuffix}`;
+                  hoverInfoEl.textContent = `#${idx + 1}: ${formatLapMs(lap.durationMs)} (${formatSignedMS(diffMs)})${mergedSuffix}`;
                 }
               }
             };
             hit.addEventListener("mouseenter", showBarInfo);
             hit.addEventListener("click", showBarInfo);
+          });
+
+          const extraHits = chartBoxEl.querySelectorAll(".svg-extra-hit");
+          extraHits.forEach((hit) => {
+            const showExtraInfo = () => {
+              const slotIdx = parseInt(
+                hit.getAttribute("data-extra-slot"),
+                10,
+              );
+              const slotEntry = extraBySlot.get(slotIdx);
+              if (!slotEntry) return;
+              hoverInfoEl.hidden = false;
+              hoverInfoEl.textContent = formatExtraSlotHoverText(
+                slotEntry,
+                slotEntry.totalMs > maxScaleMs,
+              );
+            };
+            hit.addEventListener("mouseenter", showExtraInfo);
+            hit.addEventListener("click", showExtraInfo);
           });
         }
 
@@ -4898,10 +5780,13 @@
             isFlow: state.mode === "slowflow",
             targetSeconds: state.targetSeconds,
             stageStats,
+            extraTasks: state.extraTasks,
             chartBoxEl: els.chartBox,
             hoverInfoEl: els.chartHoverInfo,
             legendEl: els.chartLegend,
+            extraShareEl: els.chartExtraShare,
             selectedFilter: selectedStageFilter,
+            autoScrollEnd: true,
             onFilterChange: (nextIdx) => {
               selectedStageFilter = nextIdx;
               renderSvgChart(computeStageStats());
@@ -4962,18 +5847,8 @@
             <span class="lap-time">${formatLapMs(lap.durationMs)}</span>
             <span class="lap-cum">${formatHMS(cumulative[i])}</span>
             ${diffHtml}
-            <button class="row-del-btn" type="button" data-del-id="${escapeHtml(lap.id)}" aria-label="Usuń pomiar numer ${i + 1}" title="Usuń ten pomiar">x</button>
           `;
             itemWrap.appendChild(row);
-
-            if (Array.isArray(lap.tags) && lap.tags.length > 0) {
-              const tagsRow = document.createElement("div");
-              tagsRow.className = "lap-tags-row";
-              tagsRow.innerHTML = lap.tags
-                .map((tag) => `<span class="lap-tag-chip">${escapeHtml(tag)}</span>`)
-                .join("");
-              itemWrap.appendChild(tagsRow);
-            }
 
             if (isExpanded) {
               const detail = document.createElement("div");
@@ -5296,9 +6171,33 @@
             `;
           }
 
+          const hasExtraTasks =
+            Array.isArray(item.extraTasks) && item.extraTasks.length > 0;
+          let extraTasksBlockHtml = "";
+          if (hasExtraTasks) {
+            const extraTotalMs = getExtraTasksTotalMs(item.extraTasks);
+            const groupedExtra = groupExtraTasksByReason(item.extraTasks);
+            const chipsHtml = groupedExtra
+              .map(
+                (g) =>
+                  `<span class="extra-reason-summary-chip">${escapeHtml(g.reason)} · ${formatLapWholeSec(g.totalMs)}${g.count > 1 ? ` (${g.count}×)` : ""}</span>`,
+              )
+              .join("");
+            extraTasksBlockHtml = `
+              <div class="history-extra-block">
+                <div class="history-detail-bar">
+                  <span class="history-detail-subtitle">Straty poboczne (${item.extraTasks.length}×)</span>
+                  <span class="history-group-meta tabular">${formatLapWholeSec(extraTotalMs)} · Brutto: ${formatHMS(item.totalMs + extraTotalMs)}</span>
+                </div>
+                <div class="stats-extra-reasons tabular">${chipsHtml}</div>
+              </div>
+            `;
+          }
+
           return `
             <div class="history-details">
               <div class="history-item-stats three-cols tabular">${extraStatsHtml}</div>
+              ${extraTasksBlockHtml}
               ${stageBlockHtml}
               <div class="history-detail-bar">
                 <span class="history-detail-subtitle">Wykres pozycji (${item.laps.length})</span>
@@ -5306,11 +6205,12 @@
               </div>
               <div class="history-chart-wrap" data-hist-chart-wrap="${safeId}">
                 <div class="chart-meta">
-                  <span class="history-group-meta">Kliknij słupek, aby zobaczyć czas i tagi</span>
+                  <span class="history-group-meta">Kliknij słupek, aby zobaczyć czas i straty</span>
                   <span class="chart-hover-info tabular" data-hist-chart-info="${safeId}"></span>
                 </div>
                 <div class="chart-legend" data-hist-chart-legend="${safeId}" hidden></div>
                 <div class="chart-box history-chart-box" data-hist-chart="${safeId}"></div>
+                <div class="chart-extra-share tabular" data-hist-extra-share="${safeId}" hidden></div>
               </div>
             </div>
           `;
@@ -5333,6 +6233,11 @@
             : isStagesSession
               ? '<span class="history-mode-badge stages">Etapy</span>'
               : "";
+          const hasExtraBadge =
+            Array.isArray(item.extraTasks) && item.extraTasks.length > 0;
+          const extraBadge = hasExtraBadge
+            ? `<span class="history-extra-badge tabular">Poboczne: ${formatLapWholeSec(getExtraTasksTotalMs(item.extraTasks))}</span>`
+            : "";
 
           const card = document.createElement("div");
           card.className = "history-item" + (isExpanded ? " expanded" : "");
@@ -5341,6 +6246,7 @@
               <div class="history-date-wrap">
                 <span class="history-date tabular">${escapeHtml(item.dateLabel)}</span>
                 ${modeBadge}
+                ${extraBadge}
               </div>
               <div class="history-actions">
                 <button class="mini-btn" type="button" data-hist-copy="${safeId}">Kopiuj</button>
@@ -5398,6 +6304,7 @@
           const chartBoxEl = wrapEl.querySelector("[data-hist-chart]");
           const hoverInfoEl = wrapEl.querySelector("[data-hist-chart-info]");
           const legendEl = wrapEl.querySelector("[data-hist-chart-legend]");
+          const extraShareEl = wrapEl.querySelector("[data-hist-extra-share]");
           if (!chartBoxEl || !hoverInfoEl || !legendEl) return;
           const isFlow = item.mode === "slowflow";
           const stageStats = computeStageStats(item.laps, false);
@@ -5406,12 +6313,15 @@
             isFlow,
             targetSeconds: item.targetSeconds,
             stageStats,
+            extraTasks: item.extraTasks,
             chartBoxEl,
             hoverInfoEl,
             legendEl,
+            extraShareEl,
             selectedFilter: historyStageFilters.has(item.id)
               ? historyStageFilters.get(item.id)
               : null,
+            autoScrollEnd: false,
             onFilterChange: (nextIdx) => {
               historyStageFilters.set(item.id, nextIdx);
               renderSingleHistoryChart(item, wrapEl);
@@ -5537,6 +6447,13 @@
           }
         }
 
+        function triggerProgressPulse() {
+          if (!els.progressPulse) return;
+          els.progressPulse.classList.remove("active");
+          void els.progressPulse.offsetWidth;
+          els.progressPulse.classList.add("active");
+        }
+
         function handleMainButtonClick() {
           const nowTs = Date.now();
           if (nowTs < lockoutUntil) {
@@ -5550,12 +6467,22 @@
             state.currentStageIndex = 0;
             state.currentCycleStages = [];
             state.currentCycleBrokenSplits = [];
+            state.extraActive = false;
+            state.extraStartTs = null;
+            state.extraAccumulatedMs = 0;
+            state.extraCurrentReason = "";
             stopLiveLoop();
             triggerVibration(30);
+            triggerProgressPulse();
             saveState();
             renderAllStatic();
             updateLiveDisplay(nowTs);
             ensureLoop(nowTs);
+            return;
+          }
+
+          if (state.extraActive) {
+            finishExtraTask(nowTs);
             return;
           }
 
@@ -5586,7 +6513,6 @@
               for (let i = 0; i < state.currentCycleStages.length; i++) {
                 cycleTotalMs += state.currentCycleStages[i].durationMs;
               }
-              const cycleTags = sanitizeTagsArray(state.currentCycleTags, 10);
               const cycleSplits = sanitizeBrokenSplits(
                 state.currentCycleBrokenSplits,
                 state.currentCycleStages.length,
@@ -5597,12 +6523,10 @@
                 stages: state.currentCycleStages.slice(),
               };
               if (cycleSplits) cycleLap.brokenSplits = cycleSplits;
-              if (cycleTags) cycleLap.tags = cycleTags;
               state.laps.push(cycleLap);
               state.currentCycleStages = [];
               state.currentStageIndex = 0;
               state.currentCycleBrokenSplits = [];
-              state.currentCycleTags = [];
             }
 
             if (state.doubleTapGuard) {
@@ -5610,6 +6534,7 @@
             }
             stopLiveLoop();
             triggerVibration(30);
+            triggerProgressPulse();
             saveState();
             renderAllStatic();
             updateLiveDisplay(nowTs);
@@ -5618,14 +6543,11 @@
           }
 
           // Stan running (Cel / Slow Flow): zaliczamy pozycję
-          const cycleTags = sanitizeTagsArray(state.currentCycleTags, 10);
           const nextLap = {
             id: `${nowTs}_${Math.random().toString(36).slice(2, 7)}`,
             durationMs: stageMs,
           };
-          if (cycleTags) nextLap.tags = cycleTags;
           state.laps.push(nextLap);
-          state.currentCycleTags = [];
           state.currentLapAccumulatedMs = 0;
           state.currentLapStartTs = nowTs;
 
@@ -5635,6 +6557,7 @@
 
           stopLiveLoop();
           triggerVibration(30);
+          triggerProgressPulse();
           saveState();
           renderAllStatic();
           updateLiveDisplay(nowTs);
@@ -5645,8 +6568,13 @@
           if (state.status !== "running") return;
           const nowTs = Date.now();
           stopLiveLoop();
-          state.currentLapAccumulatedMs = getCurrentLapMs(nowTs);
-          state.currentLapStartTs = null;
+          if (state.extraActive) {
+            state.extraAccumulatedMs = getCurrentExtraMs(nowTs);
+            state.extraStartTs = null;
+          } else {
+            state.currentLapAccumulatedMs = getCurrentLapMs(nowTs);
+            state.currentLapStartTs = null;
+          }
           state.status = "paused";
           saveState();
           renderAllStatic();
@@ -5657,7 +6585,11 @@
           if (state.status !== "paused") return;
           const nowTs = Date.now();
           stopLiveLoop();
-          state.currentLapStartTs = nowTs;
+          if (state.extraActive) {
+            state.extraStartTs = nowTs;
+          } else {
+            state.currentLapStartTs = nowTs;
+          }
           state.status = "running";
           triggerVibration(20);
           saveState();
@@ -5666,18 +6598,82 @@
           ensureLoop(nowTs);
         }
 
+        function startExtraTask(nowTs = Date.now()) {
+          if (
+            state.status === "idle" ||
+            state.mode === "slowflow" ||
+            state.extraActive
+          ) {
+            return;
+          }
+          if (state.status === "running") {
+            state.currentLapAccumulatedMs = getCurrentLapMs(nowTs);
+            state.currentLapStartTs = null;
+          }
+          state.status = "running";
+          state.extraActive = true;
+          state.extraStartTs = nowTs;
+          state.extraAccumulatedMs = 0;
+          state.extraCurrentReason = "";
+          clearLockout();
+          stopLiveLoop();
+          triggerVibration(25);
+          saveState();
+          renderAllStatic();
+          updateLiveDisplay(nowTs);
+          ensureLoop(nowTs);
+        }
+
+        function finishExtraTask(nowTs = Date.now(), options = {}) {
+          if (!state.extraActive) return;
+          const extraDurationMs = getCurrentExtraMs(nowTs);
+          const reason =
+            sanitizeExtraReason(state.extraCurrentReason) || "Zadanie poboczne";
+          state.extraTasks.push({
+            id: `${nowTs}_${Math.random().toString(36).slice(2, 7)}`,
+            durationMs: extraDurationMs,
+            reason,
+            afterLapIndex: state.laps.length,
+          });
+          state.extraActive = false;
+          state.extraStartTs = null;
+          state.extraAccumulatedMs = 0;
+          state.extraCurrentReason = "";
+          if (!options.keepPaused) {
+            state.status = "running";
+            state.currentLapStartTs = nowTs;
+            if (state.doubleTapGuard && !options.skipLockout) {
+              startLockout(nowTs);
+            }
+          }
+          stopLiveLoop();
+          triggerVibration(30);
+          triggerProgressPulse();
+          saveState();
+          renderAllStatic();
+          updateLiveDisplay(nowTs);
+          ensureLoop(nowTs);
+          if (!options.silentToast) {
+            showToast(
+              `Zapisano stratę: ${reason} (${formatLapMs(extraDurationMs)})`,
+            );
+          }
+        }
+
+        function toggleExtraTaskMode() {
+          const nowTs = Date.now();
+          if (state.extraActive) {
+            finishExtraTask(nowTs);
+          } else {
+            startExtraTask(nowTs);
+          }
+        }
+
         function handleUndoLast() {
           if (state.mode === "stages" || state.laps.length === 0) return;
           const nowTs = Date.now();
           const removed = state.laps.pop();
           expandedLapIds.delete(removed.id);
-          if (Array.isArray(removed.tags) && removed.tags.length > 0) {
-            state.currentCycleTags =
-              sanitizeTagsArray(
-                [...state.currentCycleTags, ...removed.tags],
-                10,
-              ) || [];
-          }
 
           // Przywracamy czas cofniętej pozycji do bieżącego okrążenia, jeśli sesja jest aktywna
           if (state.status === "running" || state.status === "paused") {
@@ -5695,36 +6691,41 @@
           );
         }
 
-        function deleteSingleLap(lapId) {
-          const idx = state.laps.findIndex((l) => l.id === lapId);
-          if (idx === -1) return;
-          const removed = state.laps.splice(idx, 1)[0];
-          expandedLapIds.delete(lapId);
-          saveState();
-          renderAllStatic();
-          updateLiveDisplay(Date.now());
-          showToast(
-            `Usunięto pomiar #${idx + 1} (${formatLapMs(removed.durationMs)})`,
-          );
-        }
-
         /* Zakończenie i zapisanie sesji do historii */
         function openFinishModal() {
           const stats = computeStats();
+          const nowTs = Date.now();
+          const extraNoteSuffix =
+            state.extraTasks.length > 0
+              ? ` Straty poboczne: ${formatLapWholeSec(getExtraTasksTotalMs())} (${state.extraTasks.length}×).`
+              : "";
           const summary =
-            stats.count > 0
+            (stats.count > 0
               ? `Ukończone pozycje: ${stats.count}. Średnia: ${formatLapMs(stats.avgMs)}, tempo: ${formatPlDecimal(stats.ratePerHour, 2)} szt./godz.`
-              : "Nie zaliczono jeszcze żadnej ukończonej pozycji. Możesz wyzerować stoper.";
+              : "Nie zaliczono jeszcze żadnej ukończonej pozycji. Możesz wyzerować stoper.") +
+            extraNoteSuffix;
 
           const activeLapMs =
             state.status !== "idle"
-              ? getCurrentLapMs(Date.now()) +
+              ? getCurrentLapMs(nowTs) +
                 (state.mode === "stages" ? getActiveCycleFinishedStagesMs() : 0)
               : 0;
-          const note =
-            stats.count > 0 && activeLapMs >= 1000
-              ? `Bieżąca, niezakończona pozycja (${formatShortMS(activeLapMs / 1000)}) nie zostanie dołączona do zapisanej sesji.`
-              : "";
+          const activeExtraMs =
+            state.extraActive && state.status !== "idle"
+              ? getCurrentExtraMs(nowTs)
+              : 0;
+          const noteParts = [];
+          if (stats.count > 0 && activeLapMs >= 1000) {
+            noteParts.push(
+              `Bieżąca, niezakończona pozycja (${formatShortMS(activeLapMs / 1000)}) nie zostanie dołączona do zapisanej sesji.`,
+            );
+          }
+          if (state.extraActive) {
+            noteParts.push(
+              `Aktywne zadanie poboczne (${formatShortMS(activeExtraMs / 1000)}) nie zostało zakończone — kliknij „Wróć do pracy”, aby je zapisać.`,
+            );
+          }
+          const note = noteParts.join(" ");
 
           const buttons = [];
           if (stats.count > 0) {
@@ -5791,11 +6792,18 @@
               if (Array.isArray(l.brokenSplits) && l.brokenSplits.length > 0) {
                 out.brokenSplits = l.brokenSplits.slice();
               }
-              if (Array.isArray(l.tags) && l.tags.length > 0) {
-                out.tags = l.tags.slice();
-              }
               return out;
             }),
+            ...(state.extraTasks.length > 0
+              ? {
+                  extraTotalMs: getExtraTasksTotalMs(),
+                  extraTasks: state.extraTasks.map((t) => ({
+                    durationMs: t.durationMs,
+                    reason: t.reason,
+                    afterLapIndex: t.afterLapIndex,
+                  })),
+                }
+              : {}),
           };
 
           state.history.unshift(record);
@@ -5809,7 +6817,11 @@
           state.currentStageIndex = 0;
           state.currentCycleStages = [];
           state.currentCycleBrokenSplits = [];
-          state.currentCycleTags = [];
+          state.extraActive = false;
+          state.extraStartTs = null;
+          state.extraAccumulatedMs = 0;
+          state.extraCurrentReason = "";
+          state.extraTasks = [];
           expandedLapIds.clear();
           selectedStageFilter = null;
           clearLockout();
@@ -5820,7 +6832,7 @@
         }
 
         /* Eksport i kopiowanie listy */
-        function buildPlainTextReport(laps) {
+        function buildPlainTextReport(laps, extraTasks = []) {
           let sum = 0;
           const lines = [];
           for (let i = 0; i < laps.length; i++) {
@@ -5840,10 +6852,23 @@
               );
               extra = `   [${parts.join(" | ")}]`;
             }
-            if (Array.isArray(laps[i].tags) && laps[i].tags.length > 0) {
-              extra += `   (${laps[i].tags.join(" ")})`;
-            }
             lines.push(`${nr}   ${lapStr}   ${cumStr}${extra}`);
+          }
+          if (Array.isArray(extraTasks) && extraTasks.length > 0) {
+            const extraSum = getExtraTasksTotalMs(extraTasks);
+            lines.push("");
+            lines.push("--- Straty poboczne (poza czasem pracy) ---");
+            for (let i = 0; i < extraTasks.length; i++) {
+              const t = extraTasks[i];
+              const posStr =
+                t.afterLapIndex > 0 ? `po poz. #${t.afterLapIndex}` : "przed #1";
+              lines.push(
+                `${i + 1}. ${t.reason}   ${formatHMS(t.durationMs)}   (${posStr})`,
+              );
+            }
+            lines.push(
+              `Netto: ${formatHMS(sum)} | Straty poboczne: ${formatHMS(extraSum)} | Brutto: ${formatHMS(sum + extraSum)}`,
+            );
           }
           return lines.join("\n");
         }
@@ -5931,9 +6956,6 @@
             stageHeaders.push(`"${label.replace(/"/g, '""')}"`);
           }
 
-          const hasAnyTags = laps.some(
-            (l) => Array.isArray(l.tags) && l.tags.length > 0,
-          );
           const hasAnyBrokenSplits = laps.some(
             (l) => Array.isArray(l.brokenSplits) && l.brokenSplits.length > 0,
           );
@@ -5946,7 +6968,6 @@
           ];
           if (!isFlow) headCols.push("Bilans wzgledem progu");
           if (hasAnyBrokenSplits) headCols.push("Zlaczone etapy");
-          if (hasAnyTags) headCols.push("Tagi");
           const rows = [headCols.join(";")];
           let sum = 0;
 
@@ -5985,13 +7006,28 @@
                 : "";
               cols.push(`"${mergedText.replace(/"/g, '""')}"`);
             }
-            if (hasAnyTags) {
-              const tagText = Array.isArray(lap.tags)
-                ? lap.tags.join(", ")
-                : "";
-              cols.push(`"${tagText.replace(/"/g, '""')}"`);
-            }
             rows.push(cols.join(";"));
+          }
+
+          if (Array.isArray(options.extraTasks) && options.extraTasks.length > 0) {
+            const extraSum = getExtraTasksTotalMs(options.extraTasks);
+            rows.push("");
+            rows.push("Zadanie poboczne;Powod;Czas;Sekundy;Po pozycji");
+            for (let i = 0; i < options.extraTasks.length; i++) {
+              const t = options.extraTasks[i];
+              rows.push(
+                [
+                  i + 1,
+                  `"${String(t.reason || "").replace(/"/g, '""')}"`,
+                  formatHMS(t.durationMs),
+                  Math.round(t.durationMs / 1000),
+                  t.afterLapIndex,
+                ].join(";"),
+              );
+            }
+            rows.push(
+              `Podsumowanie poboczne;Netto: ${formatHMS(sum)};Straty: ${formatHMS(extraSum)};Brutto: ${formatHMS(sum + extraSum)};`,
+            );
           }
 
           const csvContent = "\uFEFF" + rows.join("\r\n");
@@ -6010,6 +7046,7 @@
             isFlow: state.mode === "slowflow",
             targetSeconds: state.targetSeconds,
             stageNames: state.stageNames,
+            extraTasks: state.extraTasks,
             fileName: `tempo_${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}_${pad2(now.getHours())}${pad2(now.getMinutes())}.csv`,
             toastMsg: "Wyeksportowano plik CSV",
           });
@@ -6027,6 +7064,7 @@
             isFlow: item.mode === "slowflow",
             targetSeconds: item.targetSeconds,
             stageNames: [],
+            extraTasks: item.extraTasks,
             fileName,
             toastMsg: "Wyeksportowano sesję do CSV",
           });
@@ -6213,6 +7251,14 @@
             state.currentStageIndex = 0;
           }
 
+          if (nextMode === "slowflow" && state.extraActive) {
+            finishExtraTask(Date.now(), {
+              keepPaused: state.status === "paused",
+              skipLockout: true,
+              silentToast: true,
+            });
+          }
+
           state.mode = nextMode;
           selectedStageFilter = null;
           stopLiveLoop();
@@ -6325,46 +7371,46 @@
           updateLiveDisplay(Date.now());
         });
 
-        els.presetTagEditorList.addEventListener("click", (e) => {
-          const delBtn = e.target.closest("[data-preset-tag-del]");
+        els.presetExtraEditorList.addEventListener("click", (e) => {
+          const delBtn = e.target.closest("[data-preset-extra-del]");
           if (!delBtn) return;
-          const targetTag = delBtn.getAttribute("data-preset-tag-del");
-          const targetKey = targetTag.toLowerCase();
-          state.savedTags = state.savedTags.filter(
-            (t) => t.toLowerCase() !== targetKey,
+          const targetReason = delBtn.getAttribute("data-preset-extra-del");
+          const targetKey = targetReason.toLowerCase();
+          state.savedExtraReasons = state.savedExtraReasons.filter(
+            (r) => r.toLowerCase() !== targetKey,
           );
           saveState();
-          renderPresetTagEditor();
-          renderCycleTags();
+          renderPresetExtraEditor();
+          renderExtraReasonBar();
         });
 
-        els.cycleTagPills.addEventListener("click", (e) => {
-          const pill = e.target.closest("[data-cycle-tag]");
+        els.extraReasonPills.addEventListener("click", (e) => {
+          const pill = e.target.closest("[data-extra-reason]");
           if (!pill) return;
-          toggleCycleTag(pill.getAttribute("data-cycle-tag"));
+          selectExtraReason(pill.getAttribute("data-extra-reason"));
         });
 
-        els.toggleCustomTagBtn.addEventListener("click", () => {
-          const opening = els.customTagRow.hidden;
-          els.customTagRow.hidden = !opening;
+        els.toggleExtraCustomBtn.addEventListener("click", () => {
+          const opening = els.extraCustomRow.hidden;
+          els.extraCustomRow.hidden = !opening;
           if (opening) {
-            els.customTagInput.focus();
+            els.extraCustomInput.focus();
           }
         });
 
-        els.addCustomTagBtn.addEventListener("click", () => {
-          if (addCustomCycleTag(els.customTagInput.value)) {
-            els.customTagInput.value = "";
-            els.customTagRow.hidden = true;
+        els.addExtraCustomBtn.addEventListener("click", () => {
+          if (addCustomExtraReason(els.extraCustomInput.value)) {
+            els.extraCustomInput.value = "";
+            els.extraCustomRow.hidden = true;
           }
         });
 
-        els.customTagInput.addEventListener("keydown", (e) => {
+        els.extraCustomInput.addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
             e.preventDefault();
-            if (addCustomCycleTag(els.customTagInput.value)) {
-              els.customTagInput.value = "";
-              els.customTagRow.hidden = true;
+            if (addCustomExtraReason(els.extraCustomInput.value)) {
+              els.extraCustomInput.value = "";
+              els.extraCustomRow.hidden = true;
             }
           }
         });
@@ -6414,26 +7460,28 @@
           }
         });
 
+        els.extraTaskBtn.addEventListener("click", toggleExtraTaskMode);
         els.undoBtn.addEventListener("click", handleUndoLast);
         els.finishBtn.addEventListener("click", openFinishModal);
 
         els.copyListBtn.addEventListener("click", () => {
           if (state.laps.length === 0) return;
-          const text = buildPlainTextReport(state.laps);
+          const text = buildPlainTextReport(state.laps, state.extraTasks);
           copyToClipboard(text, "Skopiowano listę pomiarów do schowka");
         });
 
         els.exportCsvBtn.addEventListener("click", exportCsv);
 
-        els.stageSplitFixBtn.addEventListener("click", () => {
+        function toggleCurrentCycleBrokenSplit(boundaryIdx) {
           if (state.mode !== "stages" || state.status === "idle") return;
           const stageCount = state.stageNames.length;
-          const safeStageIdx = Math.max(
-            0,
-            Math.min(stageCount - 1, state.currentStageIndex),
-          );
-          if (safeStageIdx <= 0) return;
-          const boundaryIdx = safeStageIdx - 1;
+          if (
+            !Number.isInteger(boundaryIdx) ||
+            boundaryIdx < 0 ||
+            boundaryIdx >= stageCount - 1
+          ) {
+            return;
+          }
           const current = new Set(state.currentCycleBrokenSplits || []);
           let added = false;
           if (current.has(boundaryIdx)) {
@@ -6449,22 +7497,26 @@
           saveState();
           renderStageBanner();
           const prevName = state.stageNames[boundaryIdx];
-          const curName = state.stageNames[safeStageIdx];
+          const nextName = state.stageNames[boundaryIdx + 1];
           showToast(
             added
-              ? `Złączono ${prevName} + ${curName} (poza analizą etapów)`
-              : `Przywrócono podział ${prevName} ↔ ${curName}`,
+              ? `Złączono ${prevName} + ${nextName} (poza analizą etapów)`
+              : `Przywrócono podział ${prevName} ↔ ${nextName}`,
           );
+        }
+
+        els.stageBannerTrail.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-banner-split]");
+          if (!btn || btn.disabled) return;
+          const boundaryIdx = parseInt(
+            btn.getAttribute("data-banner-split"),
+            10,
+          );
+          toggleCurrentCycleBrokenSplit(boundaryIdx);
         });
 
-        // Delegacja usuwania i rozwijania pojedynczego pomiaru
+        // Delegacja rozwijania pojedynczego pomiaru i oznaczania błędnych granic
         els.lapList.addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-del-id]");
-          if (btn) {
-            const lapId = btn.getAttribute("data-del-id");
-            deleteSingleLap(lapId);
-            return;
-          }
           const splitBtn = e.target.closest("[data-toggle-split]");
           if (splitBtn) {
             const val = splitBtn.getAttribute("data-toggle-split") || "";
@@ -6554,7 +7606,7 @@
             const item = state.history.find((h) => h.id === id);
             if (item && Array.isArray(item.laps)) {
               copyToClipboard(
-                buildPlainTextReport(item.laps),
+                buildPlainTextReport(item.laps, item.extraTasks),
                 "Skopiowano pomiary z historii",
               );
             }

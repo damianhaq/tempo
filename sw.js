@@ -1,4 +1,4 @@
-const CACHE_NAME = "tempo-pwa-v40";
+const CACHE_NAME = "tempo-pwa-v50";
 const ASSETS = [
   "./",
   "./index.html",
